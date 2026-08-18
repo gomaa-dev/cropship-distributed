@@ -1,3 +1,5 @@
+import { LegalService } from './application/use-cases/legal.service';
+import { LegalController } from './api/controllers/legal.controller';
 import { Module } from '@nestjs/common';
 import { AdminGrpcController } from './api/controllers/admin-grpc.controller';
 import { PrismaService } from './shared/prisma/prisma.service';
@@ -26,8 +28,10 @@ import {
 } from './domain/contracts/repository-tokens';
 
 @Module({
-  controllers: [AdminGrpcController],
+  controllers: [
+    LegalController,AdminGrpcController],
   providers: [
+    LegalService,
     PrismaService,
     AdminQueryService,
     CaseQueryService,
