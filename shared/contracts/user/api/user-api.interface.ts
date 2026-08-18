@@ -11,6 +11,15 @@ import {
 // Brand Types to maintain type safety over the wire
 export type UserId = string & { readonly __brand: 'UserId' };
 
+export const SharedUserIdFactory = {
+  fromString: (id: string): UserId => {
+    if (!id || id.trim() === '') {
+      throw new Error('UserId cannot be empty');
+    }
+    return id as UserId;
+  }
+};
+
 export interface UserPublicDto {
   id: UserId;
   email: string | null;
@@ -171,3 +180,4 @@ export abstract class IUserAPI {
     role: UserRole;
   }): Promise<UserIdentityDto>;
 }
+

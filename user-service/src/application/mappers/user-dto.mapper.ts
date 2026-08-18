@@ -1,5 +1,6 @@
 import {
   UserId as SharedUserId,
+  SharedUserIdFactory,
   UserCompleteDto,
   UserIdentityDto,
   UserListDto,
@@ -27,7 +28,7 @@ export class UserDtoMapper {
 
   static toPublicDto(user: User): UserPublicDto {
     return {
-      id: user.id.value as SharedUserId,
+      id: SharedUserIdFactory.fromString(user.id.value),
       email: user.email,
       phoneNumber: user.phoneNumber,
       name: user.name,
@@ -42,7 +43,7 @@ export class UserDtoMapper {
 
   static toPublicFromRaw(raw: UserRawResult): UserPublicDto {
     return {
-      id: raw.id as SharedUserId,
+      id: SharedUserIdFactory.fromString(raw.id),
       email: raw.email,
       phoneNumber: raw.phoneNumber,
       name: raw.name,
@@ -79,7 +80,7 @@ export class UserDtoMapper {
   /** Lightweight view for search results/dropdowns */
   static toSummaryDto(raw: any): UserSummaryDto {
     return {
-      id: raw.id as SharedUserId,
+      id: SharedUserIdFactory.fromString(raw.id),
       identity: raw.name ? `${raw.name} (${raw.email || ''})` : (raw.email || raw.phoneNumber || ''),
       role: raw.role,
       isActive: raw.isActive,
@@ -94,7 +95,7 @@ export class UserDtoMapper {
 
   static toCompleteDto(user: User): UserCompleteDto {
     return {
-      id: user.id.value as SharedUserId,
+      id: SharedUserIdFactory.fromString(user.id.value),
       email: user.email,
       phoneNumber: user.phoneNumber,
       name: user.name,
@@ -114,7 +115,7 @@ export class UserDtoMapper {
 
   static toCompleteFromRaw(raw: any): UserCompleteDto {
     return {
-      id: raw.id as SharedUserId,
+      id: SharedUserIdFactory.fromString(raw.id),
       deviceTokens: raw.devices?.map((d: any) => d.deviceToken) || [],
       email: raw.email,
       phoneNumber: raw.phoneNumber,
@@ -177,5 +178,6 @@ export class UserDtoMapper {
     return items.map((i) => (i instanceof User ? this.toPublicDto(i) : this.toPublicFromRaw(i)));
   }
 }
+
 
 

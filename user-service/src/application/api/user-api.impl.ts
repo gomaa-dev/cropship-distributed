@@ -38,7 +38,18 @@ export class UserAPI implements IUserAPI {
   }
 
   async createUser(data: CreateUserDto): Promise<UserIdentityDto> {
-    const user = await this.createUserUseCase.execute({ ...data } as CreateUserCommand);
+    const command: CreateUserCommand = {
+      email: data.email ?? null,
+      passwordHash: data.passwordHash ?? null,
+      role: data.role,
+      name: data.name,
+      address: data.address,
+      phoneNumber: data.phoneNumber,
+      customerType: data.customerType,
+      supplierType: data.supplierType,
+      adminRole: data.adminRole,
+    };
+    const user = await this.createUserUseCase.execute(command);
     const identity = await this.userQueryService.findIdentityById(LocalUserId.fromString(user.id.value));
     return identity || UserDtoMapper.toIdentityDto(user);
   }
@@ -147,6 +158,7 @@ export class UserAPI implements IUserAPI {
     );
   }
 }
+
 
 
 
