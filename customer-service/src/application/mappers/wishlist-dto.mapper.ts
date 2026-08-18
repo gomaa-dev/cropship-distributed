@@ -1,4 +1,4 @@
-import { WishlistItem } from '../../domain/aggregates/wishlist-item.entity';
+import { WishlistItem } from '../../domain/entities/wishlist-item.entity';
 import { WishlistItemDTO } from '@shared/dtos/wishlist-item.dto';
 
 export class WishlistDtoMapper {

@@ -2,7 +2,7 @@
 // STOCK LEVEL VALUE OBJECT WITH REORDER POINT
 // ================================================================
 
-import { InvalidStockLevelException, InsufficientStockException, MaxStockExceededException, MinStockViolationException, InvalidStockOperationException } from '../../domain/exceptions/product.exceptions';
+import { InvalidStockLevelException, InsufficientStockException, MaxStockExceededException, MinStockViolationException, InvalidStockOperationException } from '../../exceptions/product.exceptions';
 
 export class StockLevel {
   private readonly current: number; // Physical items on shelf

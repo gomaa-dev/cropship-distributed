@@ -1,5 +1,5 @@
-export * from './promo-code.aggregate';
+export * from '../aggregates/promo-code.aggregate';
 export * from './promo-usage.entity';
-export * from './promotion-campaign.aggregate';
-export * from './ad-carousel.aggregate';
+export * from '../aggregates/promotion-campaign.aggregate';
+export * from '../aggregates/ad-carousel.aggregate';
 

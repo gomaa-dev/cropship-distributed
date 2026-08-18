@@ -2,7 +2,7 @@
 // RATING VALUE OBJECT
 // ================================================================
 
-import { InvalidRatingException } from '../../domain/exceptions/product.exceptions';
+import { InvalidRatingException } from '../../exceptions/product.exceptions';
 
 export class Rating {
   private readonly value: number;

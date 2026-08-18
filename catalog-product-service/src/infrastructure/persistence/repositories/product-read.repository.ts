@@ -6,7 +6,7 @@ import { PrismaUtil } from '@shared/common/utils/pagination/utils/prisma.util';
 import { DiscountType } from '@shared/domain/enums';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
-import { ProductListingDTO } from '../../application/mappers/product-dto.mapper';
+import { ProductListingDTO } from '../../../application/mappers/product-dto.mapper';
 import {
   IProductReadRepository,
   ProductSearchCriteria,

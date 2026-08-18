@@ -10,7 +10,7 @@ import {
   ActivityLogPersistenceMapper,
   ActivityLogPersistenceProps,
 } from '../mappers/activity-log-persistence.mapper';
-import { ActivityLogPersistenceStrategy } from '../mappers/activity-log-persistence.strategy';
+import { ActivityLogPersistenceStrategy } from '../strategies/activity-log-persistence.strategy';
 
 @Injectable()
 export class ActivityLogRepository

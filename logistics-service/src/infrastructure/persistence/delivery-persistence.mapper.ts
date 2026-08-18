@@ -3,8 +3,8 @@ import { DeliveryId } from '@logistics/domain/value-objects/delivery-id.vo';
 
 import { DeliveryStatus } from '../../domain/enums/prisma-enums';
 
-import { Delivery } from '../../../domain/aggregates/delivery.entity';
-import { DeliveryAttempt } from '../../../domain/value-objects/delivery-attempt.vo';
+import { Delivery } from '../../domain/aggregates/delivery.entity';
+import { DeliveryAttempt } from '../../domain/value-objects/delivery-attempt.vo';
 
 export interface DeliveryPersistenceProps {
   id: string;

@@ -6,8 +6,8 @@
  * Using abstract class for DI - no @Inject() needed
  */
 
-import { CustomerType } from 'src/shared/domain/enums';
-import { TransactionContext } from 'src/shared/infra/persistence/transaction-context';
+import { CustomerType } from '../../../domain/enums';
+import { TransactionContext } from '../../../infra/persistence/transaction-context';
 
 export interface CreateCustomerRequest {
   userId: string;

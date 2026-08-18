@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { IWishlistItemRepository } from '../../domain/contracts/wishlist-item.repository.interface';
-import { WishlistItem } from '../../domain/aggregates/wishlist-item.entity';
+import { WishlistItem } from '../../domain/entities/wishlist-item.entity';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { AddToWishlistCommand } from '../commands/add-to-wishlist.command';

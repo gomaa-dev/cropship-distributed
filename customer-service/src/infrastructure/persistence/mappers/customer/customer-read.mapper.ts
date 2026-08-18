@@ -7,7 +7,7 @@ import {
   CustomerLoyaltyDto,
   CustomerWithAddressDto,
   CustomerWithTrialDto,
-} from '../../../domain/contracts/customer-read-repository.interface';
+} from '../../../../domain/contracts/customer-read-repository.interface';
 
 // ==========================================
 // RELATION SCHEMAS

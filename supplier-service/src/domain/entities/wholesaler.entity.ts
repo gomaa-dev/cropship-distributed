@@ -1,4 +1,4 @@
-import { Supplier, SupplierProps } from './supplier.aggregate';
+import { Supplier, SupplierProps } from '../aggregates/supplier.aggregate';
 import { SupplierType } from '@shared/domain/enums';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { CreateWholesalerCommand } from '../../application/commands/create-wholesaler.command';

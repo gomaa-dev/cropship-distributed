@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { CaseNotFoundException } from '../../domain/exceptions/admin.exceptions';
+import { CaseNotFoundException } from '../../../domain/exceptions/admin.exceptions';
 
 import { AdminId } from '@admin/domain/value-objects/admin-id.vo';
 import { ICaseRepository } from '../../../domain/contracts/case.repository.interface';

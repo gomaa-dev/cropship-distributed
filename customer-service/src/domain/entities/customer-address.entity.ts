@@ -2,9 +2,9 @@ import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 
 import { AddressType, UserCountry } from '@shared/domain/enums';
 
-import { AddressFieldRequiredException } from '../../../domain/exceptions/customer.exceptions';
-import { CustomerAddressId } from '../value-objects/customer-address-id.vo';
-import { CustomerCoordinates } from '../value-objects/customer-coordinates.vo';
+import { AddressFieldRequiredException } from '../exceptions/customer.exceptions';
+import { CustomerAddressId } from '../aggregates/customer/value-objects/customer-address-id.vo';
+import { CustomerCoordinates } from '../aggregates/customer/value-objects/customer-coordinates.vo';
 
 export interface CustomerAddressProps {
   id: CustomerAddressId;

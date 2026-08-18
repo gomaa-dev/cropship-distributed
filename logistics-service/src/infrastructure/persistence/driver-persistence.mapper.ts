@@ -6,8 +6,8 @@ import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { DriverStatus } from '../../domain/enums/prisma-enums';
 import { GeoCoordinate } from '@logistics/domain/value-objects/geo-coordinate.vo';
 
-import { Driver } from '../../../domain/aggregates/driver.aggregate';
-import { Vehicle } from '../../../domain/value-objects/vehicle.vo';
+import { Driver } from '../../domain/aggregates/driver.aggregate';
+import { Vehicle } from '../../domain/value-objects/vehicle.vo';
 
 export interface DriverPersistenceProps {
   id: string;

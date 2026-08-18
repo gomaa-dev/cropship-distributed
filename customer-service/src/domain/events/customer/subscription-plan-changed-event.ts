@@ -1,6 +1,6 @@
 import { DomainEvent } from '@shared/domain/base/domain-event.base';
 
-import { QuotaConfig } from '../../models/subscription-plan/value-objects/quota-limits.vo';
+import { QuotaConfig } from '../../aggregates/subscription-plan/value-objects/quota-limits.vo';
 
 export type SubscriptionPlanChangedPayload = {
   billingReference: string;

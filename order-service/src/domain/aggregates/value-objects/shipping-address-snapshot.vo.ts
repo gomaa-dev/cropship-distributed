@@ -1,6 +1,6 @@
 import { UserCountry } from '../../enums/prisma-enums';
 
-import { InvalidAddressException } from '../../domain/exceptions/order.exceptions';
+import { InvalidAddressException } from '../../exceptions/order.exceptions';
 
 export interface ShippingAddressProps {
   street: string;

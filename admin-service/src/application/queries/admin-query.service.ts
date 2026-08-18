@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 
-import { ActionListQueryDto } from '../../application/dtos/requests/action-list.query.dto';
-import { ListAdminsQueryDto } from '../../application/dtos/requests/admin-list.query.dto';
-import { AdminActionListResponseDto } from '../../application/dtos/responses/action.dto';
+import { ActionListQueryDto } from '../../api/dtos/requests/action-list.query.dto';
+import { ListAdminsQueryDto } from '../../api/dtos/requests/admin-list.query.dto';
+import { AdminActionListResponseDto } from '../../api/dtos/responses/action.dto';
 import { AdminListResponseDto, AdminResponseDto } from '../../application/dtos/responses/admin.dto';
 import {
   ActionQueryParams,

@@ -1,5 +1,5 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
-import { IPaymentRepository } from '../../domain/contracts/payment.repository.interface';
+import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 
 @Injectable()
 export class RejectRemainingPaymentUseCase {

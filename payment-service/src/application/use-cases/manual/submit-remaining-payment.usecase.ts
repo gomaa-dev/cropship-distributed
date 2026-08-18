@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException, ForbiddenException, Inject, BadRequestException } from '@nestjs/common';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
-import { IPaymentRepository } from '../../domain/contracts/payment.repository.interface';
+import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { SubmitPaymentDto } from '@modules/payment/api/dto/manual/submit-payment.dto';
 import { PaymentTransaction } from '../../domain/aggregates/entities/payment-transaction.entity';

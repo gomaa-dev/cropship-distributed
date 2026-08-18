@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { DriverStatus, Prisma } from '@prisma/client';
 import { BasePersistenceStrategy } from '@shared/infra/persistence/base-persistence.strategy';
 
-import { Driver, DriverProps } from '../../../domain/aggregates/driver.aggregate';
+import { Driver, DriverProps } from '../../domain/aggregates/driver.aggregate';
 import { DriverPersistenceMapper, DriverPersistenceProps } from './driver-persistence.mapper';
 
 @Injectable()

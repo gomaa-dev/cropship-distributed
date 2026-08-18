@@ -4,8 +4,8 @@ import { DriverDto } from '@shared/contracts/api/dtos/driver.dto';
 import { DeliveryDto } from '@shared/contracts/api/dtos/delivery.dto';
 import { DriverPersistenceMapper } from 'src/modules/logistics/internal/infra/mappers/driver-persistence.mapper';
 import { DeliveryPersistenceMapper } from 'src/modules/logistics/internal/infra/mappers/delivery-persistence.mapper';
-import { DriverDtoMapper } from 'src/modules/logistics/internal/application/mappers/driver-dto.mapper';
-import { DeliveryDtoMapper } from 'src/modules/logistics/internal/application/mappers/delivery-dto.mapper';
+import { DriverDtoMapper } from '../mappers/driver-dto.mapper';
+import { DeliveryDtoMapper } from '../mappers/delivery-dto.mapper';
 import { DriverNotFoundException, DeliveryNotFoundException } from '../../domain/exceptions/logistics.exceptions';
 
 @Injectable()

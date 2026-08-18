@@ -1,4 +1,4 @@
-import { InvalidPaymentTokenException } from '../../domain/exceptions/payment.exceptions';
+import { InvalidPaymentTokenException } from '../../exceptions/payment.exceptions';
 
 export class PaymentToken {
   private constructor(private readonly value: string) {

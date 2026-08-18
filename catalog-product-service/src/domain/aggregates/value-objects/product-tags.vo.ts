@@ -1,7 +1,7 @@
 // ================================================================
 // PRODUCT TAGS VALUE OBJECT
 // ================================================================
-import { InvalidProductTagException } from '../../domain/exceptions/product.exceptions';
+import { InvalidProductTagException } from '../../exceptions/product.exceptions';
 
 export class ProductTags {
   private readonly tags: ReadonlySet<string>;

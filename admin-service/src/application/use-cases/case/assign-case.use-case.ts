@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 import {
   AdminNotFoundException,
   CaseNotFoundException,
-} from '../../domain/exceptions/admin.exceptions';
+} from '../../../domain/exceptions/admin.exceptions';
 
 import { AdminId } from '@admin/domain/value-objects/admin-id.vo';
 import { IAdminRepository } from '../../../domain/contracts/admin.repository.interface';

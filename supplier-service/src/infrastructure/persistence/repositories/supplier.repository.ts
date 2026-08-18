@@ -10,7 +10,7 @@ import { ConcurrencyException } from '@shared/modules/exception/exceptions/concu
 import { ISupplierRepository } from '../../../domain/contracts/supplier-repository.interface';
 import { Supplier, SupplierProps } from '../../../domain/aggregates/supplier.aggregate';
 import { SupplierPersistenceMapper, SupplierPersistenceProps } from '../mappers/supplier-persistence.mapper';
-import { SupplierPersistenceStrategy } from '../mappers/supplier-persistence.strategy';
+import { SupplierPersistenceStrategy } from '../strategies/supplier-persistence.strategy';
 
 @Injectable()
 export class SupplierRepository

@@ -19,7 +19,7 @@ import {
 import {
   ChannelDeliveryAttemptPersistenceStrategy,
   NotificationDispatchPersistenceStrategy,
-} from '../mappers/dispatch-persistence.strategy';
+} from '../strategies/dispatch-persistence.strategy';
 
 @Injectable()
 export class NotificationDispatchRepository

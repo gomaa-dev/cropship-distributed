@@ -1,6 +1,6 @@
 import { CustomerListDto } from '../../domain/contracts/customer-read-repository.interface';
 import { Customer } from '../../domain/aggregates/customer/customer.aggregate';
-import { PrismaCustomerListSchema } from '../../infra/mappers/customer/customer-read.mapper';
+import { PrismaCustomerListSchema } from '../../infrastructure/persistence/mappers/customer/customer-read.mapper';
 import {
   ActiveSubscriptionDtoMapper,
   ActiveSubscriptionPublicDto,

@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 
-import { IAdminRepository } from '../../domain/contracts/admin.repository.interface';
+import { IAdminRepository } from '../../../domain/contracts/admin.repository.interface';
 import {
   AdminNotFoundException,
   CaseNotFoundException,
-} from '../../domain/exceptions/admin.exceptions';
+} from '../../../domain/exceptions/admin.exceptions';
 
 import { AdminId } from '@admin/domain/value-objects/admin-id.vo';
 import { ICaseRepository } from '../../../domain/contracts/case.repository.interface';

@@ -13,7 +13,7 @@ import {
   NotificationTemplatePersistenceMapper,
   NotificationTemplatePersistenceProps,
 } from '../mappers/template-persistence.mapper';
-import { NotificationTemplatePersistenceStrategy } from '../mappers/template-persistence.strategy';
+import { NotificationTemplatePersistenceStrategy } from '../strategies/template-persistence.strategy';
 import { NotificationTemplateCacheService } from '../services/notification-template-cache.service';
 
 /**

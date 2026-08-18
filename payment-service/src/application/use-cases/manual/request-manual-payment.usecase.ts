@@ -1,9 +1,9 @@
 import { Injectable, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
-import { IPaymentRepository } from '../../domain/contracts/payment.repository.interface';
+import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { OrderStatus, PaymentMethod } from '../../../domain/enums/prisma-enums';
-import { Payment } from '../../domain/aggregates/payment.aggregate';
+import { Payment } from '../../../domain/aggregates/payment.aggregate';
 
 @Injectable()
 export class RequestManualPaymentUseCase {

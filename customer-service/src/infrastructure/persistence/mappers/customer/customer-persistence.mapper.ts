@@ -5,7 +5,7 @@ import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 
 import { Customer } from '../../../domain/aggregates/customer/customer.aggregate';
-import { LoyaltyPoints } from '../../../domain/aggregates/customer/value-objects/loyality-points.vo';
+import { LoyaltyPoints } from '../../../../domain/aggregates/customer/value-objects/loyality-points.vo';
 import { ActiveSubscriptionPersistenceMapper } from './active-subscription-persistence.mapper';
 import { AddressPersistenceMapper } from './customer-address-persistence.mapper';
 

@@ -3,7 +3,7 @@
 // ================================================================
 import { InventoryChangeReason } from '@shared/domain/enums';
 import { ProductId } from '@product/domain/value-objects/product-id.vo';
-import { CreatedByRequiredException, ZeroInventoryChangeException } from '../../domain/exceptions/product.exceptions';
+import { CreatedByRequiredException, ZeroInventoryChangeException } from '../../exceptions/product.exceptions';
 
 // ================================================================
 

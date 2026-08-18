@@ -13,7 +13,7 @@ import {
   NotificationSettingsPersistenceMapper,
   NotificationSettingsPersistenceProps,
 } from '../mappers/settings-persistence.mapper';
-import { NotificationSettingsPersistenceStrategy } from '../mappers/settings-persistence.strategy';
+import { NotificationSettingsPersistenceStrategy } from '../strategies/settings-persistence.strategy';
 
 @Injectable()
 export class NotificationSettingsRepository

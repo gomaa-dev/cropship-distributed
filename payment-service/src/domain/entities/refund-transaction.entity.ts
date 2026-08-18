@@ -2,7 +2,7 @@ import * as crypto from 'crypto';
 
 import { Money } from '@shared/domain/value-object/money.vo';
 
-import { RefundStatus } from '../../enums/refund-status.enum';
+import { RefundStatus } from '../enums/refund-status.enum';
 
 export interface RefundTransactionProps {
   id: string;

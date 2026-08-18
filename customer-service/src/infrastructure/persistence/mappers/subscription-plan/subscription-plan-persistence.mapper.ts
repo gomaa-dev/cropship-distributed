@@ -5,13 +5,13 @@ import { SubscriptionPlanId } from '@supplier/domain/value-objects/subscription-
 import { PrismaUtil } from '@shared/common/utils/pagination/utils/prisma.util';
 import { IntervalType } from '@shared/domain/enums';
 
-import { PlanBenefits } from '../../domain/aggregates/subscription-plan/value-objects/plan-benefits.vo';
+import { PlanBenefits } from '../../../../domain/aggregates/subscription-plan/value-objects/plan-benefits.vo';
 
 import {
   SubscriptionPlan,
   SubscriptionPlanPersistenceProps,
 } from '../../../domain/aggregates/subscription-plan/subscription-plan.aggregate';
-import { QuotaLimits } from '../../../domain/aggregates/subscription-plan/value-objects/quota-limits.vo';
+import { QuotaLimits } from '../../../../domain/aggregates/subscription-plan/value-objects/quota-limits.vo';
 
 export type { SubscriptionPlanPersistenceProps };
 

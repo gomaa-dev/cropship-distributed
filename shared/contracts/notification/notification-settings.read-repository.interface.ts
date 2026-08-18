@@ -1,4 +1,4 @@
-import { NotificationChannel } from '../enums/notification-channel.enum';
+import { NotificationChannel } from '../../enums/notification/notification-channel.enum';
 
 export interface NotificationPreferenceDto {
   eventCode: string;

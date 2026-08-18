@@ -1,4 +1,4 @@
-import { InvalidSearchTermException } from '../../domain/exceptions/search.exceptions';
+import { InvalidSearchTermException } from '../../exceptions/search.exceptions';
 
 export class SearchTerm {
   private readonly value: string;

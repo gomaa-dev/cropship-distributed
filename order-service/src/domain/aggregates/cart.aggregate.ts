@@ -21,7 +21,7 @@ import { ProductId } from '@product/domain/value-objects/product-id.vo';
 
 import { CartStatus } from '../enums/cart-status.enum';
 
-import { CartItem } from './entities/cart-item.entity';
+import { CartItem } from '../entities/cart-item.entity';
 
 import { Quantity } from './value-objects/quantity.vo';
 

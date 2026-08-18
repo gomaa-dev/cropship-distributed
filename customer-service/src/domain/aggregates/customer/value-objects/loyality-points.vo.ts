@@ -1,4 +1,4 @@
-import { InvalidLoyaltyPointsAmountException, InsufficientLoyaltyPointsException } from '../../../domain/exceptions/customer.exceptions';
+import { InvalidLoyaltyPointsAmountException, InsufficientLoyaltyPointsException } from '../../../exceptions/customer.exceptions';
 
 export class LoyaltyPoints {
   // Use the underscore prefix for the internal storage

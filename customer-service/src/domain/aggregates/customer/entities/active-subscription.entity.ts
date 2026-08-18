@@ -24,7 +24,7 @@ import {
   NotInTrialPeriodException,
   PlanAlreadyInactiveException,
   UnsupportedIntervalException,
-} from '../../../domain/exceptions/customer.exceptions';
+} from '../../../exceptions/customer.exceptions';
 
 interface ActiveSubscriptionProps {
   id: string;

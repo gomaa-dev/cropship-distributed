@@ -1,4 +1,4 @@
-import { InvalidBenefitException } from '../../../domain/exceptions/customer.exceptions';
+import { InvalidBenefitException } from '../../../exceptions/customer.exceptions';
 
 export class PlanBenefits {
   private constructor(private readonly _benefits: string[]) {

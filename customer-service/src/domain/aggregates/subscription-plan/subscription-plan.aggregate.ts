@@ -30,7 +30,7 @@ import {
   PlanAlreadyInactiveException,
   PlanBenefitsEmptyException,
   PriceIncreaseExceededLimitException,
-} from '../../domain/exceptions/customer.exceptions';
+} from '../../exceptions/customer.exceptions';
 
 export interface SubscriptionPlanPersistenceProps {
   id?: number;

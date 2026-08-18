@@ -1,5 +1,5 @@
 // stock keeping unit vo
-import { InvalidSkuException } from '../../domain/exceptions/product.exceptions';
+import { InvalidSkuException } from '../../exceptions/product.exceptions';
 
 export class SKU {
   private readonly value: string;

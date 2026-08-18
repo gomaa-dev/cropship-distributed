@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { SearchHistoryRepository } from '../../infra/repos/search-history.repository';
+import { SearchHistoryRepository } from '../../infrastructure/persistence/repositories/search-history.repository';
 
 @Injectable()
 export class ClearSearchHistoryUseCase {

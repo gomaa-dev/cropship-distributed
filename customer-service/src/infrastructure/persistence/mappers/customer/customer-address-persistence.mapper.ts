@@ -5,8 +5,8 @@ import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 import { AddressType, UserCountry } from '@shared/domain/enums';
 
 import { CustomerAddress } from '../../../domain/aggregates/customer/entities/customer-address.entity';
-import { CustomerAddressId } from '../../../domain/aggregates/customer/value-objects/customer-address-id.vo';
-import { CustomerCoordinates } from '../../../domain/aggregates/customer/value-objects/customer-coordinates.vo';
+import { CustomerAddressId } from '../../../../domain/aggregates/customer/value-objects/customer-address-id.vo';
+import { CustomerCoordinates } from '../../../../domain/aggregates/customer/value-objects/customer-coordinates.vo';
 
 export class AddressPersistenceMapper {
   /**

@@ -42,7 +42,7 @@ import {
   MultipleDefaultAddressesException,
   NoActiveSubscriptionException,
   PlanAlreadyActiveException,
-} from '../../domain/exceptions/customer.exceptions';
+} from '../../exceptions/customer.exceptions';
 import { QuotaConfig } from '../subscription-plan/value-objects/quota-limits.vo';
 
 /**

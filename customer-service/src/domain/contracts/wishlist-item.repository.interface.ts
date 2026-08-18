@@ -1,4 +1,4 @@
-import { WishlistItem } from '../aggregates/wishlist-item.entity';
+import { WishlistItem } from '../entities/wishlist-item.entity';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { ProductId } from '@product/domain/value-objects/product-id.vo';
 

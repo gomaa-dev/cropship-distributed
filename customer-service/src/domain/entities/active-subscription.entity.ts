@@ -17,14 +17,14 @@ import * as crypto from 'crypto';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { SubscriptionPlanId } from '@supplier/domain/value-objects/subscription-plan-id.vo';
 
-import { SubscriptionStatus } from '../../../enums/subscription-status.type';
+import { SubscriptionStatus } from '../enums/subscription-status.type';
 import {
   BillingReferenceAlreadySetException,
   InvalidSubscriptionStateTransitionException,
   NotInTrialPeriodException,
   PlanAlreadyInactiveException,
   UnsupportedIntervalException,
-} from '../../../domain/exceptions/customer.exceptions';
+} from '../exceptions/customer.exceptions';
 
 interface ActiveSubscriptionProps {
   id: string;

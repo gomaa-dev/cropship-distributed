@@ -8,9 +8,9 @@ import { PromoUsageListResponseDto } from '../../application/dtos/responses/prom
 import { CampaignDtoMapper } from '../mappers/campaign-dto.mapper';
 import { PromoCodeDtoMapper } from '../mappers/promo-code-dto.mapper';
 import { PromoUsageDtoMapper } from '../mappers/promo-usage-dto.mapper';
-import { CampaignPersistenceMapper } from '../../infra/mappers/campaign-persistence.mapper';
-import { PromoCodePersistenceMapper } from '../../infra/mappers/promo-code-persistence.mapper';
-import { PromoUsagePersistenceMapper } from '../../infra/mappers/promo-usage-persistence.mapper';
+import { CampaignPersistenceMapper } from '../../infrastructure/persistence/mappers/campaign-persistence.mapper';
+import { PromoCodePersistenceMapper } from '../../infrastructure/persistence/mappers/promo-code-persistence.mapper';
+import { PromoUsagePersistenceMapper } from '../../infrastructure/persistence/mappers/promo-usage-persistence.mapper';
 
 @Injectable()
 export class PromotionQueryService {

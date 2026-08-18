@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { DepartmentNotFoundException } from '../../domain/exceptions/admin.exceptions';
+import { DepartmentNotFoundException } from '../../../domain/exceptions/admin.exceptions';
 import { DepartmentId } from '../../../domain/value-objects/department-id.vo';
 import { IDepartmentRepository } from '../../../domain/contracts/department.repository.interface';
 

@@ -10,7 +10,7 @@ import {
   SecurityAuditPersistenceMapper,
   SecurityAuditPersistenceProps,
 } from '../mappers/security-audit-persistence.mapper';
-import { SecurityAuditPersistenceStrategy } from '../mappers/security-audit-persistence.strategy';
+import { SecurityAuditPersistenceStrategy } from '../strategies/security-audit-persistence.strategy';
 
 @Injectable()
 export class SecurityAuditRepository

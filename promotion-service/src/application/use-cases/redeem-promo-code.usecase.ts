@@ -12,7 +12,7 @@ import {
 } from '../../domain/exceptions/promotion.exceptions';
 import { PromoUsage } from '../../domain/aggregates/promo-usage.entity';
 import { PromoCodeValue } from '../../domain/value-objects';
-import { PromoUsagePersistenceMapper } from '../../infra/mappers/promo-usage-persistence.mapper';
+import { PromoUsagePersistenceMapper } from '../../infrastructure/persistence/mappers/promo-usage-persistence.mapper';
 import { RedeemPromoCommand } from '../commands/redeem-promo.command';
 
 @Injectable()

@@ -3,10 +3,10 @@ import { Prisma } from '@prisma/client';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 import { ListResult } from '@shared/common/utils/pagination/types/pagination.types';
 import { PrismaUtil } from '@shared/common/utils/pagination/utils/prisma.util';
-import { ISupplierReadRepository, SupplierSearchCriteria } from '../../application/queries/supplier.queries';
-import { SupplierResponseDto } from '../../application/dtos/responses/supplier.response.dto';
+import { ISupplierReadRepository, SupplierSearchCriteria } from '../../../application/queries/supplier.queries';
+import { SupplierResponseDto } from '../../../application/dtos/responses/supplier.response.dto';
 import { SupplierPersistenceMapper } from '../mappers/supplier-persistence.mapper';
-import { SupplierDtoMapper } from '../../application/mappers/supplier-dto.mapper';
+import { SupplierDtoMapper } from '../../../application/mappers/supplier-dto.mapper';
 
 @Injectable()
 export class SupplierReadRepository implements ISupplierReadRepository {

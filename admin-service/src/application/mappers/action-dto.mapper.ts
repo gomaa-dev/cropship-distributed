@@ -1,5 +1,5 @@
 import { AdminAction } from '../../domain/aggregates/admin-action.entity';
-import { AdminActionResponseDto } from '../../application/dtos/responses/action.dto';
+import { AdminActionResponseDto } from '../../api/dtos/responses/action.dto';
 
 export class ActionDtoMapper {
   static toResponse(action: any): AdminActionResponseDto {

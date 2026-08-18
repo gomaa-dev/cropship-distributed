@@ -9,9 +9,9 @@ import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 import { ActiveSubscription } from './entities/active-subscription.entity';
 import { CustomerAddress } from './entities/customer-address.entity';
 
-import { CustomerAddressId } from './value-objects/customer-address-id.vo';
-import { CustomerCoordinates } from './value-objects/customer-coordinates.vo';
-import { LoyaltyPoints } from './value-objects/loyality-points.vo';
+import { CustomerAddressId } from './customer/value-objects/customer-address-id.vo';
+import { CustomerCoordinates } from './customer/value-objects/customer-coordinates.vo';
+import { LoyaltyPoints } from './customer/value-objects/loyality-points.vo';
 
 import {
   AddressAddedEvent,
@@ -31,7 +31,7 @@ import {
   SubscriptionReactivatedEvent,
   SubscriptionRenewedEvent,
   TrialPeriodEndedEvent,
-} from '../../events/customer';
+} from '../events/customer';
 import {
   AddressNotFoundException,
   CannotRemoveDefaultAddressException,
@@ -43,7 +43,7 @@ import {
   NoActiveSubscriptionException,
   PlanAlreadyActiveException,
 } from '../../domain/exceptions/customer.exceptions';
-import { QuotaConfig } from '../subscription-plan/value-objects/quota-limits.vo';
+import { QuotaConfig } from './subscription-plan/value-objects/quota-limits.vo';
 
 /**
  * Interface defining the internal state of the Customer.

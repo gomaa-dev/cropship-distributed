@@ -26,7 +26,7 @@ export interface ProductImagesDTO {
   gallery: string[];
 }
 
-import { InvalidProductImageException } from '../../domain/exceptions/product.exceptions';
+import { InvalidProductImageException } from '../../exceptions/product.exceptions';
 
 export class ProductImages {
   private readonly images: ReadonlyArray<ImageData>;

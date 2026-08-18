@@ -9,8 +9,8 @@ import {
   SupplierType,
   UserCountry,
   UserRole,
-} from '../../../../shared/domain/enums';
-import { NotificationSettingsDto } from '../../../notification/internal/domain/contracts/notification-settings.read-repository.interface';
+} from '../../domain/enums';
+import { NotificationSettingsDto } from '../../contracts/notification/notification-settings.read-repository.interface';
 import { CreateUserCommand } from '../../internal/application/commands/create-user.command';
 
 export interface UserPublicDto {

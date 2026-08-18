@@ -14,9 +14,9 @@ import { TieredStorageConfig } from '../../infra/config/tiered-storage.config';
 
 import { CriticalAuditEventType, AuditEntityType, SecurityAuditEventType, Prisma } from '@prisma/client';
 
-import { CriticalAuditPersistenceMapper } from '../../infra/mappers/critical-audit-persistence.mapper';
-import { SecurityAuditPersistenceMapper } from '../../infra/mappers/security-audit-persistence.mapper';
-import { ActivityLogPersistenceMapper } from '../../infra/mappers/activity-log-persistence.mapper';
+import { CriticalAuditPersistenceMapper } from '../../infrastructure/persistence/mappers/critical-audit-persistence.mapper';
+import { SecurityAuditPersistenceMapper } from '../../infrastructure/persistence/mappers/security-audit-persistence.mapper';
+import { ActivityLogPersistenceMapper } from '../../infrastructure/persistence/mappers/activity-log-persistence.mapper';
 import { CriticalAuditDtoMapper } from '../mappers/critical-audit-dto.mapper';
 import { SecurityAuditDtoMapper } from '../mappers/security-audit-dto.mapper';
 import { ActivityLogDtoMapper } from '../mappers/activity-log-dto.mapper';

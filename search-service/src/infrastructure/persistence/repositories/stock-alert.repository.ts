@@ -4,7 +4,7 @@ import { BaseRepository } from '@shared/infra/persistence/base.repository';
 import { IStockAlertRepository } from '../../../domain/contracts/stock-alert-repository.interface';
 import { StockAlert, StockAlertProps } from '../../../domain/aggregates/stock-alert.aggregate';
 import { StockAlertPersistenceMapper } from '../mappers/stock-alert-persistence.mapper';
-import { StockAlertPersistenceStrategy } from '../mappers/stock-alert-persistence.strategy';
+import { StockAlertPersistenceStrategy } from '../strategies/stock-alert-persistence.strategy';
 import { StockAlertEntity } from '@prisma/client';
 
 @Injectable()

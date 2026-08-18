@@ -5,7 +5,7 @@ import type { ISearchAnalyticsRepository } from '../../domain/contracts/search-a
 import type { ISearchRepository } from '../../domain/contracts/search.repository.interface';
 import { SearchProductsResult } from '../../domain/contracts/search.repository.interface';
 import { SearchTerm } from '../../domain/aggregates/value-objects/search-term.vo';
-import { SearchHistoryRepository } from '../../infra/repos/search-history.repository';
+import { SearchHistoryRepository } from '../../infrastructure/persistence/repositories/search-history.repository';
 
 @Injectable()
 export class SearchProductsUseCase {

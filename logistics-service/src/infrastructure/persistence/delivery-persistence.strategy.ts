@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma, DeliveryStatus } from '@prisma/client';
 import { BasePersistenceStrategy } from '@shared/infra/persistence/base-persistence.strategy';
-import { Delivery, DeliveryProps } from '../../../domain/aggregates/delivery.entity';
+import { Delivery, DeliveryProps } from '../../domain/aggregates/delivery.entity';
 import { DeliveryPersistenceMapper, DeliveryPersistenceProps } from './delivery-persistence.mapper';
 
 @Injectable()

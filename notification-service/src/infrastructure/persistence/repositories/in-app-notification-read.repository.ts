@@ -5,7 +5,7 @@ import {
   InboxQueryOptions,
   CursorPaginatedResult,
 } from '../../../domain/contracts/in-app-notification-read.repository.interface';
-import { InAppNotificationDto } from '../../application/dtos/in-app-notification.dto';
+import { InAppNotificationDto } from '../../../application/dtos/in-app-notification.dto';
 
 @Injectable()
 export class InAppNotificationReadRepository implements IInAppNotificationReadRepository {

@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ProductAggregate } from '../domain/aggregates/product.aggregate';
+import { ProductAggregate } from '../../domain/aggregates/product.aggregate';
 
 @Injectable()
 export class CreateProductUseCase {

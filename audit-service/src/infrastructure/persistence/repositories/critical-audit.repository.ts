@@ -11,7 +11,7 @@ import {
   CriticalAuditPersistenceMapper,
   CriticalAuditPersistenceProps,
 } from '../mappers/critical-audit-persistence.mapper';
-import { CriticalAuditPersistenceStrategy } from '../mappers/critical-audit-persistence.strategy';
+import { CriticalAuditPersistenceStrategy } from '../strategies/critical-audit-persistence.strategy';
 
 @Injectable()
 export class CriticalAuditRepository

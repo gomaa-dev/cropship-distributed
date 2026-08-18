@@ -1,4 +1,4 @@
-import { InvalidCoordinatesException } from '../../../domain/exceptions/customer.exceptions';
+import { InvalidCoordinatesException } from '../../../exceptions/customer.exceptions';
 
 export class CustomerCoordinates {
   private constructor(

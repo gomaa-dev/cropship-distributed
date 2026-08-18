@@ -5,17 +5,17 @@ import { IntervalType } from '@shared/domain/enums';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { SubscriptionPlanId } from '@supplier/domain/value-objects/subscription-plan-id.vo';
 
-import { PlanBenefits } from './value-objects/plan-benefits.vo';
-import { QuotaConfig, QuotaLimits } from './value-objects/quota-limits.vo';
+import { PlanBenefits } from './subscription-plan/value-objects/plan-benefits.vo';
+import { QuotaConfig, QuotaLimits } from './subscription-plan/value-objects/quota-limits.vo';
 
-import { EarlyAccessEnabledEvent } from '../../events/subscription-plan/early-access-enabled-event';
-import { PlanActivatedEvent } from '../../events/subscription-plan/plan-activated-event';
-import { PlanBenefitAddedEvent } from '../../events/subscription-plan/plan-benefit-added-event';
-import { PlanBenefitRemovedEvent } from '../../events/subscription-plan/plan-benefit-removed-event';
-import { PlanDeactivatedEvent } from '../../events/subscription-plan/plan-deactivated-event';
-import { PlanNameUpdatedEvent } from '../../events/subscription-plan/plan-name-updated-event';
-import { PlanPricingUpdatedEvent } from '../../events/subscription-plan/plan-pricing-updated-event';
-import { TrialPeriodUpdatedEvent } from '../../events/subscription-plan/trial-period-updated-event';
+import { EarlyAccessEnabledEvent } from '../events/subscription-plan/early-access-enabled-event';
+import { PlanActivatedEvent } from '../events/subscription-plan/plan-activated-event';
+import { PlanBenefitAddedEvent } from '../events/subscription-plan/plan-benefit-added-event';
+import { PlanBenefitRemovedEvent } from '../events/subscription-plan/plan-benefit-removed-event';
+import { PlanDeactivatedEvent } from '../events/subscription-plan/plan-deactivated-event';
+import { PlanNameUpdatedEvent } from '../events/subscription-plan/plan-name-updated-event';
+import { PlanPricingUpdatedEvent } from '../events/subscription-plan/plan-pricing-updated-event';
+import { TrialPeriodUpdatedEvent } from '../events/subscription-plan/trial-period-updated-event';
 import {
   BenefitEmptyException,
   DaysExceedTotalException,

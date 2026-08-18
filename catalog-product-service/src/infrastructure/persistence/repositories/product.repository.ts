@@ -10,7 +10,7 @@ import {
   ProductPersistenceMapper,
   ProductPersistenceProps,
 } from '../mappers/product-persistence.mapper';
-import { ProductPersistenceStrategy } from '../mappers/product-persistence.strategy';
+import { ProductPersistenceStrategy } from '../strategies/product-persistence.strategy';
 
 @Injectable()
 export class ProductRepository

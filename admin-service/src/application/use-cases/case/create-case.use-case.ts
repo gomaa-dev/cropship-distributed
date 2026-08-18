@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import * as crypto from 'crypto';
 
-import { DepartmentNotFoundException } from '../../domain/exceptions/admin.exceptions';
+import { DepartmentNotFoundException } from '../../../domain/exceptions/admin.exceptions';
 
 import { AdminId } from '@admin/domain/value-objects/admin-id.vo';
 import { ICaseRepository } from '../../../domain/contracts/case.repository.interface';

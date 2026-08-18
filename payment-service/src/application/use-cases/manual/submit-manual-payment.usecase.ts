@@ -1,6 +1,6 @@
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 import { SubmitPaymentDto } from '@modules/payment/api/dto/manual/submit-payment.dto';
-import { IPaymentRepository } from '../../domain/contracts/payment.repository.interface';
+import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 import { PaymentTransaction } from '../../domain/aggregates/entities/payment-transaction.entity';
 import { BadRequestException, ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PaymentTransactionType, PaymentMethod } from '../../../domain/enums/prisma-enums';
