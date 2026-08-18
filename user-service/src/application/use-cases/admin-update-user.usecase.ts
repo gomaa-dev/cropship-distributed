@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { UserPublicDto } from '@shared/api/user/user-api.interface';
+import { UserPublicDto } from '@shared/contracts/user/api/user-api.interface';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 
 import { IUserRepository } from '../../domain/contracts/user.repository.interface';
@@ -85,5 +85,6 @@ export class AdminUpdateUserUseCase {
     return UserDtoMapper.toPublicDto(user);
   }
 }
+
 
 

@@ -3,7 +3,7 @@ import {
   UserIdentityDto,
   UserListDto,
   UserPublicDto,
-} from '@shared/api/user/user-api.interface';
+} from '@shared/contracts/user/api/user-api.interface';
 import { PaginatedResult } from '@shared/common/utils/pagination/types/pagination.types';
 import { UserRole } from '@shared/domain/enums';
 
@@ -30,6 +30,7 @@ export abstract class IUserQueryService {
   abstract findIdentityByPhoneNumber(phoneNumber: string): Promise<UserIdentityDto | null>;
   abstract list(query: ListUsersQuery): Promise<PaginatedResult<UserListDto>>;
 }
+
 
 
 

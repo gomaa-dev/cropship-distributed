@@ -5,15 +5,16 @@ import {
   UserCompleteDto,
   UserIdentityDto,
   UserPublicDto,
-} from '@shared/api/user/user-api.interface';
+  UserId as SharedUserId, NotificationSettingsDto
+} from '@shared/contracts/user/api/user-api.interface';
 import { UserRole } from '@shared/domain/enums';
 
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId as LocalUserId } from '@user/domain/value-objects/user-id.vo';
 
 import { PasswordChangeReason } from '@shared/domain/enums/password-change-reason.enum';
-import { NotificationSettingsDto } from '@shared/contracts/notification/notification-settings.read-repository.interface';
 import { IUserRepository } from '../../domain/contracts/user.repository.interface';
 import { UpdateUserCommand } from '../commands/update-user.command';
+import { CreateUserCommand } from '../commands/create-user.command';
 import { IUserQueryService } from '../contracts/user-query.service.interface';
 import { UserDtoMapper } from '../mappers/user-dto.mapper';
 import { ActivateUserUseCase } from '../use-cases/activate-user.usecase';
@@ -31,13 +32,14 @@ export class UserAPI implements IUserAPI {
     private readonly deactivateUserUseCase: DeactivateUserUseCase,
     private readonly userRepo: IUserRepository,
   ) {}
-  async findIdentityById(userId: UserId): Promise<UserIdentityDto | null> {
-    return await this.userQueryService.findIdentityById(userId);
+
+  async findIdentityById(userId: SharedUserId): Promise<UserIdentityDto | null> {
+    return await this.userQueryService.findIdentityById(LocalUserId.fromString(userId));
   }
 
   async createUser(data: CreateUserDto): Promise<UserIdentityDto> {
-    const user = await this.createUserUseCase.execute(data.toCommand());
-    const identity = await this.userQueryService.findIdentityById(UserId.fromString(user.id.value));
+    const user = await this.createUserUseCase.execute({ ...data } as CreateUserCommand);
+    const identity = await this.userQueryService.findIdentityById(LocalUserId.fromString(user.id.value));
     return identity || UserDtoMapper.toIdentityDto(user);
   }
 
@@ -49,10 +51,6 @@ export class UserAPI implements IUserAPI {
     return this.userQueryService.getPublicByEmail(email);
   }
 
-  /**
-   * For Auth Module specifically.
-   * Uses Identity DTO to securely pass the password hash internally.
-   */
   async findIdentityByEmail(email: string): Promise<UserIdentityDto | null> {
     return await this.userQueryService.findIdentityByEmail(email);
   }
@@ -65,8 +63,8 @@ export class UserAPI implements IUserAPI {
     return await this.userQueryService.findIdentityByPhoneNumber(phoneNumber);
   }
 
-  async findCompleteById(userId: UserId): Promise<UserCompleteDto | null> {
-    return await this.userQueryService.findCompleteById(userId);
+  async findCompleteById(userId: SharedUserId): Promise<UserCompleteDto | null> {
+    return await this.userQueryService.findCompleteById(LocalUserId.fromString(userId));
   }
 
   async findCompleteByCustomerId(customerId: string): Promise<UserCompleteDto | null> {
@@ -85,29 +83,34 @@ export class UserAPI implements IUserAPI {
     return await this.userQueryService.findCompleteByEmail(email);
   }
 
-  async updatePhoneNumber(userId: UserId, phoneNumber: string): Promise<void> {
+  async updatePhoneNumber(userId: SharedUserId, phoneNumber: string): Promise<void> {
     const command: UpdateUserCommand = { phoneNumber, isSystemAction: true };
-    await this.updateUserProfileUseCase.execute(userId, command);
+    await this.updateUserProfileUseCase.execute(LocalUserId.fromString(userId), command);
   }
 
-  async getRole(userId: UserId): Promise<UserRole> {
-    return this.userQueryService.getRole(userId);
+  async getRole(userId: SharedUserId): Promise<UserRole> {
+    return this.userQueryService.getRole(LocalUserId.fromString(userId));
   }
 
-  async getNotificationPreferences(userId: UserId): Promise<NotificationSettingsDto> {
-    return this.userQueryService.getNotificationSettings(userId);
+  async getNotificationPreferences(userId: SharedUserId): Promise<NotificationSettingsDto> {
+    const settings = await this.userQueryService.getNotificationSettings(LocalUserId.fromString(userId));
+    return {
+      email: settings.preferences.some(p => p.channel === 'EMAIL' && p.enabled),
+      sms: settings.preferences.some(p => p.channel === 'SMS' && p.enabled),
+      push: settings.preferences.some(p => p.channel === 'PUSH' && p.enabled),
+    };
   }
 
-  async verifyEmail(userId: UserId): Promise<void> {
-    const user = await this.userRepo.findById(userId);
+  async verifyEmail(userId: SharedUserId): Promise<void> {
+    const user = await this.userRepo.findById(LocalUserId.fromString(userId));
     if (user) {
       user.verifyEmail();
       await this.userRepo.save(user);
     }
   }
 
-  async verifyPhone(userId: UserId): Promise<void> {
-    const user = await this.userRepo.findById(userId);
+  async verifyPhone(userId: SharedUserId): Promise<void> {
+    const user = await this.userRepo.findById(LocalUserId.fromString(userId));
     if (user) {
       user.verifyPhone();
       await this.userRepo.save(user);
@@ -115,11 +118,11 @@ export class UserAPI implements IUserAPI {
   }
 
   async updatePassword(
-    userId: UserId,
+    userId: SharedUserId,
     passwordHash: string,
     passwordChangeReason: PasswordChangeReason,
   ): Promise<void> {
-    const user = await this.userRepo.findById(userId);
+    const user = await this.userRepo.findById(LocalUserId.fromString(userId));
     if (user) {
       user.changePassword(passwordHash, passwordChangeReason);
       await this.userRepo.save(user);
@@ -144,7 +147,6 @@ export class UserAPI implements IUserAPI {
     );
   }
 }
-
 
 
 
