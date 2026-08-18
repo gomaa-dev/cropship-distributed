@@ -1,0 +1,729 @@
+src/admin-service.module.ts(5,37): error TS2307: Cannot find module './infrastructure/persistence/repositories/admin-read.repository' or its corresponding type declarations.
+src/admin-service.module.ts(6,36): error TS2307: Cannot find module './infrastructure/persistence/repositories/case-read.repository' or its corresponding type declarations.
+src/admin-service.module.ts(7,44): error TS2307: Cannot find module './infrastructure/persistence/repositories/config-read.repository' or its corresponding type declarations.
+src/admin-service.module.ts(8,33): error TS2307: Cannot find module './infrastructure/persistence/repositories/admin.repository' or its corresponding type declarations.
+src/admin-service.module.ts(9,32): error TS2307: Cannot find module './infrastructure/persistence/repositories/case.repository' or its corresponding type declarations.
+src/admin-service.module.ts(10,38): error TS2307: Cannot find module './infrastructure/persistence/repositories/department.repository' or its corresponding type declarations.
+src/admin-service.module.ts(11,34): error TS2307: Cannot find module './infrastructure/persistence/repositories/config.repository' or its corresponding type declarations.
+src/admin-service.module.ts(12,33): error TS2307: Cannot find module './infrastructure/persistence/repositories/legal.repository' or its corresponding type declarations.
+src/application/api/admin-api.impl.ts(4,43): error TS2307: Cannot find module '@shared/api/admin-api.interface' or its corresponding type declarations.
+src/application/api/admin-api.impl.ts(9,34): error TS2307: Cannot find module '../../api/dtos/responses/admin.dto' or its corresponding type declarations.
+src/application/api/system-config-api.impl.ts(3,58): error TS2307: Cannot find module '@shared/api/system-config-api.interface' or its corresponding type declarations.
+src/application/api/system-config-api.impl.ts(7,42): error TS2307: Cannot find module '../../infra/cache/system-config-cache.service' or its corresponding type declarations.
+src/application/contracts/admin-promo.gateway.interface.ts(1,39): error TS2307: Cannot find module '@modules/promotion/internal/application/commands/create-campaign.command' or its corresponding type declarations.
+src/application/contracts/admin-promo.gateway.interface.ts(2,40): error TS2307: Cannot find module '@modules/promotion/internal/application/commands/create-promo-code.command' or its corresponding type declarations.
+src/application/mappers/action-dto.mapper.ts(2,40): error TS2307: Cannot find module '../../api/dtos/responses/action.dto' or its corresponding type declarations.
+src/application/mappers/admin-dto.mapper.ts(2,34): error TS2307: Cannot find module '../../api/dtos/responses/admin.dto' or its corresponding type declarations.
+src/application/mappers/case-dto.mapper.ts(2,33): error TS2307: Cannot find module '../../api/dtos/responses/case.dto' or its corresponding type declarations.
+src/application/mappers/config-response.mapper.ts(2,40): error TS2307: Cannot find module '../../api/dtos/responses/config-entry.response.dto' or its corresponding type declarations.
+src/application/queries/admin-query.service.ts(3,36): error TS2307: Cannot find module '../../api/dtos/requests/action-list.query.dto' or its corresponding type declarations.
+src/application/queries/admin-query.service.ts(4,36): error TS2307: Cannot find module '../../api/dtos/requests/admin-list.query.dto' or its corresponding type declarations.
+src/application/queries/admin-query.service.ts(5,44): error TS2307: Cannot find module '../../api/dtos/responses/action.dto' or its corresponding type declarations.
+src/application/queries/admin-query.service.ts(6,56): error TS2307: Cannot find module '../../api/dtos/responses/admin.dto' or its corresponding type declarations.
+src/application/queries/admin.query.service.ts(13,26): error TS2339: Property 'findById' does not exist on type 'IAdminReadRepository'.
+src/application/queries/admin.query.service.ts(17,26): error TS2339: Property 'findByEmail' does not exist on type 'IAdminReadRepository'.
+src/application/queries/admin.query.service.ts(21,26): error TS2339: Property 'findAll' does not exist on type 'IAdminReadRepository'.
+src/application/queries/case-query.service.ts(2,54): error TS2307: Cannot find module '../../api/dtos/responses/case.dto' or its corresponding type declarations.
+src/application/queries/case.query.service.ts(13,26): error TS2339: Property 'findById' does not exist on type 'ICaseReadRepository'.
+src/application/queries/case.query.service.ts(17,26): error TS2551: Property 'findByAssignee' does not exist on type 'ICaseReadRepository'. Did you mean 'findByAssigneeId'?
+src/application/queries/case.query.service.ts(21,26): error TS2339: Property 'findAll' does not exist on type 'ICaseReadRepository'.
+src/application/queries/system-config-query.service.ts(6,36): error TS2307: Cannot find module '../../api/dtos/requests/list-config.query.dto' or its corresponding type declarations.
+src/application/queries/system-config-query.service.ts(7,40): error TS2307: Cannot find module '../../api/dtos/responses/config-entry.response.dto' or its corresponding type declarations.
+src/application/use-cases/case.use-cases.ts(23,23): error TS2673: Constructor of class 'AdminCase' is private and only accessible within the class declaration.
+src/application/use-cases/case.use-cases.ts(52,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(54,15): error TS2540: Cannot assign to 'assignedToId' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(55,15): error TS2540: Cannot assign to 'status' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(56,15): error TS2554: Expected 2 arguments, but got 0.
+src/application/use-cases/case.use-cases.ts(69,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(71,15): error TS2540: Cannot assign to 'escalatedToId' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(72,15): error TS2540: Cannot assign to 'escalationReason' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(73,15): error TS2540: Cannot assign to 'escalatedAt' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(74,15): error TS2540: Cannot assign to 'status' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(75,15): error TS2554: Expected 3 arguments, but got 0.
+src/application/use-cases/case.use-cases.ts(88,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(90,15): error TS2540: Cannot assign to 'resolutionNotes' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(91,15): error TS2540: Cannot assign to 'resolvedAt' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(92,15): error TS2540: Cannot assign to 'status' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(93,15): error TS2339: Property 'resolve' does not exist on type 'AdminCase'.
+src/application/use-cases/case.use-cases.ts(106,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(108,15): error TS2540: Cannot assign to 'status' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(109,15): error TS2339: Property 'updatedAt' does not exist on type 'AdminCase'.
+src/application/use-cases/case.use-cases.ts(122,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(124,15): error TS2540: Cannot assign to 'comments' because it is a read-only property.
+src/application/use-cases/case.use-cases.ts(133,15): error TS2554: Expected 3-5 arguments, but got 0.
+src/application/use-cases/case.use-cases.ts(146,52): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CaseId'.
+src/application/use-cases/case.use-cases.ts(148,15): error TS2339: Property 'updatedAt' does not exist on type 'AdminCase'.
+src/application/use-cases/case/add-comment.use-case.ts(2,39): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/case/assign-case.use-case.ts(6,8): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/case/create-case.use-case.ts(4,45): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/case/escalate-case.use-case.ts(3,34): error TS2307: Cannot find module '@modules/admin/internal/domain/contracts/admin.repository.interface' or its corresponding type declarations.
+src/application/use-cases/case/escalate-case.use-case.ts(7,8): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/case/resolve-case.use-case.ts(3,39): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/case/transition-status.use-case.ts(3,39): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/config.use-cases.ts(2,35): error TS2307: Cannot find module '../../domain/contracts/config.repository.interface' or its corresponding type declarations.
+src/application/use-cases/config.use-cases.ts(14,20): error TS2673: Constructor of class 'SystemConfig' is private and only accessible within the class declaration.
+src/application/use-cases/department.use-cases.ts(14,18): error TS2673: Constructor of class 'AdminDepartment' is private and only accessible within the class declaration.
+src/application/use-cases/department.use-cases.ts(35,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DepartmentId'.
+src/application/use-cases/department.use-cases.ts(37,38): error TS2540: Cannot assign to 'name' because it is a read-only property.
+src/application/use-cases/department.use-cases.ts(38,45): error TS2540: Cannot assign to 'description' because it is a read-only property.
+src/application/use-cases/department.use-cases.ts(39,58): error TS2540: Cannot assign to 'escalationTimeoutMinutes' because it is a read-only property.
+src/application/use-cases/department.use-cases.ts(40,10): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+src/application/use-cases/department/update-department.use-case.ts(2,45): error TS2307: Cannot find module '@modules/admin/internal/domain/exceptions/admin.exceptions' or its corresponding type declarations.
+src/application/use-cases/legal.use-case.ts(2,34): error TS2307: Cannot find module '../../domain/contracts/legal.repository.interface' or its corresponding type declarations.
+src/application/use-cases/manage-admin.use-case.ts(14,19): error TS2673: Constructor of class 'Admin' is private and only accessible within the class declaration.
+src/application/use-cases/manage-admin.use-case.ts(30,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'AdminId'.
+src/application/use-cases/manage-admin.use-case.ts(32,11): error TS2554: Expected 2 arguments, but got 0.
+src/application/use-cases/manage-admin.use-case.ts(37,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'AdminId'.
+src/application/use-cases/manage-admin.use-case.ts(39,11): error TS2540: Cannot assign to 'role' because it is a read-only property.
+src/application/use-cases/manage-admin.use-case.ts(40,28): error TS2540: Cannot assign to 'permissions' because it is a read-only property.
+src/application/use-cases/management/admin-promo.use-case.ts(2,39): error TS2307: Cannot find module '@modules/promotion/internal/application/commands/create-campaign.command' or its corresponding type declarations.
+src/application/use-cases/management/admin-promo.use-case.ts(3,40): error TS2307: Cannot find module '@modules/promotion/internal/application/commands/create-promo-code.command' or its corresponding type declarations.
+src/domain/aggregates/admin-action.aggregate.ts(5,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/aggregates/admin-action.entity.ts(3,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/aggregates/admin-case.aggregate.ts(5,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/aggregates/admin.aggregate.ts(7,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/aggregates/case-status-history.entity.ts(3,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/contracts/action-read-repository.interface.ts(3,44): error TS2307: Cannot find module '../../api/dtos/responses/action.dto' or its corresponding type declarations.
+src/domain/contracts/action-read.repository.interface.ts(3,44): error TS2307: Cannot find module '../../api/dtos/responses/action.dto' or its corresponding type declarations.
+src/domain/contracts/admin-read-repository.interface.ts(1,36): error TS2307: Cannot find module '../../api/dtos/requests/admin-list.query.dto' or its corresponding type declarations.
+src/domain/contracts/admin-read-repository.interface.ts(2,56): error TS2307: Cannot find module '../../api/dtos/responses/admin.dto' or its corresponding type declarations.
+src/domain/contracts/admin-read.repository.interface.ts(1,36): error TS2307: Cannot find module '../../api/dtos/requests/admin-list.query.dto' or its corresponding type declarations.
+src/domain/contracts/admin-read.repository.interface.ts(2,56): error TS2307: Cannot find module '../../api/dtos/responses/admin.dto' or its corresponding type declarations.
+src/domain/contracts/admin-repository.interface.ts(6,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/contracts/case-read-repository.interface.ts(1,54): error TS2307: Cannot find module '../../api/dtos/responses/case.dto' or its corresponding type declarations.
+src/domain/contracts/case-read.repository.interface.ts(1,54): error TS2307: Cannot find module '../../api/dtos/responses/case.dto' or its corresponding type declarations.
+src/domain/contracts/case-repository.interface.ts(1,25): error TS2307: Cannot find module '../../../../../shared/domain/value-object/admin-id.vo' or its corresponding type declarations.
+src/domain/events/admin-management.events.ts(11,8): error TS2307: Cannot find module '@modules/admin/shared/domain/events/events/admin-management.payloads' or its corresponding type declarations.
+../audit-service/src/application/mappers/activity-log-dto.mapper.ts(2,32): error TS2307: Cannot find module '../../api/dtos/responses/activity-log.dto' or its corresponding type declarations.
+../audit-service/src/application/mappers/critical-audit-dto.mapper.ts(2,34): error TS2307: Cannot find module '../../api/dtos/responses/critical-audit.dto' or its corresponding type declarations.
+../audit-service/src/application/mappers/security-audit-dto.mapper.ts(2,34): error TS2307: Cannot find module '../../api/dtos/responses/security-audit.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(7,34): error TS2307: Cannot find module '../../api/dtos/responses/critical-audit.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(8,34): error TS2307: Cannot find module '../../api/dtos/responses/security-audit.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(9,32): error TS2307: Cannot find module '../../api/dtos/responses/activity-log.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(10,37): error TS2307: Cannot find module '../../api/dtos/responses/compliance-report.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(11,35): error TS2307: Cannot find module '../../api/dtos/requests/generate-report.dto' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(12,34): error TS2307: Cannot find module '../../domain/services/hash-chain.service' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(13,37): error TS2307: Cannot find module '../../infra/config/tiered-storage.config' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(17,48): error TS2307: Cannot find module '../../infra/mappers/critical-audit-persistence.mapper' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(18,48): error TS2307: Cannot find module '../../infra/mappers/security-audit-persistence.mapper' or its corresponding type declarations.
+../audit-service/src/application/query-services/audit-query.service.ts(19,46): error TS2307: Cannot find module '../../infra/mappers/activity-log-persistence.mapper' or its corresponding type declarations.
+../audit-service/src/application/use-cases/record-activity-log.use-case.ts(12,17): error TS2673: Constructor of class 'ActivityLog' is private and only accessible within the class declaration.
+../audit-service/src/application/use-cases/record-critical-audit.use-case.ts(12,19): error TS2673: Constructor of class 'CriticalAudit' is private and only accessible within the class declaration.
+../audit-service/src/application/use-cases/record-security-audit.use-case.ts(12,19): error TS2673: Constructor of class 'SecurityAudit' is private and only accessible within the class declaration.
+../audit-service/src/audit-service.module.ts(10,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/audit-summary.repository' or its corresponding type declarations.
+../audit-service/src/audit-service.module.ts(11,37): error TS2307: Cannot find module './infrastructure/persistence/repositories/audit-read.repository' or its corresponding type declarations.
+../audit-service/src/infrastructure/persistence/repositories/activity-log.repository.ts(13,48): error TS2307: Cannot find module '../mappers/activity-log-persistence.strategy' or its corresponding type declarations.
+../audit-service/src/infrastructure/persistence/repositories/critical-audit.repository.ts(14,50): error TS2307: Cannot find module '../mappers/critical-audit-persistence.strategy' or its corresponding type declarations.
+../audit-service/src/infrastructure/persistence/repositories/security-audit.repository.ts(13,50): error TS2307: Cannot find module '../mappers/security-audit-persistence.strategy' or its corresponding type declarations.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(94,61): error TS2339: Property 'stockQuantity' does not exist on type 'ProductProps'.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(105,61): error TS2339: Property 'stockQuantity' does not exist on type 'ProductProps'.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(145,74): error TS2554: Expected 2-3 arguments, but got 4.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(149,47): error TS2339: Property 'reviews' does not exist on type 'ProductProps'.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(149,60): error TS7006: Parameter 'r' implicitly has an 'any' type.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(167,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(170,13): error TS2554: Expected 2 arguments, but got 1.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(171,81): error TS2554: Expected 2-3 arguments, but got 4.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(191,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(194,13): error TS2554: Expected 2 arguments, but got 1.
+../catalog-product-service/src/api/controllers/product-grpc.controller.ts(199,41): error TS2304: Cannot find name 'Product'.
+../catalog-product-service/src/application/api/product-api.impl.ts(4,66): error TS2307: Cannot find module '@modules/product/shared' or its corresponding type declarations.
+../catalog-product-service/src/application/api/product-api.impl.ts(30,33): error TS7006: Parameter 'url' implicitly has an 'any' type.
+../catalog-product-service/src/application/contracts/product-query.service.interface.ts(3,40): error TS2307: Cannot find module '../../api/dtos/requests/list-products.request.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/mappers/category-dto.mapper.ts(8,8): error TS2307: Cannot find module '../../api/dtos/responses/category.response.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/mappers/product-dto.mapper.ts(8,8): error TS2307: Cannot find module '../../../shared/dtos/product.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/mappers/wishlist-dto.mapper.ts(1,30): error TS2307: Cannot find module '../../domain/aggregates/wishlist-item.entity' or its corresponding type declarations.
+../catalog-product-service/src/application/mappers/wishlist-dto.mapper.ts(2,33): error TS2307: Cannot find module '../../../shared/dtos/wishlist-item.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/queries/category.query-service.ts(8,8): error TS2307: Cannot find module '../../api/dtos/responses/category.response.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/queries/product-query.service.ts(2,34): error TS2305: Module '"../../domain/contracts/product-read.repository.interface"' has no exported member 'ProductQueryFilters'.
+../catalog-product-service/src/application/queries/product-query.service.ts(13,33): error TS2339: Property 'findById' does not exist on type 'IProductReadRepository'.
+../catalog-product-service/src/application/queries/product-query.service.ts(17,33): error TS2339: Property 'findAll' does not exist on type 'IProductReadRepository'.
+../catalog-product-service/src/application/queries/wishlist-query.service.ts(5,47): error TS2307: Cannot find module '../../infra/mappers/wishlist-item-persistence.mapper' or its corresponding type declarations.
+../catalog-product-service/src/application/services/product-query.service.ts(8,40): error TS2307: Cannot find module '../../api/dtos/requests/list-products.request.dto' or its corresponding type declarations.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(16,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(19,44): error TS2554: Expected 1 arguments, but got 3.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(23,27): error TS2345: Argument of type 'CategoryId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(38,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(41,21): error TS2367: This comparison appears to be unintentional because the types 'string' and 'CategoryId | null' have no overlap.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(42,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(46,27): error TS2554: Expected 1 arguments, but got 3.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(50,27): error TS2345: Argument of type 'CategoryId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(65,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(68,14): error TS2339: Property 'delete' does not exist on type 'Category'.
+../catalog-product-service/src/application/use-cases/category.use-cases.ts(72,27): error TS2345: Argument of type 'CategoryId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/create-product.use-case.ts(2,34): error TS2307: Cannot find module '../domain/aggregates/product.aggregate' or its corresponding type declarations.
+../catalog-product-service/src/application/use-cases/discount.use-cases.ts(14,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/discount.use-cases.ts(17,25): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DiscountType'.
+../catalog-product-service/src/application/use-cases/discount.use-cases.ts(21,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/discount.use-cases.ts(35,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/discount.use-cases.ts(42,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(20,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(24,42): error TS2554: Expected 1 arguments, but got 7.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(28,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(47,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(51,57): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CategoryId'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(55,13): error TS2339: Property 'updateDetails' does not exist on type 'Product'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(59,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(74,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(77,13): error TS2339: Property 'delete' does not exist on type 'Product'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(81,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/product.use-cases.ts(94,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(14,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(17,40): error TS2554: Expected 2 arguments, but got 3.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(21,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(35,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(38,13): error TS2339: Property 'releaseStock' does not exist on type 'Product'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(42,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(56,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'ProductId'.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(59,49): error TS2554: Expected 3 arguments, but got 4.
+../catalog-product-service/src/application/use-cases/stock.use-cases.ts(63,26): error TS2345: Argument of type 'ProductId' is not assignable to parameter of type 'string'.
+../catalog-product-service/src/catalog-product-service.module.ts(5,36): error TS2307: Cannot find module './infrastructure/persistence/repositories/category.repository' or its corresponding type declarations.
+../catalog-product-service/src/catalog-product-service.module.ts(7,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/category-read.repository' or its corresponding type declarations.
+../catalog-product-service/src/catalog-product-service.module.ts(11,45): error TS2307: Cannot find module './infrastructure/persistence/strategies/category-persistence.strategy' or its corresponding type declarations.
+../catalog-product-service/src/catalog-product-service.module.ts(14,38): error TS2307: Cannot find module './infrastructure/kafka/producers/product-event.producer' or its corresponding type declarations.
+../catalog-product-service/src/domain/aggregates/category.aggregate.ts(5,54): error TS2307: Cannot find module './category.props' or its corresponding type declarations.
+../catalog-product-service/src/domain/contracts/category.read.repository.interface.ts(8,8): error TS2307: Cannot find module '../../api/dtos/responses/category.response.dto' or its corresponding type declarations.
+../catalog-product-service/src/domain/contracts/product-repository.interface.ts(1,27): error TS2307: Cannot find module '../../../../../shared/domain/value-object/product-id.vo' or its corresponding type declarations.
+../catalog-product-service/src/domain/entities/inventory-log.entity.ts(6,74): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/entities/product-review.entity.ts(17,71): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/events/product.events.ts(3,14): error TS2515: Non-abstract class 'ProductCreatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(4,83): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(7,14): error TS2515: Non-abstract class 'ProductPriceUpdatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(8,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(11,14): error TS2515: Non-abstract class 'ProductDeactivatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(12,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(15,14): error TS2515: Non-abstract class 'ProductActivatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(16,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(19,14): error TS2515: Non-abstract class 'StockAddedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(20,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(23,14): error TS2515: Non-abstract class 'StockRemovedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(24,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(27,14): error TS2515: Non-abstract class 'ProductReviewAddedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(28,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(31,14): error TS2515: Non-abstract class 'ProductReviewRemovedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(32,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(35,14): error TS2515: Non-abstract class 'ProductReviewUpdatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(36,88): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(39,14): error TS2515: Non-abstract class 'ProductDiscountUpdatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(40,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(43,14): error TS2515: Non-abstract class 'CategoryCreatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(44,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(47,14): error TS2515: Non-abstract class 'CategoryUpdatedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(48,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/events/product.events.ts(51,14): error TS2515: Non-abstract class 'CategoryDeletedEvent' does not implement inherited abstract member eventName from class 'DomainEvent<unknown>'.
+../catalog-product-service/src/domain/events/product.events.ts(52,54): error TS2554: Expected 2-3 arguments, but got 1.
+../catalog-product-service/src/domain/value-objects/product-images.vo.ts(29,46): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/value-objects/product-tags.vo.ts(4,44): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/value-objects/rating.vo.ts(5,40): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/value-objects/sku-vo.ts(2,37): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/domain/value-objects/sku.vo.ts(1,29): error TS2307: Cannot find module '../../shared/domain/base/value-object.base' or its corresponding type declarations.
+../catalog-product-service/src/domain/value-objects/sku.vo.ts(2,10): error TS2305: Module '"../exceptions/product.exceptions"' has no exported member 'ProductException'.
+../catalog-product-service/src/domain/value-objects/sku.vo.ts(15,17): error TS2339: Property 'props' does not exist on type 'Sku'.
+../catalog-product-service/src/domain/value-objects/sku.vo.ts(19,15): error TS2339: Property 'props' does not exist on type 'Sku'.
+../catalog-product-service/src/domain/value-objects/sku.vo.ts(19,35): error TS2339: Property 'props' does not exist on type 'Sku'.
+../catalog-product-service/src/domain/value-objects/stock-level.vo.ts(5,159): error TS2307: Cannot find module '../../exceptions/product.exceptions' or its corresponding type declarations.
+../catalog-product-service/src/infrastructure/persistence/repositories/product-read.repository.ts(9,35): error TS2307: Cannot find module '../../application/mappers/product-dto.mapper' or its corresponding type declarations.
+../catalog-product-service/src/infrastructure/persistence/repositories/product.repository.ts(13,44): error TS2307: Cannot find module '../mappers/product-persistence.strategy' or its corresponding type declarations.
+../customer-service/src/application/api/customer-api.impl.ts(9,8): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../customer-service/src/application/api/wishlist-api.impl.ts(2,30): error TS2307: Cannot find module '@shared/api/wishlist-api.interface' or its corresponding type declarations.
+../customer-service/src/application/api/wishlist-api.impl.ts(3,33): error TS2307: Cannot find module '@shared/dtos/wishlist-item.dto' or its corresponding type declarations.
+../customer-service/src/application/mappers/customer-dto.mapper.ts(3,42): error TS2307: Cannot find module '../../infra/mappers/customer/customer-read.mapper' or its corresponding type declarations.
+../customer-service/src/application/mappers/wishlist-dto.mapper.ts(1,30): error TS2307: Cannot find module '../../domain/aggregates/wishlist-item.entity' or its corresponding type declarations.
+../customer-service/src/application/mappers/wishlist-dto.mapper.ts(2,33): error TS2307: Cannot find module '@shared/dtos/wishlist-item.dto' or its corresponding type declarations.
+../customer-service/src/application/queries/wishlist-query.service.ts(5,47): error TS2307: Cannot find module '../../infra/mappers/wishlist-item-persistence.mapper' or its corresponding type declarations.
+../customer-service/src/application/use-cases/add-to-wishlist.usecase.ts(3,30): error TS2307: Cannot find module '../../domain/aggregates/wishlist-item.entity' or its corresponding type declarations.
+../customer-service/src/application/use-cases/add-to-wishlist.usecase.ts(7,29): error TS2307: Cannot find module '@shared/contracts/api/product-api.interface' or its corresponding type declarations.
+../customer-service/src/application/use-cases/add-to-wishlist.usecase.ts(8,33): error TS2307: Cannot find module '@shared/dtos/wishlist-item.dto' or its corresponding type declarations.
+../customer-service/src/application/use-cases/address.use-cases.ts(13,24): error TS2339: Property 'push' does not exist on type 'readonly CustomerAddress[]'.
+../customer-service/src/application/use-cases/address.use-cases.ts(13,29): error TS2673: Constructor of class 'CustomerAddress' is private and only accessible within the class declaration.
+../customer-service/src/application/use-cases/address.use-cases.ts(32,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/address.use-cases.ts(33,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/address.use-cases.ts(34,47): error TS2367: This comparison appears to be unintentional because the types 'CustomerAddressId' and 'string' have no overlap.
+../customer-service/src/application/use-cases/address.use-cases.ts(36,24): error TS2540: Cannot assign to 'city' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(37,26): error TS2540: Cannot assign to 'street' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(38,27): error TS2540: Cannot assign to 'country' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(39,10): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(48,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/address.use-cases.ts(49,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/address.use-cases.ts(50,14): error TS2540: Cannot assign to 'addresses' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(50,57): error TS2367: This comparison appears to be unintentional because the types 'CustomerAddressId' and 'string' have no overlap.
+../customer-service/src/application/use-cases/address.use-cases.ts(59,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/address.use-cases.ts(60,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/address.use-cases.ts(62,12): error TS2540: Cannot assign to 'isDefault' because it is a read-only property.
+../customer-service/src/application/use-cases/address.use-cases.ts(62,25): error TS2367: This comparison appears to be unintentional because the types 'CustomerAddressId' and 'string' have no overlap.
+../customer-service/src/application/use-cases/address.use-cases.ts(72,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/address.use-cases.ts(73,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/address.use-cases.ts(74,47): error TS2367: This comparison appears to be unintentional because the types 'CustomerAddressId' and 'string' have no overlap.
+../customer-service/src/application/use-cases/address.use-cases.ts(84,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/address.use-cases.ts(85,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/customer.use-cases.ts(11,22): error TS2673: Constructor of class 'Customer' is private and only accessible within the class declaration.
+../customer-service/src/application/use-cases/customer.use-cases.ts(28,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/customer.use-cases.ts(29,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/customer.use-cases.ts(38,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/customer.use-cases.ts(39,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/customer.use-cases.ts(41,14): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../customer-service/src/application/use-cases/subscription.use-cases.ts(9,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/subscription.use-cases.ts(11,14): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(13,14): error TS2339: Property 'wishlistItems' does not exist on type 'Customer'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(13,33): error TS2673: Constructor of class 'WishlistItem' is private and only accessible within the class declaration.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(27,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(28,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(29,14): error TS2339: Property 'wishlistItems' does not exist on type 'Customer'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(29,39): error TS2339: Property 'wishlistItems' does not exist on type 'Customer'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(29,60): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(38,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CustomerId'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(39,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../customer-service/src/application/use-cases/wishlist.use-cases.ts(40,38): error TS2339: Property 'wishlistItems' does not exist on type 'Customer'.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(9,36): error TS2307: Cannot find module './entities/active-subscription.entity' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(10,33): error TS2307: Cannot find module './entities/customer-address.entity' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(12,35): error TS2307: Cannot find module './value-objects/customer-address-id.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(13,37): error TS2307: Cannot find module './value-objects/customer-coordinates.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(14,31): error TS2307: Cannot find module './value-objects/loyality-points.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(34,8): error TS2307: Cannot find module '../../events/customer' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(45,8): error TS2307: Cannot find module '../../exceptions/customer.exceptions' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/customer.aggregate.ts(46,29): error TS2307: Cannot find module '../subscription-plan/value-objects/quota-limits.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(8,30): error TS2307: Cannot find module './value-objects/plan-benefits.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(9,42): error TS2307: Cannot find module './value-objects/quota-limits.vo' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(11,41): error TS2307: Cannot find module '../../events/subscription-plan/early-access-enabled-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(12,36): error TS2307: Cannot find module '../../events/subscription-plan/plan-activated-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(13,39): error TS2307: Cannot find module '../../events/subscription-plan/plan-benefit-added-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(14,41): error TS2307: Cannot find module '../../events/subscription-plan/plan-benefit-removed-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(15,38): error TS2307: Cannot find module '../../events/subscription-plan/plan-deactivated-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(16,38): error TS2307: Cannot find module '../../events/subscription-plan/plan-name-updated-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(17,41): error TS2307: Cannot find module '../../events/subscription-plan/plan-pricing-updated-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(18,41): error TS2307: Cannot find module '../../events/subscription-plan/trial-period-updated-event' or its corresponding type declarations.
+../customer-service/src/domain/aggregates/subscription-plan.aggregate.ts(33,8): error TS2307: Cannot find module '../../exceptions/customer.exceptions' or its corresponding type declarations.
+../customer-service/src/domain/contracts/subscription-plan-repository.interface.ts(4,34): error TS2307: Cannot find module '../../domain/models/subscription-plan/subscription-plan.aggregate' or its corresponding type declarations.
+../customer-service/src/domain/contracts/wishlist-item.repository.interface.ts(1,30): error TS2307: Cannot find module '../aggregates/wishlist-item.entity' or its corresponding type declarations.
+../customer-service/src/domain/entities/active-subscription.entity.ts(20,36): error TS2307: Cannot find module '../../../enums/subscription-status.type' or its corresponding type declarations.
+../customer-service/src/domain/entities/active-subscription.entity.ts(27,8): error TS2307: Cannot find module '../../../exceptions/customer.exceptions' or its corresponding type declarations.
+../customer-service/src/domain/entities/customer-address.entity.ts(5,47): error TS2307: Cannot find module '../../../exceptions/customer.exceptions' or its corresponding type declarations.
+../customer-service/src/domain/entities/customer-address.entity.ts(6,35): error TS2307: Cannot find module '../value-objects/customer-address-id.vo' or its corresponding type declarations.
+../customer-service/src/domain/entities/customer-address.entity.ts(7,37): error TS2307: Cannot find module '../value-objects/customer-coordinates.vo' or its corresponding type declarations.
+../customer-service/src/domain/entities/wishlist-item.entity.ts(4,32): error TS2307: Cannot find module '../value-objects/wishlist-item-id.vo' or its corresponding type declarations.
+../customer-service/src/domain/entities/wishlist-item.entity.ts(5,25): error TS2307: Cannot find module 'src/modules/product/internal/domain/aggregates/product.aggregate' or its corresponding type declarations.
+../customer-service/src/domain/entities/wishlist-item.entity.ts(6,53): error TS2307: Cannot find module 'src/modules/product/internal/application/mappers/product-dto.mapper' or its corresponding type declarations.
+../customer-service/src/domain/events/customer/subscription-plan-changed-event.ts(3,29): error TS2307: Cannot find module '../../models/subscription-plan/value-objects/quota-limits.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/active-subscription-persistence.mapper.ts(8,36): error TS2307: Cannot find module '../../../domain/aggregates/customer/entities/active-subscription.entity' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-address-persistence.mapper.ts(7,33): error TS2307: Cannot find module '../../../domain/aggregates/customer/entities/customer-address.entity' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-address-persistence.mapper.ts(8,35): error TS2307: Cannot find module '../../../domain/aggregates/customer/value-objects/customer-address-id.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-address-persistence.mapper.ts(9,37): error TS2307: Cannot find module '../../../domain/aggregates/customer/value-objects/customer-coordinates.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-persistence.mapper.ts(7,26): error TS2307: Cannot find module '../../../domain/aggregates/customer/customer.aggregate' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-persistence.mapper.ts(8,31): error TS2307: Cannot find module '../../../domain/aggregates/customer/value-objects/loyality-points.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-persistence.mapper.ts(95,42): error TS7006: Parameter 'addr' implicitly has an 'any' type.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-persistence.strategy.ts(6,41): error TS2307: Cannot find module '../../../domain/aggregates/customer/customer.aggregate' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/customer/customer-read.mapper.ts(10,8): error TS2307: Cannot find module '../../../domain/contracts/customer-read-repository.interface' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/subscription-plan/subscription-plan-persistence.mapper.ts(8,30): error TS2307: Cannot find module '@modules/customer/internal/domain/aggregates/subscription-plan/value-objects/plan-benefits.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/subscription-plan/subscription-plan-persistence.mapper.ts(13,8): error TS2307: Cannot find module '../../../domain/aggregates/subscription-plan/subscription-plan.aggregate' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/subscription-plan/subscription-plan-persistence.mapper.ts(14,29): error TS2307: Cannot find module '../../../domain/aggregates/subscription-plan/value-objects/quota-limits.vo' or its corresponding type declarations.
+../customer-service/src/infrastructure/persistence/mappers/subscription-plan/subscription-plan-persistence.strategy.ts(10,8): error TS2307: Cannot find module '../../../domain/aggregates/subscription-plan/subscription-plan.aggregate' or its corresponding type declarations.
+../logistics-service/src/application/api/logistics-api.impl.ts(3,52): error TS2307: Cannot find module '@shared/api/logistics-api.interface' or its corresponding type declarations.
+../logistics-service/src/application/mappers/delivery-dto.mapper.ts(2,29): error TS2307: Cannot find module '../../../shared/api/dtos/delivery.dto' or its corresponding type declarations.
+../logistics-service/src/application/mappers/driver-dto.mapper.ts(1,27): error TS2307: Cannot find module '../../../shared/api/dtos/driver.dto' or its corresponding type declarations.
+../logistics-service/src/application/queries/delivery-query.service.ts(11,55): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DeliveryId'.
+../logistics-service/src/application/services/logistics-query.service.ts(3,27): error TS2307: Cannot find module '@shared/contracts/api/dtos/driver.dto' or its corresponding type declarations.
+../logistics-service/src/application/services/logistics-query.service.ts(4,29): error TS2307: Cannot find module '@shared/contracts/api/dtos/delivery.dto' or its corresponding type declarations.
+../logistics-service/src/application/services/logistics-query.service.ts(5,41): error TS2307: Cannot find module 'src/modules/logistics/internal/infra/mappers/driver-persistence.mapper' or its corresponding type declarations.
+../logistics-service/src/application/services/logistics-query.service.ts(6,43): error TS2307: Cannot find module 'src/modules/logistics/internal/infra/mappers/delivery-persistence.mapper' or its corresponding type declarations.
+../logistics-service/src/application/services/logistics-query.service.ts(7,33): error TS2307: Cannot find module 'src/modules/logistics/internal/application/mappers/driver-dto.mapper' or its corresponding type declarations.
+../logistics-service/src/application/services/logistics-query.service.ts(8,35): error TS2307: Cannot find module 'src/modules/logistics/internal/application/mappers/delivery-dto.mapper' or its corresponding type declarations.
+../logistics-service/src/application/use-cases/assign-driver.use-case.ts(9,40): error TS2307: Cannot find module '../../domain/strategies/proximity-based.strategy' or its corresponding type declarations.
+../logistics-service/src/application/use-cases/assign-driver.use-case.ts(11,41): error TS2307: Cannot find module '../../infra/services/logistics-metrics.service' or its corresponding type declarations.
+../logistics-service/src/application/use-cases/finalize-delivery.use-case.ts(8,41): error TS2307: Cannot find module '../../infra/services/logistics-metrics.service' or its corresponding type declarations.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(15,59): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DeliveryId'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(16,60): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(18,56): error TS2339: Property 'findAvailable' does not exist on type 'IDriverRepository'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(20,70): error TS2345: Argument of type 'import("C:/CROPSHIP/cropship/microservices/logistics-service/src/domain/aggregates/delivery.entity").Delivery' is not assignable to parameter of type 'import("C:/CROPSHIP/cropship/microservices/logistics-service/src/domain/aggregates/delivery.aggregate").Delivery'.
+  Type 'Delivery' is missing the following properties from type 'Delivery': assignDriver, startDelivery, failAttempt, completeDelivery, and 2 more.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(23,22): error TS2339: Property 'assignDriver' does not exist on type 'Delivery'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(24,24): error TS2551: Property 'assignDelivery' does not exist on type 'Driver'. Did you mean 'assignToDelivery'?
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(35,59): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DeliveryId'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(36,60): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(37,18): error TS2339: Property 'startDelivery' does not exist on type 'Delivery'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(46,59): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DeliveryId'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(47,60): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(48,18): error TS2339: Property 'failAttempt' does not exist on type 'Delivery'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(60,59): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DeliveryId'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(61,60): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(64,18): error TS2339: Property 'completeDelivery' does not exist on type 'Delivery'.
+../logistics-service/src/application/use-cases/logistics.use-cases.ts(68,59): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DriverId'.
+../logistics-service/src/application/use-cases/update-courier-location.use-case.ts(6,33): error TS2307: Cannot find module '../../infra/services/geofence.service' or its corresponding type declarations.
+../logistics-service/src/application/use-cases/update-courier-location.use-case.ts(7,41): error TS2307: Cannot find module '../../infra/services/logistics-metrics.service' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/delivery-persistence.mapper.ts(6,26): error TS2307: Cannot find module '../../../domain/aggregates/delivery.entity' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/delivery-persistence.mapper.ts(7,33): error TS2307: Cannot find module '../../../domain/value-objects/delivery-attempt.vo' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/delivery-persistence.mapper.ts(83,40): error TS7006: Parameter 'a' implicitly has an 'any' type.
+../logistics-service/src/infrastructure/persistence/delivery-persistence.strategy.ts(4,41): error TS2307: Cannot find module '../../../domain/aggregates/delivery.entity' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/driver-persistence.mapper.ts(9,24): error TS2307: Cannot find module '../../../domain/aggregates/driver.aggregate' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/driver-persistence.mapper.ts(10,25): error TS2307: Cannot find module '../../../domain/value-objects/vehicle.vo' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/driver-persistence.strategy.ts(5,37): error TS2307: Cannot find module '../../../domain/aggregates/driver.aggregate' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/repositories/delivery.repository.ts(9,45): error TS2307: Cannot find module '../mappers/delivery-persistence.strategy' or its corresponding type declarations.
+../logistics-service/src/infrastructure/persistence/repositories/driver.repository.ts(16,43): error TS2307: Cannot find module '../mappers/driver-persistence.strategy' or its corresponding type declarations.
+../notification-service/src/application/use-cases/channels.use-cases.ts(12,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DispatchId'.
+../notification-service/src/application/use-cases/channels.use-cases.ts(16,14): error TS2339: Property 'addAttempt' does not exist on type 'NotificationDispatch'.
+../notification-service/src/application/use-cases/channels.use-cases.ts(36,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DispatchId'.
+../notification-service/src/application/use-cases/create-notification-dispatch.use-case.ts(16,54): error TS2307: Cannot find module '../../infra/services/notification-channel-resolution.service' or its corresponding type declarations.
+../notification-service/src/application/use-cases/dismiss-notification.use-case.ts(2,79): error TS2307: Cannot find module '@modules/notification/internal/domain/exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/application/use-cases/dispatch.use-cases.ts(24,22): error TS2673: Constructor of class 'NotificationDispatch' is private and only accessible within the class declaration.
+../notification-service/src/application/use-cases/dispatch.use-cases.ts(50,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'DispatchId'.
+../notification-service/src/application/use-cases/dispatch.use-cases.ts(52,14): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../notification-service/src/application/use-cases/get-dispatch.use-case.ts(2,55): error TS2307: Cannot find module '@modules/notification/internal/domain/exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/application/use-cases/get-notif-template-by-event.use-case.ts(3,55): error TS2307: Cannot find module '@modules/notification/internal/domain/exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/application/use-cases/inbox.use-cases.ts(30,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'InAppNotificationId'.
+../notification-service/src/application/use-cases/inbox.use-cases.ts(32,18): error TS2551: Property 'markRead' does not exist on type 'InAppNotification'. Did you mean 'markAsRead'?
+../notification-service/src/application/use-cases/inbox.use-cases.ts(45,41): error TS2339: Property 'findUnreadByUserId' does not exist on type 'IInAppNotificationRepository'.
+../notification-service/src/application/use-cases/inbox.use-cases.ts(61,56): error TS2345: Argument of type 'string' is not assignable to parameter of type 'InAppNotificationId'.
+../notification-service/src/application/use-cases/inbox.use-cases.ts(88,42): error TS2339: Property 'findExpired' does not exist on type 'IInAppNotificationRepository'.
+../notification-service/src/application/use-cases/inbox.use-cases.ts(90,28): error TS2339: Property 'delete' does not exist on type 'IInAppNotificationRepository'.
+../notification-service/src/application/use-cases/mark-notification-read.use-case.ts(3,79): error TS2307: Cannot find module '@modules/notification/internal/domain/exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/application/use-cases/settings.use-cases.ts(14,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'UserId'.
+../notification-service/src/application/use-cases/settings.use-cases.ts(16,18): error TS2673: Constructor of class 'NotificationSettings' is private and only accessible within the class declaration.
+../notification-service/src/application/use-cases/settings.use-cases.ts(28,52): error TS2339: Property 'emailEnabled' does not exist on type 'NotificationSettings'.
+../notification-service/src/application/use-cases/settings.use-cases.ts(29,50): error TS2551: Property 'smsEnabled' does not exist on type 'NotificationSettings'. Did you mean 'isEnabled'?
+../notification-service/src/application/use-cases/settings.use-cases.ts(30,51): error TS2551: Property 'pushEnabled' does not exist on type 'NotificationSettings'. Did you mean 'isEnabled'?
+../notification-service/src/application/use-cases/settings.use-cases.ts(31,55): error TS2339: Property 'whatsappEnabled' does not exist on type 'NotificationSettings'.
+../notification-service/src/application/use-cases/settings.use-cases.ts(33,26): error TS2345: Argument of type 'NotificationSettings | null' is not assignable to parameter of type 'NotificationSettings'.
+  Type 'null' is not assignable to type 'NotificationSettings'.
+../notification-service/src/application/use-cases/template.use-cases.ts(2,37): error TS2307: Cannot find module '../../domain/contracts/template.repository.interface' or its corresponding type declarations.
+../notification-service/src/application/use-cases/template.use-cases.ts(15,22): error TS2673: Constructor of class 'NotificationTemplate' is private and only accessible within the class declaration.
+../notification-service/src/application/use-cases/trigger-channel-fallback.use-case.ts(8,54): error TS2307: Cannot find module '../../infra/services/notification-channel-resolution.service' or its corresponding type declarations.
+../notification-service/src/application/use-cases/update-notification-template.use-case.ts(3,55): error TS2307: Cannot find module '@modules/notification/internal/domain/exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/domain/entities/channel-delivery-attempt.entity.ts(3,28): error TS2307: Cannot find module './value-objects/dispatch-id.vo' or its corresponding type declarations.
+../notification-service/src/domain/entities/notification-template-translation.entity.ts(1,28): error TS2307: Cannot find module './value-objects/template-id.vo' or its corresponding type declarations.
+../notification-service/src/domain/value-objects/event-code.vo.ts(1,43): error TS2307: Cannot find module '../../exceptions/notification.exceptions' or its corresponding type declarations.
+../notification-service/src/infrastructure/persistence/repositories/in-app-notification-read.repository.ts(8,38): error TS2307: Cannot find module '../../application/dtos/in-app-notification.dto' or its corresponding type declarations.
+../notification-service/src/infrastructure/persistence/repositories/notification-dispatch.repository.ts(22,8): error TS2307: Cannot find module '../mappers/dispatch-persistence.strategy' or its corresponding type declarations.
+../notification-service/src/infrastructure/persistence/repositories/notification-settings.repository.ts(16,57): error TS2307: Cannot find module '../mappers/settings-persistence.strategy' or its corresponding type declarations.
+../notification-service/src/infrastructure/persistence/repositories/notification-template.repository.ts(16,57): error TS2307: Cannot find module '../mappers/template-persistence.strategy' or its corresponding type declarations.
+../notification-service/src/infrastructure/persistence/repositories/notification-template.repository.ts(17,50): error TS2307: Cannot find module '../services/notification-template-cache.service' or its corresponding type declarations.
+../notification-service/src/notification-service.module.ts(3,31): error TS2307: Cannot find module './shared/prisma/prisma.service' or its corresponding type declarations.
+../notification-service/src/notification-service.module.ts(15,44): error TS2307: Cannot find module './infrastructure/persistence/repositories/notification-read.repository' or its corresponding type declarations.
+../notification-service/src/notification-service.module.ts(16,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/template-read.repository' or its corresponding type declarations.
+../notification-service/src/notification-service.module.ts(17,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/dispatch-read.repository' or its corresponding type declarations.
+../order-service/src/api/controllers/order-grpc.controller.ts(57,11): error TS2339: Property 'confirm' does not exist on type 'Order'.
+../order-service/src/api/controllers/order-grpc.controller.ts(137,38): error TS2551: Property 'findByUserId' does not exist on type 'ICartRepository'. Did you mean 'findById'?
+../order-service/src/api/controllers/order-grpc.controller.ts(215,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CartId'.
+../order-service/src/api/controllers/order-grpc.controller.ts(227,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CartId'.
+../order-service/src/application/api/order-api.impl.ts(2,27): error TS2307: Cannot find module '@shared/api/order-api.interface' or its corresponding type declarations.
+../order-service/src/application/api/order-api.impl.ts(27,38): error TS2307: Cannot find module '../../api/dtos/responses/order-list.response.dto' or its corresponding type declarations.
+../order-service/src/application/mappers/cart-dto.mapper.ts(6,8): error TS2307: Cannot find module '../../../shared/api/cart-dtos' or its corresponding type declarations.
+../order-service/src/application/mappers/cart-dto.mapper.ts(8,26): error TS2307: Cannot find module '../../domain/aggregates/entities/cart-item.entity' or its corresponding type declarations.
+../order-service/src/application/mappers/order-dto.mapper.ts(7,38): error TS2307: Cannot find module '../../api/dtos/responses/order-list.response.dto' or its corresponding type declarations.
+../order-service/src/application/mappers/order-dto.mapper.ts(8,51): error TS2307: Cannot find module '../../api/dtos/responses/order.response.dto' or its corresponding type declarations.
+../order-service/src/application/mappers/order-dto.mapper.ts(9,36): error TS2307: Cannot find module '../../infrastructure/mappers/order-persistence.mapper' or its corresponding type declarations.
+../order-service/src/application/mappers/order-dto.mapper.ts(41,37): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../order-service/src/application/policies/address-ownership.policy.ts(2,42): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../order-service/src/application/policies/cart-ownership.policy.ts(2,26): error TS2307: Cannot find module '@shared/contracts/api/cart-api.interface' or its corresponding type declarations.
+../order-service/src/application/policies/cart-ownership.policy.ts(3,33): error TS2307: Cannot find module '@shared/contracts/api/cart-dtos' or its corresponding type declarations.
+../order-service/src/application/policies/cart-ownership.policy.ts(5,39): error TS2307: Cannot find module '@modules/cart/internal/domain/exceptions/cart.exceptions' or its corresponding type declarations.
+../order-service/src/application/policies/customer-standing.policy.ts(2,43): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../order-service/src/application/queries/cart.query-service.ts(6,8): error TS2307: Cannot find module '@modules/cart/internal/domain/exceptions/cart.exceptions' or its corresponding type declarations.
+../order-service/src/application/queries/cart.query-service.ts(11,33): error TS2307: Cannot find module '../../../shared/api/cart-dtos' or its corresponding type declarations.
+../order-service/src/application/queries/cart.query-service.ts(12,33): error TS2307: Cannot find module '../../domain/contracts/cart-repository.interface' or its corresponding type declarations.
+../order-service/src/application/queries/cart.query-service.ts(53,23): error TS7006: Parameter 'cart' implicitly has an 'any' type.
+../order-service/src/application/queries/delivery-option.query-service.ts(3,43): error TS2307: Cannot find module '../../api/dtos/responses/delivery-option.response.dto' or its corresponding type declarations.
+../order-service/src/application/queries/delivery-option.query-service.ts(4,48): error TS2307: Cannot find module '../../api/dtos/requests/update-delivery-option.request.dto' or its corresponding type declarations.
+../order-service/src/application/queries/order.query-service.ts(3,40): error TS2307: Cannot find module '@modules/order/internal/domain/exceptions/order.exceptions' or its corresponding type declarations.
+../order-service/src/application/queries/order.query-service.ts(5,38): error TS2307: Cannot find module '../../api/dtos/responses/order-list.response.dto' or its corresponding type declarations.
+../order-service/src/application/queries/order.query-service.ts(6,34): error TS2307: Cannot find module '../../api/dtos/responses/order.response.dto' or its corresponding type declarations.
+../order-service/src/application/queries/order.query-service.ts(7,38): error TS2307: Cannot find module '../../infrastructure/persistence/order-query.repository' or its corresponding type declarations.
+../order-service/src/application/queries/refund-query.service.ts(3,42): error TS2307: Cannot find module '../../api/dtos/responses/refund-history-response.dto' or its corresponding type declarations.
+../order-service/src/application/queries/refund-query.service.ts(4,45): error TS2307: Cannot find module '../../api/dtos/responses/refund-request-admin-detail.dto' or its corresponding type declarations.
+../order-service/src/application/sagas/create-order.saga.ts(30,15): error TS2339: Property 'markAsInventoryReserved' does not exist on type 'Order'.
+../order-service/src/application/sagas/create-order.saga.ts(35,15): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/sagas/create-order.saga.ts(47,15): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/use-cases/add-item.usecase.ts(7,26): error TS2307: Cannot find module '../../domain/aggregates/value-objects/quantity.vo' or its corresponding type declarations.
+../order-service/src/application/use-cases/cancel-order.use-case.ts(15,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/cancel-order.use-case.ts(16,50): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../order-service/src/application/use-cases/cancel-order.use-case.ts(25,11): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/use-cases/cart.use-cases.ts(17,36): error TS2551: Property 'findByUserId' does not exist on type 'ICartRepository'. Did you mean 'findById'?
+../order-service/src/application/use-cases/cart.use-cases.ts(19,14): error TS2673: Constructor of class 'Cart' is private and only accessible within the class declaration.
+../order-service/src/application/use-cases/cart.use-cases.ts(22,18): error TS2673: Constructor of class 'CartItem' is private and only accessible within the class declaration.
+../order-service/src/application/use-cases/cart.use-cases.ts(41,38): error TS2551: Property 'findByUserId' does not exist on type 'ICartRepository'. Did you mean 'findById'?
+../order-service/src/application/use-cases/cart.use-cases.ts(54,38): error TS2551: Property 'findByUserId' does not exist on type 'ICartRepository'. Did you mean 'findById'?
+../order-service/src/application/use-cases/create-cart.usecase.ts(2,43): error TS2307: Cannot find module 'src/modules/customer/internal/domain/exceptions/customer.exceptions' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-cart.usecase.ts(3,30): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-order.use-case.ts(10,10): error TS2305: Module '"../../domain/exceptions/order.exceptions"' has no exported member 'CartEmptyException'.
+../order-service/src/application/use-cases/create-order.use-case.ts(26,38): error TS2551: Property 'findByUserId' does not exist on type 'ICartRepository'. Did you mean 'findById'?
+../order-service/src/application/use-cases/create-order.use-case.ts(34,34): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../order-service/src/application/use-cases/create-order.use-case.ts(34,42): error TS2673: Constructor of class 'OrderItem' is private and only accessible within the class declaration.
+../order-service/src/application/use-cases/create-order.use-case.ts(44,37): error TS7006: Parameter 'sum' implicitly has an 'any' type.
+../order-service/src/application/use-cases/create-order.use-case.ts(44,42): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../order-service/src/application/use-cases/create-order.use-case.ts(46,19): error TS2673: Constructor of class 'Order' is private and only accessible within the class declaration.
+../order-service/src/application/use-cases/create-order.usecase.ts(2,26): error TS2307: Cannot find module '@shared/contracts/api/cart-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-order.usecase.ts(3,30): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-order.usecase.ts(4,29): error TS2307: Cannot find module '@shared/contracts/api/payment-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-order.usecase.ts(17,34): error TS2307: Cannot find module '../../api/dtos/responses/order.response.dto' or its corresponding type declarations.
+../order-service/src/application/use-cases/create-order.usecase.ts(159,32): error TS7006: Parameter 'item' implicitly has an 'any' type.
+../order-service/src/application/use-cases/generate-payment-link.usecase.ts(3,30): error TS2307: Cannot find module '@shared/contracts/api/customer-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/generate-payment-link.usecase.ts(4,36): error TS2307: Cannot find module 'src/modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(15,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(16,50): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(18,11): error TS2339: Property 'markAsPaid' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(24,11): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(28,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(29,50): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(31,11): error TS2339: Property 'markAsShipped' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(37,11): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(41,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(42,50): error TS2345: Argument of type 'string' is not assignable to parameter of type 'Record<string, any>'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(44,11): error TS2339: Property 'markAsDelivered' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-lifecycle.use-cases.ts(50,11): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-management.use-case.ts(4,38): error TS2307: Cannot find module '../../api/dtos/responses/order-list.response.dto' or its corresponding type declarations.
+../order-service/src/application/use-cases/order-management.use-case.ts(6,34): error TS2307: Cannot find module '../../api/dtos/responses/order.response.dto' or its corresponding type declarations.
+../order-service/src/application/use-cases/order-management.use-case.ts(9,43): error TS2307: Cannot find module '@modules/customer/internal/domain/exceptions/customer.exceptions' or its corresponding type declarations.
+../order-service/src/application/use-cases/order-management.use-case.ts(17,39): error TS2307: Cannot find module '../../api/dtos/requests/cancel-order.request.dto' or its corresponding type declarations.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(14,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(28,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(31,11): error TS2339: Property 'pay' does not exist on type 'Order'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(32,11): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(44,49): error TS2345: Argument of type 'string' is not assignable to parameter of type 'OrderId'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(46,25): error TS2345: Argument of type 'import("C:/CROPSHIP/cropship/microservices/order-service/src/domain/value-objects/money.vo").Money' is not assignable to parameter of type 'import("C:/CROPSHIP/cropship/microservices/shared/domain/value-object/money.vo").Money'.
+  Type 'Money' is missing the following properties from type 'Money': _cents, _currency, validate, cents, and 14 more.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(58,40): error TS2339: Property 'findByRefundId' does not exist on type 'IOrderRepository'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(61,43): error TS7006: Parameter 'r' implicitly has an 'any' type.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(77,40): error TS2339: Property 'findByRefundId' does not exist on type 'IOrderRepository'.
+../order-service/src/application/use-cases/order-misc.use-cases.ts(80,43): error TS7006: Parameter 'r' implicitly has an 'any' type.
+../order-service/src/application/use-cases/reject-refund-request.use-case.ts(2,48): error TS2307: Cannot find module '@modules/order/internal/domain/exceptions/order.exceptions' or its corresponding type declarations.
+../order-service/src/application/use-cases/reorder-items.usecase.ts(2,26): error TS2307: Cannot find module '@shared/contracts/api/cart-api.interface' or its corresponding type declarations.
+../order-service/src/application/use-cases/reorder-items.usecase.ts(10,58): error TS2307: Cannot find module '../../api/dtos/responses/reorder.response.dto' or its corresponding type declarations.
+../order-service/src/application/use-cases/update-item-quantity.usecase.ts(3,29): error TS2307: Cannot find module '../../../../../modules/product/shared' or its corresponding type declarations.
+../order-service/src/application/use-cases/update-item-quantity.usecase.ts(16,26): error TS2307: Cannot find module '../../domain/aggregates/value-objects/quantity.vo' or its corresponding type declarations.
+../order-service/src/domain/aggregates/cart.aggregate.ts(24,26): error TS2307: Cannot find module './entities/cart-item.entity' or its corresponding type declarations.
+../order-service/src/domain/aggregates/cart.aggregate.ts(26,26): error TS2307: Cannot find module './value-objects/quantity.vo' or its corresponding type declarations.
+../order-service/src/domain/aggregates/order.aggregate.ts(18,5): error TS2305: Module '"../events"' has no exported member 'DeliveryPaymentForfeitedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(18,36): error TS2305: Module '"../events"' has no exported member 'DepositPaidEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(20,5): error TS2305: Module '"../events"' has no exported member 'OrderCancelledEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(22,5): error TS2305: Module '"../events"' has no exported member 'OrderConfirmedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(23,5): error TS2305: Module '"../events"' has no exported member 'OrderConfirmedByAdminEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(24,5): error TS2305: Module '"../events"' has no exported member 'OrderCreatedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(25,5): error TS2305: Module '"../events"' has no exported member 'OrderDeliveredEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(26,5): error TS2305: Module '"../events"' has no exported member 'OrderPaidEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(30,5): error TS2305: Module '"../events"' has no exported member 'OrderProcessingEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(31,5): error TS2305: Module '"../events"' has no exported member 'OrderShippedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(33,5): error TS2305: Module '"../events"' has no exported member 'RefundInitiatedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(34,5): error TS2305: Module '"../events"' has no exported member 'RefundRequestedEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(35,5): error TS2305: Module '"../events"' has no exported member 'DriverReleaseCargoNotificationEvent'.
+../order-service/src/domain/aggregates/order.aggregate.ts(36,5): error TS2305: Module '"../events"' has no exported member 'DriverReturnCargoNotificationEvent'.
+../order-service/src/domain/contracts/order-repository.interface.ts(3,36): error TS2307: Cannot find module '../../infrastructure/mappers/order-persistence.mapper' or its corresponding type declarations.
+../order-service/src/domain/contracts/order.repository.interface.ts(3,36): error TS2307: Cannot find module '../../infrastructure/mappers/order-persistence.mapper' or its corresponding type declarations.
+../order-service/src/domain/entities/cart-item.entity.ts(8,42): error TS2307: Cannot find module '../../exceptions/cart.exceptions' or its corresponding type declarations.
+../order-service/src/domain/entities/cart-item.entity.ts(9,26): error TS2307: Cannot find module '../value-objects/quantity.vo' or its corresponding type declarations.
+../order-service/src/domain/entities/order-item.entity.ts(3,51): error TS2307: Cannot find module '../../exceptions/order.exceptions' or its corresponding type declarations.
+../order-service/src/domain/entities/order-note.entity.ts(23,13): error TS2511: Cannot create an instance of an abstract class.
+../order-service/src/domain/value-objects/cart-discount.vo.ts(17,13): error TS2511: Cannot create an instance of an abstract class.
+../order-service/src/domain/value-objects/money.vo.ts(19,13): error TS2511: Cannot create an instance of an abstract class.
+../order-service/src/domain/value-objects/order-address.vo.ts(23,13): error TS2511: Cannot create an instance of an abstract class.
+../order-service/src/domain/value-objects/order-number.vo.ts(2,45): error TS2307: Cannot find module '../../exceptions/order.exceptions' or its corresponding type declarations.
+../order-service/src/domain/value-objects/payment-details.vo.ts(18,13): error TS2511: Cannot create an instance of an abstract class.
+../order-service/src/domain/value-objects/shipping-address-snapshot.vo.ts(3,41): error TS2307: Cannot find module '../../exceptions/order.exceptions' or its corresponding type declarations.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(25,13): error TS2339: Property 'markAsPaid' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(30,13): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(48,13): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(61,13): error TS2339: Property 'markAsShipped' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(66,13): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(79,13): error TS2339: Property 'markAsDelivered' does not exist on type 'Order'.
+../order-service/src/infrastructure/kafka/consumers/order-kafka.consumer.ts(84,13): error TS2339: Property 'clearEvents' does not exist on type 'Order'.
+../order-service/src/order-service.module.ts(21,33): error TS2307: Cannot find module './infrastructure/persistence/repositories/order.repository' or its corresponding type declarations.
+../order-service/src/order-service.module.ts(22,32): error TS2307: Cannot find module './infrastructure/persistence/repositories/cart.repository' or its corresponding type declarations.
+../order-service/src/order-service.module.ts(23,37): error TS2307: Cannot find module './infrastructure/persistence/repositories/order-read.repository' or its corresponding type declarations.
+../order-service/src/order-service.module.ts(24,36): error TS2307: Cannot find module './infrastructure/persistence/repositories/cart-read.repository' or its corresponding type declarations.
+../order-service/src/order-service.module.ts(25,42): error TS2307: Cannot find module './infrastructure/persistence/strategies/order-persistence.strategy' or its corresponding type declarations.
+../order-service/src/order-service.module.ts(26,41): error TS2307: Cannot find module './infrastructure/persistence/strategies/cart-persistence.strategy' or its corresponding type declarations.
+../payment-service/src/application/mappers/payment-dto.mapper.ts(2,36): error TS2307: Cannot find module '../../../api/dtos/responses/payment.response.dto' or its corresponding type declarations.
+../payment-service/src/application/mappers/payment-dto.mapper.ts(3,54): error TS2307: Cannot find module '../../../api/dtos/responses/manual-payment-method-config.response.dto' or its corresponding type declarations.
+../payment-service/src/application/queries/payment.query-service.ts(4,36): error TS2307: Cannot find module '../../../api/dtos/responses/payment.response.dto' or its corresponding type declarations.
+../payment-service/src/application/queries/payment.query-service.ts(5,54): error TS2307: Cannot find module '../../../api/dtos/responses/manual-payment-method-config.response.dto' or its corresponding type declarations.
+../payment-service/src/application/queries/payment.query-service.ts(7,37): error TS2307: Cannot find module '../../infrastructure/persistence/payment.read-strategy' or its corresponding type declarations.
+../payment-service/src/application/queries/payment.query-service.ts(46,65): error TS7006: Parameter 'url' implicitly has an 'any' type.
+../payment-service/src/application/queries/payment.query-service.ts(56,80): error TS7006: Parameter 's' implicitly has an 'any' type.
+../payment-service/src/application/queries/payment.query-service.ts(58,25): error TS7006: Parameter 'url' implicitly has an 'any' type.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(13,21): error TS2673: Constructor of class 'Payment' is private and only accessible within the class declaration.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(16,27): error TS2322: Type 'number' is not assignable to type 'bigint'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(32,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(34,13): error TS2554: Expected 1-3 arguments, but got 0.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(35,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(36,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(47,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(49,13): error TS2554: Expected 1-2 arguments, but got 0.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(50,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(51,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(62,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(64,13): error TS2554: Expected 1 arguments, but got 0.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(65,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(66,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(77,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(79,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(80,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(91,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(93,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(94,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(105,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(107,13): error TS2540: Cannot assign to 'status' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(108,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(119,53): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PaymentId'.
+../payment-service/src/application/use-cases/manual-payment.use-cases.ts(121,13): error TS2540: Cannot assign to 'updatedAt' because it is a read-only property.
+../payment-service/src/application/use-cases/manual/confirm-manual-payment.usecase.ts(2,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/confirm-remaining-payment.usecase.ts(2,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/reject-manual-payment.usecase.ts(2,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/reject-manual-payment.usecase.ts(3,34): error TS2307: Cannot find module '@modules/payment/api/dto/manual/reject-payment.dto' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/reject-remaining-payment.usecase.ts(2,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/request-manual-payment.usecase.ts(2,34): error TS2307: Cannot find module '@modules/order/internal/domain/contracts/order.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/request-manual-payment.usecase.ts(3,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/request-manual-payment.usecase.ts(6,25): error TS2307: Cannot find module '@modules/payment/internal/domain/aggregates/payment.aggregate' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(1,34): error TS2307: Cannot find module '@modules/order/internal/domain/contracts/order.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(2,34): error TS2307: Cannot find module '@modules/payment/api/dto/manual/submit-payment.dto' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(3,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(4,36): error TS2307: Cannot find module '@modules/payment/internal/domain/aggregates/entities/payment-transaction.entity' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(34,59): error TS7006: Parameter 's' implicitly has an 'any' type.
+../payment-service/src/application/use-cases/manual/submit-manual-payment.usecase.ts(37,49): error TS7006: Parameter 's' implicitly has an 'any' type.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(2,34): error TS2307: Cannot find module '@modules/order/internal/domain/contracts/order.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(3,36): error TS2307: Cannot find module '@modules/payment/internal/domain/contracts/payment.repository.interface' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(5,34): error TS2307: Cannot find module '@modules/payment/api/dto/manual/submit-payment.dto' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(6,36): error TS2307: Cannot find module '@modules/payment/internal/domain/aggregates/entities/payment-transaction.entity' or its corresponding type declarations.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(34,59): error TS7006: Parameter 's' implicitly has an 'any' type.
+../payment-service/src/application/use-cases/manual/submit-remaining-payment.usecase.ts(37,49): error TS7006: Parameter 's' implicitly has an 'any' type.
+../payment-service/src/domain/contracts/payment-gateway.interface.ts(1,23): error TS2307: Cannot find module '../../../../../shared/domain/value-object/money.vo' or its corresponding type declarations.
+../payment-service/src/domain/contracts/payment-gateway.interface.ts(2,31): error TS2307: Cannot find module '../../../../../shared/domain/value-object/transaction-id.vo' or its corresponding type declarations.
+../payment-service/src/domain/contracts/payment-repository.interface.ts(1,27): error TS2307: Cannot find module '../../../../../shared/domain/value-object/payment-id.vo' or its corresponding type declarations.
+../payment-service/src/domain/contracts/payment-transaction-repository.interface.ts(1,27): error TS2307: Cannot find module '../../../../../shared/domain/value-object/payment-id.vo' or its corresponding type declarations.
+../payment-service/src/domain/entities/refund-transaction.entity.ts(5,30): error TS2307: Cannot find module '../../enums/refund-status.enum' or its corresponding type declarations.
+../payment-service/src/domain/value-objects/payment-token.vo.ts(1,46): error TS2307: Cannot find module '../../exceptions/payment.exceptions' or its corresponding type declarations.
+../payment-service/src/payment-service.module.ts(7,35): error TS2307: Cannot find module './infrastructure/persistence/repositories/payment.repository' or its corresponding type declarations.
+../payment-service/src/payment-service.module.ts(8,39): error TS2307: Cannot find module './infrastructure/persistence/repositories/payment-read.repository' or its corresponding type declarations.
+../promotion-service/src/application/api/promotion-api.impl.ts(2,31): error TS2307: Cannot find module '@shared/api/promotion-api.interface' or its corresponding type declarations.
+../promotion-service/src/application/mappers/campaign-dto.mapper.ts(3,37): error TS2307: Cannot find module '../../api/dtos/responses/campaign.dto' or its corresponding type declarations.
+../promotion-service/src/application/mappers/promo-code-dto.mapper.ts(1,38): error TS2307: Cannot find module '../../api/dtos/responses/promo-code.dto' or its corresponding type declarations.
+../promotion-service/src/application/mappers/promo-code-dto.mapper.ts(2,37): error TS2307: Cannot find module '../../api/dtos/responses/validation-result.dto' or its corresponding type declarations.
+../promotion-service/src/application/mappers/promo-usage-dto.mapper.ts(1,39): error TS2307: Cannot find module '../../api/dtos/responses/promo-usage.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(3,41): error TS2307: Cannot find module '../../api/dtos/responses/campaign-list.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(4,42): error TS2307: Cannot find module '../../api/dtos/responses/promo-code-list.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(5,38): error TS2307: Cannot find module '../../api/dtos/responses/campaign-analytics.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(6,37): error TS2307: Cannot find module '../../api/dtos/responses/campaign.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(7,43): error TS2307: Cannot find module '../../api/dtos/responses/promo-usage-list.dto' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(11,43): error TS2307: Cannot find module '../../infra/mappers/campaign-persistence.mapper' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(12,44): error TS2307: Cannot find module '../../infra/mappers/promo-code-persistence.mapper' or its corresponding type declarations.
+../promotion-service/src/application/queries/promotion-query.service.ts(13,45): error TS2307: Cannot find module '../../infra/mappers/promo-usage-persistence.mapper' or its corresponding type declarations.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(14,22): error TS2673: Constructor of class 'PromotionCampaign' is private and only accessible within the class declaration.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(36,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CampaignId'.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(52,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CampaignId'.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(54,14): error TS2554: Expected 1 arguments, but got 0.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(68,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CampaignId'.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(84,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CampaignId'.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(100,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'CampaignId'.
+../promotion-service/src/application/use-cases/campaign.use-cases.ts(102,14): error TS2554: Expected 1 arguments, but got 0.
+../promotion-service/src/application/use-cases/carousel.use-cases.ts(2,37): error TS2307: Cannot find module '../../domain/contracts/carousel.repository.interface' or its corresponding type declarations.
+../promotion-service/src/application/use-cases/carousel.use-cases.ts(15,22): error TS2673: Constructor of class 'AdCarousel' is private and only accessible within the class declaration.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(14,19): error TS2673: Constructor of class 'PromoCode' is private and only accessible within the class declaration.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(37,44): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PromoCodeId'.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(53,44): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PromoCodeId'.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(55,11): error TS2554: Expected 1 arguments, but got 0.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(69,46): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PromoCodeValue'.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(73,11): error TS2339: Property 'validate' does not exist on type 'PromoCode'.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(85,46): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PromoCodeValue'.
+../promotion-service/src/application/use-cases/promo-code.use-cases.ts(89,11): error TS2339: Property 'redeem' does not exist on type 'PromoCode'.
+../promotion-service/src/application/use-cases/redeem-promo-code.usecase.ts(15,45): error TS2307: Cannot find module '../../infra/mappers/promo-usage-persistence.mapper' or its corresponding type declarations.
+../promotion-service/src/application/use-cases/validate-promo-code.usecase.ts(20,39): error TS2307: Cannot find module '../../infra/services/promo-rate-limit.service' or its corresponding type declarations.
+../promotion-service/src/domain/contracts/promo-usage.repository.interface.ts(3,29): error TS2307: Cannot find module '../../../../../shared/domain/value-object/promo-code-id.vo' or its corresponding type declarations.
+../promotion-service/src/domain/models/index.ts(1,15): error TS2307: Cannot find module './promo-code.aggregate' or its corresponding type declarations.
+../promotion-service/src/domain/models/index.ts(2,15): error TS2307: Cannot find module './promo-usage.entity' or its corresponding type declarations.
+../promotion-service/src/domain/models/index.ts(3,15): error TS2307: Cannot find module './promotion-campaign.aggregate' or its corresponding type declarations.
+../promotion-service/src/domain/models/index.ts(4,15): error TS2307: Cannot find module './ad-carousel.aggregate' or its corresponding type declarations.
+../promotion-service/src/promotion-service.module.ts(7,36): error TS2307: Cannot find module './infrastructure/persistence/repositories/carousel.repository' or its corresponding type declarations.
+../promotion-service/src/promotion-service.module.ts(9,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/campaign-read.repository' or its corresponding type declarations.
+../promotion-service/src/promotion-service.module.ts(10,41): error TS2307: Cannot find module './infrastructure/persistence/repositories/promo-code-read.repository' or its corresponding type declarations.
+../promotion-service/src/promotion-service.module.ts(11,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/carousel-read.repository' or its corresponding type declarations.
+../search-service/src/application/queries/search-orders.query.ts(3,33): error TS2307: Cannot find module '../../api/dtos/search-orders.dto' or its corresponding type declarations.
+../search-service/src/application/use-cases/autocomplete.usecase.ts(4,33): error TS2307: Cannot find module '../../api/dtos/autocomplete.dto' or its corresponding type declarations.
+../search-service/src/application/use-cases/clear-search-history.usecase.ts(3,41): error TS2307: Cannot find module '../../infra/repos/search-history.repository' or its corresponding type declarations.
+../search-service/src/application/use-cases/create-stock-alert.usecase.ts(5,42): error TS2307: Cannot find module '@modules/product/internal/domain/exceptions/product.exceptions' or its corresponding type declarations.
+../search-service/src/application/use-cases/create-stock-alert.usecase.ts(7,37): error TS2307: Cannot find module '../../api/dtos/create-stock-alert.dto' or its corresponding type declarations.
+../search-service/src/application/use-cases/get-popular-searches.usecase.ts(2,45): error TS2307: Cannot find module '../../infra/services/popular-searches-cache.service' or its corresponding type declarations.
+../search-service/src/application/use-cases/get-search-analytics.usecase.ts(3,36): error TS2307: Cannot find module '../../api/dtos/search-analytics.dto' or its corresponding type declarations.
+../search-service/src/application/use-cases/get-search-history.usecase.ts(3,41): error TS2307: Cannot find module '../../infra/repos/search-history.repository' or its corresponding type declarations.
+../search-service/src/application/use-cases/search-products.usecase.ts(3,35): error TS2307: Cannot find module '../../api/dtos/search-products.dto' or its corresponding type declarations.
+../search-service/src/application/use-cases/search-products.usecase.ts(8,41): error TS2307: Cannot find module '../../infra/repos/search-history.repository' or its corresponding type declarations.
+../search-service/src/application/use-cases/stock-alert.use-cases.ts(3,10): error TS2305: Module '"../../domain/aggregates/stock-alert.aggregate"' has no exported member 'StockAlertAggregate'.
+../search-service/src/domain/contracts/search-repository.interface.ts(1,35): error TS2307: Cannot find module '@modules/product/shared' or its corresponding type declarations.
+../search-service/src/domain/contracts/search.repository.interface.ts(1,35): error TS2307: Cannot find module '@modules/product/shared' or its corresponding type declarations.
+../search-service/src/domain/value-objects/search-term.vo.ts(1,44): error TS2307: Cannot find module '../../exceptions/search.exceptions' or its corresponding type declarations.
+../search-service/src/domain/value-objects/stock-alert-id.vo.ts(2,46): error TS2307: Cannot find module '../../exceptions/search.exceptions' or its corresponding type declarations.
+../search-service/src/infrastructure/persistence/repositories/search.repository.ts(2,34): error TS2307: Cannot find module 'src/modules/product/internal/application/mappers/product-dto.mapper' or its corresponding type declarations.
+../search-service/src/infrastructure/persistence/repositories/search.repository.ts(3,42): error TS2307: Cannot find module 'src/modules/product/internal/infra/mappers/product-persistence.mapper' or its corresponding type declarations.
+../search-service/src/infrastructure/persistence/repositories/stock-alert.repository.ts(7,47): error TS2307: Cannot find module '../mappers/stock-alert-persistence.strategy' or its corresponding type declarations.
+../search-service/src/search-service.module.ts(8,40): error TS2307: Cannot find module './infrastructure/persistence/repositories/product-index.repository' or its corresponding type declarations.
+../search-service/src/search-service.module.ts(10,43): error TS2307: Cannot find module './infrastructure/persistence/repositories/popular-searches.repository' or its corresponding type declarations.
+../search-service/src/search-service.module.ts(12,43): error TS2307: Cannot find module './infrastructure/persistence/repositories/search-read.repository' or its corresponding type declarations.
+../shared/api/user/user-api.interface.ts(12,8): error TS2307: Cannot find module '../../../../shared/domain/enums' or its corresponding type declarations.
+../shared/api/user/user-api.interface.ts(13,41): error TS2307: Cannot find module '../../../notification/internal/domain/contracts/notification-settings.read-repository.interface' or its corresponding type declarations.
+../shared/api/user/user-api.interface.ts(14,35): error TS2307: Cannot find module '../../internal/application/commands/create-user.command' or its corresponding type declarations.
+../shared/contracts/admin/api/admin-api.interface.ts(3,34): error TS2307: Cannot find module '../../internal/api/dtos/responses/admin.dto' or its corresponding type declarations.
+../shared/contracts/admin/index.ts(1,15): error TS2307: Cannot find module '../internal/api/dtos/responses/admin.dto' or its corresponding type declarations.
+../shared/contracts/admin/index.ts(2,15): error TS2307: Cannot find module '../internal/api/dtos/responses/case.dto' or its corresponding type declarations.
+../shared/contracts/admin/index.ts(3,15): error TS2307: Cannot find module '../internal/api/dtos/requests/department.dto' or its corresponding type declarations.
+../shared/contracts/customer/api/customer-api.interface.ts(9,30): error TS2307: Cannot find module 'src/shared/domain/enums' or its corresponding type declarations.
+../shared/contracts/customer/api/customer-api.interface.ts(10,36): error TS2307: Cannot find module 'src/shared/infra/persistence/transaction-context' or its corresponding type declarations.
+../shared/contracts/logistics/api/logistics-api.interface.ts(2,37): error TS2307: Cannot find module '../../internal/application/commands/assign-driver.command' or its corresponding type declarations.
+../shared/contracts/logistics/api/logistics-api.interface.ts(3,43): error TS2307: Cannot find module '../../internal/application/commands/update-driver-status.command' or its corresponding type declarations.
+../shared/contracts/notification/notification-settings.read-repository.interface.ts(1,37): error TS2307: Cannot find module '../enums/notification-channel.enum' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(1,37): error TS2307: Cannot find module '../../internal/application/commands/confirm-order.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(2,36): error TS2307: Cannot find module '../../internal/application/commands/cancel-order.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(3,45): error TS2307: Cannot find module '../../internal/application/commands/approve-refund-request.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(4,44): error TS2307: Cannot find module '../../internal/application/commands/reject-refund-request.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(5,36): error TS2307: Cannot find module '../../internal/application/commands/retry-refund.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(6,34): error TS2307: Cannot find module '../../internal/application/commands/ship-order.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(7,37): error TS2307: Cannot find module '../../internal/application/commands/process-order.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(8,37): error TS2307: Cannot find module '../../internal/application/commands/deliver-order.command' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(9,38): error TS2307: Cannot find module '../../internal/api/dtos/responses/order-list.response.dto' or its corresponding type declarations.
+../shared/contracts/order/api/order-api.interface.ts(10,31): error TS2307: Cannot find module 'src/shared/domain/enums/prisma-enums' or its corresponding type declarations.
+../shared/contracts/payment/api/payment.facade.ts(4,37): error TS2307: Cannot find module '../../internal/application/queries/payment.query-service' or its corresponding type declarations.
+../shared/contracts/product/dtos/product.dto.ts(4,34): error TS2307: Cannot find module '../../internal/domain/aggregates/value-objects/product-images.vo' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-api.interface.ts(1,39): error TS2307: Cannot find module '../../internal/application/commands/create-campaign.command' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-api.interface.ts(2,40): error TS2307: Cannot find module '../../internal/application/commands/publish-campaign.command' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-api.interface.ts(3,40): error TS2307: Cannot find module '../../internal/application/commands/create-promo-code.command' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-query.service.interface.ts(1,41): error TS2307: Cannot find module '../../internal/api/dtos/responses/campaign-list.dto' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-query.service.interface.ts(2,42): error TS2307: Cannot find module '../../internal/api/dtos/responses/promo-code-list.dto' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-query.service.interface.ts(3,38): error TS2307: Cannot find module '../../internal/api/dtos/responses/campaign-analytics.dto' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-query.service.interface.ts(4,37): error TS2307: Cannot find module '../../internal/api/dtos/responses/campaign.dto' or its corresponding type declarations.
+../shared/contracts/promotion/api/promotion-query.service.interface.ts(5,43): error TS2307: Cannot find module '../../internal/api/dtos/responses/promo-usage-list.dto' or its corresponding type declarations.
+../shared/contracts/supplier/api/supplier-api.interface.ts(3,39): error TS2307: Cannot find module '../../internal/application/commands/verify-supplier.command' or its corresponding type declarations.
+../shared/contracts/supplier/api/supplier-api.interface.ts(4,36): error TS2307: Cannot find module 'src/shared/infra/persistence/transaction-context' or its corresponding type declarations.
+../shared/contracts/user/api/user-api.interface.ts(13,41): error TS2307: Cannot find module '../../../notification/internal/domain/contracts/notification-settings.read-repository.interface' or its corresponding type declarations.
+../shared/contracts/user/api/user-api.interface.ts(14,35): error TS2307: Cannot find module '../../internal/application/commands/create-user.command' or its corresponding type declarations.
+../supplier-service/src/application/api/supplier-api.impl.ts(9,8): error TS2307: Cannot find module '@shared/api/supplier-api.interface' or its corresponding type declarations.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(14,22): error TS2674: Constructor of class 'Supplier' is protected and only accessible within the class declaration.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(43,22): error TS2674: Constructor of class 'Supplier' is protected and only accessible within the class declaration.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(72,22): error TS2674: Constructor of class 'Supplier' is protected and only accessible within the class declaration.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(101,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SupplierId'.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(103,46): error TS2554: Expected 1 arguments, but got 4.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(116,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SupplierId'.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(118,21): error TS2554: Expected 2 arguments, but got 1.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(129,47): error TS2345: Argument of type 'string' is not assignable to parameter of type 'SupplierId'.
+../supplier-service/src/application/use-cases/supplier.use-cases.ts(131,21): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+../supplier-service/src/domain/entities/farmer.entity.ts(1,41): error TS2307: Cannot find module './supplier.aggregate' or its corresponding type declarations.
+../supplier-service/src/domain/entities/farmer.entity.ts(19,23): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/farmer.entity.ts(24,16): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/farmer.entity.ts(52,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/farmer.entity.ts(56,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/farmer.entity.ts(62,7): error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'FarmerProps'.
+../supplier-service/src/domain/entities/farmer.entity.ts(86,12): error TS2339: Property 'addEvent' does not exist on type 'Farmer'.
+../supplier-service/src/domain/entities/farmer.entity.ts(88,16): error TS2339: Property 'id' does not exist on type 'Farmer'.
+../supplier-service/src/domain/entities/farmer.entity.ts(90,26): error TS2339: Property 'userId' does not exist on type 'Farmer'.
+../supplier-service/src/domain/entities/farmer.entity.ts(92,32): error TS2339: Property 'businessName' does not exist on type 'Farmer'.
+../supplier-service/src/domain/entities/farmer.entity.ts(100,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/farmer.entity.ts(116,22): error TS4112: This member cannot have an 'override' modifier because its containing class 'Farmer' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(1,41): error TS2307: Cannot find module './supplier.aggregate' or its corresponding type declarations.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(19,23): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(24,16): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(56,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(60,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(66,7): error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'WholesalerProps'.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(91,16): error TS2339: Property 'addEvent' does not exist on type 'Wholesaler'.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(93,20): error TS2339: Property 'id' does not exist on type 'Wholesaler'.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(95,30): error TS2339: Property 'userId' does not exist on type 'Wholesaler'.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(97,36): error TS2339: Property 'businessName' does not exist on type 'Wholesaler'.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(105,19): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/domain/entities/wholesaler.entity.ts(122,22): error TS4112: This member cannot have an 'override' modifier because its containing class 'Wholesaler' does not extend another class.
+../supplier-service/src/infrastructure/persistence/repositories/supplier-read.repository.ts(6,65): error TS2307: Cannot find module '../../application/queries/supplier.queries' or its corresponding type declarations.
+../supplier-service/src/infrastructure/persistence/repositories/supplier-read.repository.ts(7,37): error TS2307: Cannot find module '../../application/dtos/responses/supplier.response.dto' or its corresponding type declarations.
+../supplier-service/src/infrastructure/persistence/repositories/supplier-read.repository.ts(9,35): error TS2307: Cannot find module '../../application/mappers/supplier-dto.mapper' or its corresponding type declarations.
+../supplier-service/src/infrastructure/persistence/repositories/supplier.repository.ts(13,45): error TS2307: Cannot find module '../mappers/supplier-persistence.strategy' or its corresponding type declarations.

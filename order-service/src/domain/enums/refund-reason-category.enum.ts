@@ -1,0 +1,8 @@
+export enum RefundReasonCategory {
+  DAMAGED = 'DAMAGED',
+  WRONG_ITEM = 'WRONG_ITEM',
+  CHANGED_MIND = 'CHANGED_MIND',
+  DEFECTIVE = 'DEFECTIVE',
+  OTHER = 'OTHER',
+}
+

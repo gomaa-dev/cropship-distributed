@@ -1,0 +1,108 @@
+syntax = "proto3";
+
+package auth;
+
+message Empty {}
+
+service AuthService {
+  rpc Login (LoginRequest) returns (AuthResponse);
+  rpc AdminLogin (AdminLoginRequest) returns (AuthResponse);
+  rpc Logout (LogoutRequest) returns (Empty);
+  rpc LogoutAllSessions (LogoutAllRequest) returns (Empty);
+  rpc RefreshToken (RefreshTokenRequest) returns (AuthResponse);
+  rpc ChangePassword (ChangePasswordRequest) returns (Empty);
+  rpc ForgotPassword (ForgotPasswordRequest) returns (Empty);
+  rpc ResetPassword (ResetPasswordRequest) returns (Empty);
+  rpc SocialLogin (SocialLoginRequest) returns (AuthResponse);
+  rpc LinkSocialProvider (LinkSocialProviderRequest) returns (Empty);
+  rpc UnlinkSocialProvider (UnlinkSocialProviderRequest) returns (Empty);
+  rpc PhoneRegister (PhoneRegisterRequest) returns (AuthResponse);
+  rpc InitiatePhoneUpdate (InitiatePhoneUpdateRequest) returns (Empty);
+  rpc CompletePhoneUpdate (CompletePhoneUpdateRequest) returns (Empty);
+  rpc FirebaseVerifyToken (FirebaseVerifyRequest) returns (AuthResponse);
+}
+
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AdminLoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message AuthResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  string user_id = 3;
+}
+
+message LogoutRequest {
+  string refresh_token = 1;
+}
+
+message LogoutAllRequest {
+  string user_id = 1;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message ChangePasswordRequest {
+  string user_id = 1;
+  string old_password = 2;
+  string new_password = 3;
+}
+
+message ForgotPasswordRequest {
+  string email = 1;
+}
+
+message ResetPasswordRequest {
+  string email = 1;
+  string code = 2;
+  string new_password = 3;
+}
+
+message SocialLoginRequest {
+  string provider = 1;
+  string provider_user_id = 2;
+  string email = 3;
+  string token = 4;
+}
+
+message LinkSocialProviderRequest {
+  string user_id = 1;
+  string provider = 2;
+  string provider_user_id = 3;
+  string email = 4;
+}
+
+message UnlinkSocialProviderRequest {
+  string user_id = 1;
+  string provider = 2;
+}
+
+message PhoneRegisterRequest {
+  string phone = 1;
+  string password = 2;
+  string first_name = 3;
+  string last_name = 4;
+}
+
+message InitiatePhoneUpdateRequest {
+  string user_id = 1;
+  string new_phone = 2;
+}
+
+message CompletePhoneUpdateRequest {
+  string user_id = 1;
+  string new_phone = 2;
+  string code = 3;
+}
+
+message FirebaseVerifyRequest {
+  string id_token = 1;
+}

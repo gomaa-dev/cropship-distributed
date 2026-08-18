@@ -1,0 +1,131 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("CUSTOMER_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+enum CustomerType {
+  CONSUMER
+  BUSINESS
+}
+
+model Customer {
+  id                 String       @id
+  userId             String       @unique
+  gatewayCustomerId  String?      @unique
+  paymentGateway     String?
+  referralCode       String?      @unique
+  subscriptionPlanId Int?
+  loyaltyPoints      Int          @default(0)
+  type               CustomerType @default(CONSUMER)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  version            Int          @default(1)
+  deletedAt          DateTime?
+
+  addresses           CustomerAddress[]
+  loyaltyTransactions LoyaltyTransaction[]
+  activeSubscription  ActiveSubscription?
+  wishlistItems       WishlistItem[]
+}
+
+model CustomerAddress {
+  id         String   @id
+  customerId String
+  type       String   @default("HOME")
+  label      String?
+  street     String
+  buildingNo String?
+  floor      String?
+  landmark   String?
+  notes      String?
+  city       String
+  state      String?
+  country    String   @default("EG")
+  postalCode String?
+  latitude   Float?
+  longitude  Float?
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+model SubscriptionPlan {
+  id              Int      @id @default(autoincrement())
+  name            String   @unique
+  description     String?
+  benefits        Json
+  quotaLimits     Json?
+  earlyAccessFlag Boolean  @default(false)
+  tierPricing     BigInt
+  interval        String   @default("MONTHLY")
+  trialPeriodDays Int?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  version         Int      @default(1)
+}
+
+model ActiveSubscription {
+  id                    String    @id
+  customerId            String    @unique
+  planId                Int
+  planName              String
+  lockedInPrice         BigInt
+  interval              String
+  benefits              Json
+  quotaLimits           Json?
+  trialPeriodDays       Int?
+  billingCycleReference String?
+  status                String
+  currentPeriodStart    DateTime
+  currentPeriodEnd      DateTime
+  trialEnd              DateTime?
+  createdAt             DateTime  @default(now())
+  subscribedAt          DateTime  @default(now())
+  canceledAt            DateTime?
+  cancelReason          String?
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+model LoyaltyTransaction {
+  id           String   @id
+  customerId   String
+  points       Int
+  reason       String
+  orderId      String?
+  balanceAfter Int
+  createdAt    DateTime @default(now())
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
+
+model WishlistItem {
+  id         String   @id
+  customerId String
+  productId  String
+  addedAt    DateTime @default(now())
+  version    Int      @default(1)
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, productId])
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}

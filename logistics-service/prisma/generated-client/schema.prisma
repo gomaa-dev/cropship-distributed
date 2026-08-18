@@ -1,0 +1,85 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("LOGISTICS_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+model Driver {
+  id                String    @id
+  userId            String    @unique
+  currentLat        Float?
+  currentLng        Float?
+  locationUpdatedAt DateTime?
+  status            String    @default("AVAILABLE")
+  rating            Decimal   @default(0) @db.Decimal(3, 2)
+  totalDeliveries   Int       @default(0)
+  activeOrders      Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  version           Int       @default(1)
+
+  vehicle    Vehicle?
+  deliveries Delivery[]
+}
+
+model Vehicle {
+  id               String  @id
+  driverId         String  @unique
+  type             String
+  vehicleNumber    String
+  licensePlate     String  @unique
+  maxVolumeL       Decimal @db.Decimal(10, 2)
+  maxWeightKg      Decimal @db.Decimal(10, 2)
+  hasRefrigeration Boolean @default(false)
+
+  driver Driver @relation(fields: [driverId], references: [id], onDelete: Cascade)
+}
+
+model Delivery {
+  id                      String    @id
+  orderId                 String    @unique
+  driverId                String?
+  status                  String    @default("PROCESSING")
+  deliveryAddressSnapshot Json
+  deliveryLat             Float?
+  deliveryLng             Float?
+  estimatedDelivery       DateTime?
+  actualDelivery          DateTime?
+  pickedUpAt              DateTime?
+  inTransitAt             DateTime?
+  attemptCount            Int       @default(0)
+  maxAttempts             Int       @default(3)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+  version                 Int       @default(1)
+
+  driver   Driver?           @relation(fields: [driverId], references: [id])
+  attempts DeliveryAttempt[]
+}
+
+model DeliveryAttempt {
+  id            String   @id
+  deliveryId    String
+  attemptNumber Int
+  timestamp     DateTime @default(now())
+  outcome       String
+  failureReason String?
+  notes         String?
+
+  delivery Delivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}

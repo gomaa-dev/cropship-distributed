@@ -1,0 +1,68 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("SUPPLIER_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+model Supplier {
+  id                String    @id
+  userId            String    @unique
+  type              String
+  businessName      String
+  location          String?
+  contactPhone      String?
+  contactEmail      String?
+  isVerified        Boolean   @default(false)
+  verificationDate  DateTime?
+  verificationNotes String?
+  rating            Float?    @default(0)
+  totalProducts     Int       @default(0)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  version           Int       @default(1)
+
+  farmer     Farmer?
+  wholesaler Wholesaler?
+}
+
+model Farmer {
+  id               String   @id
+  supplierId       String   @unique
+  farmSize         Float?
+  farmType         String?
+  organicCertified Boolean?
+  certifications   Json?
+  irrigationType   String?
+  soilType         String?
+
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+}
+
+model Wholesaler {
+  id               String  @id
+  supplierId       String  @unique
+  warehouseSize    Float?
+  storageCapacity  Float?
+  tradeLicense     String?
+  taxNumber        String?
+  deliveryRadius   Float?
+  minOrderQuantity Float?
+  supplierCount    Int?
+
+  supplier Supplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}

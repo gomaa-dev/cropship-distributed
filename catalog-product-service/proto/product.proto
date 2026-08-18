@@ -1,0 +1,144 @@
+syntax = "proto3";
+
+package product;
+
+message Empty {}
+
+service ProductService {
+  rpc CreateProduct (CreateProductRequest) returns (ProductResponse);
+  rpc FindProductById (ProductIdRequest) returns (ProductResponse);
+  rpc UpdateProduct (UpdateProductRequest) returns (ProductResponse);
+  rpc DeleteProduct (ProductIdRequest) returns (Empty);
+  rpc SetProductDiscount (SetDiscountRequest) returns (ProductResponse);
+  rpc RemoveProductDiscount (ProductIdRequest) returns (ProductResponse);
+  rpc ReserveStock (ReserveStockRequest) returns (StockResponse);
+  rpc ReleaseStock (ReleaseStockRequest) returns (StockResponse);
+  
+  // Category operations
+  rpc CreateCategory (CreateCategoryRequest) returns (CategoryResponse);
+  rpc UpdateCategory (UpdateCategoryRequest) returns (CategoryResponse);
+  rpc DeleteCategory (CategoryIdRequest) returns (Empty);
+  rpc ListCategories (Empty) returns (CategoryListResponse);
+  
+  // Review operations
+  rpc AddReview (AddReviewRequest) returns (ReviewResponse);
+  rpc UpdateReview (UpdateReviewRequest) returns (ReviewResponse);
+  rpc RemoveReview (RemoveReviewRequest) returns (Empty);
+}
+
+message CreateProductRequest {
+  string title = 1;
+  string description = 2;
+  string sku = 3;
+  int64 price_cents = 4;
+  string currency = 5;
+  int32 stock_quantity = 6;
+  string supplier_id = 7;
+  string category_id = 8;
+  repeated string tags = 9;
+}
+
+message ProductIdRequest {
+  string product_id = 1;
+}
+
+message UpdateProductRequest {
+  string product_id = 1;
+  string title = 2;
+  string description = 3;
+  int64 price_cents = 4;
+  int32 stock_quantity = 5;
+  string category_id = 6;
+  repeated string tags = 7;
+}
+
+message SetDiscountRequest {
+  string product_id = 1;
+  int64 discount_cents = 2;
+}
+
+message ReserveStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+  string reference_id = 3;
+}
+
+message ReleaseStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+  string reference_id = 3;
+}
+
+message StockResponse {
+  bool success = 1;
+  string product_id = 2;
+  int32 remaining_stock = 3;
+}
+
+message ProductResponse {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string sku = 4;
+  int64 price_cents = 5;
+  string currency = 6;
+  int32 stock_quantity = 7;
+  string supplier_id = 8;
+  string category_id = 9;
+  bool is_active = 10;
+}
+
+message CreateCategoryRequest {
+  string name = 1;
+  string description = 2;
+  string parent_id = 3;
+}
+
+message UpdateCategoryRequest {
+  string category_id = 1;
+  string name = 2;
+  string description = 3;
+  string parent_id = 4;
+}
+
+message CategoryIdRequest {
+  string category_id = 1;
+}
+
+message CategoryResponse {
+  string id = 1;
+  string name = 2;
+  string slug = 3;
+  string description = 4;
+  string parent_id = 5;
+}
+
+message CategoryListResponse {
+  repeated CategoryResponse categories = 1;
+}
+
+message AddReviewRequest {
+  string product_id = 1;
+  string customer_id = 2;
+  int32 rating = 3;
+  string comment = 4;
+}
+
+message UpdateReviewRequest {
+  string review_id = 1;
+  int32 rating = 2;
+  string comment = 3;
+}
+
+message RemoveReviewRequest {
+  string review_id = 1;
+}
+
+message ReviewResponse {
+  string id = 1;
+  string product_id = 2;
+  string customer_id = 3;
+  int32 rating = 4;
+  string comment = 5;
+  bool is_verified = 6;
+}

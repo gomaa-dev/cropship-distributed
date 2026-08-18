@@ -1,0 +1,119 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("USER_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+model User {
+  id                     String        @id @default(uuid())
+  email                  String?       @unique
+  password               String?
+  name                   String?
+  phoneNumber            String?
+  country                UserCountry   @default(EG)
+  role                   UserRole      @default(CUSTOMER)
+  isActive               Boolean       @default(true)
+  emailVerified          Boolean       @default(false)
+  phoneVerified          Boolean       @default(false)
+  hasCompletedOnboarding Boolean       @default(false)
+  preferredLanguage      String        @default("ar")
+  timezone               String        @default("UTC")
+  createdAt              DateTime      @default(now())
+  updatedAt              DateTime      @updatedAt
+  deletedAt              DateTime?
+  version                Int           @default(1)
+
+  devices                UserDevice[]
+  security               UserSecurity?
+
+  @@index([email])
+  @@index([phoneNumber])
+  @@index([role, country])
+  @@index([createdAt])
+  @@index([isActive])
+  @@index([deletedAt])
+}
+
+enum UserCountry {
+  EG
+  SA
+  AE
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  SUPPLIER
+  DRIVER
+  STAFF
+  OPERATOR
+  MANAGER
+}
+
+model UserSecurity {
+  id                  String    @id @default(uuid())
+  userId              String    @unique
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastLoginAt         DateTime?
+  loginCount          Int       @default(0)
+  lastIp              String?
+  passwordChangedAt   DateTime?
+  failedLoginAttempts Int       @default(0)
+  lockedUntil         DateTime?
+  lockoutCount        Int       @default(0)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  version             Int       @default(1)
+
+  @@index([userId])
+}
+
+model UserDevice {
+  id            String         @id @default(uuid())
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deviceId      String?
+  deviceToken   String         @unique
+  platform      DevicePlatform
+  deviceName    String?
+  deviceModel   String?
+  osVersion     String?
+  appVersion    String?
+  tokenProvider String         @default("FCM")
+  isActive      Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  version       Int            @default(1)
+
+  @@index([userId])
+}
+
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+model OutboxEvent {
+  id            String       @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       String
+  status        OutboxStatus @default(PENDING)
+  retryCount    Int          @default(0)
+  createdAt     DateTime     @default(now())
+  processedAt   DateTime?
+
+  @@index([status, createdAt])
+}
+
+enum OutboxStatus {
+  PENDING
+  RELAYED
+  FAILED
+}

@@ -1,0 +1,131 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("PAYMENT_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+enum PaymentStatus {
+  PENDING
+  AUTHORIZED
+  PARTIALLY_CAPTURED
+  CAPTURED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentTransactionType {
+  DEPOSIT
+  REMAINING
+}
+
+enum ManualPaymentMethodType {
+  CASH
+  INSTAPAY
+  VODAFONE_CASH
+  BANK_TRANSFER
+  ONLINE
+}
+
+enum PaymentAuditActionType {
+  CREATED
+  STATUS_UPDATED
+  TRANSACTION_ADDED
+  REFUND_ADDED
+  MANUAL_SUBMISSION_APPROVED
+  MANUAL_SUBMISSION_REJECTED
+}
+
+model Payment {
+  id                              String                    @id
+  orderId                         String                    @unique
+  customerId                      String
+  version                         Int                       @default(1)
+  authorizedAmount                BigInt
+  capturedAmount                  BigInt                    @default(0)
+  refundedAmount                  BigInt                    @default(0)
+  currency                        String                    @default("EGP")
+  status                          PaymentStatus             @default(PENDING)
+  manualPaymentRequestedAt        DateTime?
+  manualPaymentConfirmedAt        DateTime?
+  manualPaymentConfirmedBy        String?
+  manualPaymentRejectedAt         DateTime?
+  manualPaymentRejectionReason    String?
+  remainingPaymentRequestedAt     DateTime?
+  remainingPaymentConfirmedAt     DateTime?
+  remainingPaymentConfirmedBy     String?
+  remainingPaymentRejectedAt      DateTime?
+  remainingPaymentRejectionReason String?
+  createdAt                       DateTime                  @default(now())
+  updatedAt                       DateTime                  @updatedAt
+  transactions                    PaymentTransaction[]
+  refunds                         RefundTransaction[]
+  auditEntries                    PaymentAuditEntry[]
+  submissions                     ManualPaymentSubmission[]
+}
+
+model PaymentTransaction {
+  id              String                  @id
+  paymentId       String
+  type            PaymentTransactionType
+  method          ManualPaymentMethodType
+  walletPhone     String?
+  instapayAddress String?
+  senderName      String?
+  screenshotUrls  String[]
+  reference       String?
+  submittedAt     DateTime                @default(now())
+  payment         Payment                 @relation(fields: [paymentId], references: [id])
+}
+
+model RefundTransaction {
+  id          String    @id
+  paymentId   String
+  amount      BigInt
+  reason      String
+  status      String    @default("PENDING")
+  processedAt DateTime?
+  createdAt   DateTime  @default(now())
+  payment     Payment   @relation(fields: [paymentId], references: [id])
+}
+
+model ManualPaymentSubmission {
+  id             String                  @id
+  paymentId      String
+  type           PaymentTransactionType
+  method         ManualPaymentMethodType
+  amount         BigInt
+  walletPhone    String?
+  screenshotUrls String[]
+  status         String                  @default("PENDING") // PENDING, APPROVED, REJECTED
+  submittedAt    DateTime                @default(now())
+  processedAt    DateTime?
+  processedBy    String?
+  rejectReason   String?
+  payment        Payment                 @relation(fields: [paymentId], references: [id])
+}
+
+model PaymentAuditEntry {
+  id         String                 @id
+  paymentId  String
+  action     PaymentAuditActionType
+  details    String
+  actorId    String?
+  occurredAt DateTime               @default(now())
+  payment    Payment                @relation(fields: [paymentId], references: [id])
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        String    @default("PENDING") // PENDING, RELAYED, FAILED
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}

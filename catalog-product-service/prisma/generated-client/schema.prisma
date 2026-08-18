@@ -1,0 +1,157 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("CATALOG-PRODUCT_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+model Product {
+  id              String   @id @default(uuid())
+  sku             String?  @unique
+  slug            String   @unique
+  nameEn          String
+  nameAr          String
+  descriptionEn   String?
+  descriptionAr   String?
+  unit            String
+  price           BigInt
+  priceUnit       Int      @default(1000)
+  supplierId      String
+  categoryId      String?
+  currentStock    Int      @default(0)
+  minStock        Int      @default(0)
+  maxStock        Int?
+  minOrderQty     Int      @default(1000)
+  maxOrderQty     Int      @default(99000)
+  orderStep       Int      @default(1000)
+  defaultOrderQty Int      @default(1000)
+  seasonalFlag    Boolean  @default(false)
+  isActive        Boolean  @default(true)
+  isFeatured      Boolean  @default(false)
+  specifications  Json?
+  images          Json?
+  tags            String[]
+  rating          Float?   @default(0)
+  totalReviews    Int      @default(0)
+
+  // Discount support
+  discountType     DiscountType?
+  discountValue    BigInt?
+  discountStartsAt DateTime?
+  discountEndsAt   DateTime?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  version   Int       @default(1)
+
+  category      Category?       @relation(fields: [categoryId], references: [id])
+  reviews       ProductReview[]
+  inventoryLogs InventoryLog[]
+
+  @@index([supplierId])
+  @@index([isActive])
+  @@index([categoryId])
+  @@index([version])
+  @@index([seasonalFlag])
+  @@index([isFeatured])
+  @@index([rating])
+  @@index([deletedAt])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+  FREE_SHIPPING
+}
+
+model ProductReview {
+  id         Int      @id @default(autoincrement())
+  productId  String
+  customerId String
+  rating     Int
+  comment    String?
+  images     Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, customerId])
+  @@index([productId])
+  @@index([customerId])
+  @@index([rating])
+}
+
+model InventoryLog {
+  id        String                @id @default(uuid())
+  productId String
+  change    Int
+  reason    InventoryChangeReason
+  orderId   String?
+  createdBy String
+  notes     String?
+  createdAt DateTime              @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+  @@index([reason])
+}
+
+enum InventoryChangeReason {
+  SALE
+  RESTOCK
+  DAMAGED
+  RETURN
+  ADJUSTMENT
+  EXPIRED
+}
+
+model Category {
+  id            String   @id @default(uuid())
+  nameEn        String
+  nameAr        String
+  slug          String   @unique
+  descriptionEn String?
+  descriptionAr String?
+  imageUrl      String?
+  parentId      String?
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  version       Int      @default(1)
+
+  parent   Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children Category[] @relation("CategoryHierarchy")
+  products Product[]
+
+  @@index([parentId])
+  @@index([slug])
+  @@index([isActive])
+  @@index([isActive, sortOrder])
+}
+
+model OutboxEvent {
+  id            String       @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       String
+  status        OutboxStatus @default(PENDING)
+  retryCount    Int          @default(0)
+  createdAt     DateTime     @default(now())
+  processedAt   DateTime?
+
+  @@index([status, createdAt])
+}
+
+enum OutboxStatus {
+  PENDING
+  RELAYED
+  FAILED
+}

@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package user;
+
+message Empty {}
+
+service UserService {
+  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc FindUserById (UserIdRequest) returns (UserResponse);
+  rpc UpdateUserProfile (UpdateUserProfileRequest) returns (UserResponse);
+  rpc ActivateUser (UserIdRequest) returns (Empty);
+  rpc DeactivateUser (DeactivateUserRequest) returns (Empty);
+  rpc DeleteUser (UserIdRequest) returns (Empty);
+  rpc RestoreDeletedUser (UserIdRequest) returns (Empty);
+  rpc ForceLogoutUser (UserIdRequest) returns (Empty);
+  rpc RegisterDevice (RegisterDeviceRequest) returns (Empty);
+  rpc DeactivateDevice (DeactivateDeviceRequest) returns (Empty);
+  
+  // Admin operations
+  rpc AdminUpdateUser (AdminUpdateUserRequest) returns (UserResponse);
+  rpc AdminResetUserPassword (AdminResetPasswordRequest) returns (Empty);
+  rpc AdminUnlockUser (UserIdRequest) returns (Empty);
+  rpc AdminVerifyEmail (UserIdRequest) returns (Empty);
+  rpc AdminVerifyPhone (UserIdRequest) returns (Empty);
+  rpc AdminDeleteUser (UserIdRequest) returns (Empty);
+  rpc VerifyCredentials (VerifyCredentialsRequest) returns (VerifyCredentialsResponse);
+}
+
+message CreateUserRequest {
+  string email = 1;
+  string password = 2;
+  string phone = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string role = 6;
+}
+
+message UserIdRequest {
+  string user_id = 1;
+}
+
+message UpdateUserProfileRequest {
+  string user_id = 1;
+  string first_name = 2;
+  string last_name = 3;
+  string phone = 4;
+}
+
+message DeactivateUserRequest {
+  string user_id = 1;
+  string reason = 2;
+}
+
+message RegisterDeviceRequest {
+  string user_id = 1;
+  string device_token = 2;
+  string platform = 3;
+}
+
+message DeactivateDeviceRequest {
+  string user_id = 1;
+  string device_token = 2;
+}
+
+message AdminUpdateUserRequest {
+  string user_id = 1;
+  string email = 2;
+  string phone = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string role = 6;
+  bool is_active = 7;
+}
+
+message AdminResetPasswordRequest {
+  string user_id = 1;
+  string new_password = 2;
+}
+
+message UserResponse {
+  string id = 1;
+  string email = 2;
+  string phone = 3;
+  string first_name = 4;
+  string last_name = 5;
+  string role = 6;
+  bool is_active = 7;
+  bool is_email_verified = 8;
+  bool is_phone_verified = 9;
+  string created_at = 10;
+  string updated_at = 11;
+}
+
+message VerifyCredentialsRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message VerifyCredentialsResponse {
+  bool is_valid = 1;
+  string user_id = 2;
+  string role = 3;
+  bool is_active = 4;
+}

@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package search;
+
+message Empty {}
+
+service SearchService {
+  rpc SearchProducts (SearchProductsRequest) returns (SearchResultsResponse);
+  rpc Autocomplete (AutocompleteRequest) returns (AutocompleteResponse);
+  rpc GetSearchHistory (UserIdRequest) returns (SearchHistoryResponse);
+  rpc ClearSearchHistory (UserIdRequest) returns (Empty);
+  rpc GetPopularSearches (Empty) returns (PopularSearchesResponse);
+  rpc CreateStockAlert (CreateStockAlertRequest) returns (StockAlertResponse);
+  rpc DeleteStockAlert (StockAlertIdRequest) returns (Empty);
+  rpc ListStockAlerts (UserIdRequest) returns (StockAlertListResponse);
+}
+
+message SearchProductsRequest {
+  string query = 1;
+  string category = 2;
+  int64 min_price_cents = 3;
+  int64 max_price_cents = 4;
+  int32 page = 5;
+  int32 limit = 6;
+}
+
+message AutocompleteRequest {
+  string query = 1;
+}
+
+message UserIdRequest {
+  string user_id = 1;
+}
+
+message CreateStockAlertRequest {
+  string user_id = 1;
+  string product_id = 2;
+  string product_title = 3;
+}
+
+message StockAlertIdRequest {
+  string alert_id = 1;
+}
+
+message SearchProductItem {
+  string product_id = 1;
+  string title = 2;
+  string description = 3;
+  int64 price_cents = 4;
+  string category_name = 5;
+  string image_url = 6;
+}
+
+message SearchResultsResponse {
+  repeated SearchProductItem results = 1;
+  int32 total_count = 2;
+}
+
+message AutocompleteResponse {
+  repeated string suggestions = 1;
+}
+
+message SearchHistoryItem {
+  string query = 1;
+  string searched_at = 2;
+}
+
+message SearchHistoryResponse {
+  repeated SearchHistoryItem history = 1;
+}
+
+message PopularSearchItem {
+  string query = 1;
+  int32 count = 2;
+}
+
+message PopularSearchesResponse {
+  repeated PopularSearchItem popular = 1;
+}
+
+message StockAlertResponse {
+  string id = 1;
+  string product_id = 2;
+  string product_title = 3;
+  bool is_triggered = 4;
+}
+
+message StockAlertListResponse {
+  repeated StockAlertResponse alerts = 1;
+}

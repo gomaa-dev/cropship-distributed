@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package supplier;
+
+message Empty {}
+
+service SupplierService {
+  rpc CreateSupplier (CreateSupplierRequest) returns (SupplierResponse);
+  rpc CreateFarmer (CreateFarmerRequest) returns (SupplierResponse);
+  rpc CreateWholesaler (CreateWholesalerRequest) returns (SupplierResponse);
+  rpc UpdateSupplier (UpdateSupplierRequest) returns (SupplierResponse);
+  rpc DeleteSupplier (SupplierIdRequest) returns (Empty);
+  rpc VerifySupplier (SupplierIdRequest) returns (SupplierResponse);
+  rpc FindSupplierById (SupplierIdRequest) returns (SupplierResponse);
+}
+
+message CreateSupplierRequest {
+  string company_name = 1;
+  string contact_email = 2;
+  string contact_phone = 3;
+  string type = 4;
+}
+
+message CreateFarmerRequest {
+  string supplier_id = 1;
+  string farm_name = 2;
+  string farm_location = 3;
+  repeated string crops = 4;
+  repeated string certifications = 5;
+}
+
+message CreateWholesalerRequest {
+  string supplier_id = 1;
+  string warehouse_address = 2;
+  repeated string distribution_regions = 3;
+  int64 minimum_order_cents = 4;
+}
+
+message UpdateSupplierRequest {
+  string supplier_id = 1;
+  string company_name = 2;
+  string contact_email = 3;
+  string contact_phone = 4;
+}
+
+message SupplierIdRequest {
+  string supplier_id = 1;
+}
+
+message SupplierResponse {
+  string id = 1;
+  string company_name = 2;
+  string contact_email = 3;
+  string type = 4;
+  bool is_verified = 5;
+  string status = 6;
+}

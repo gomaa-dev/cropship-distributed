@@ -1,0 +1,102 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("PROMOTION_DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated-client"
+}
+
+model PromotionCampaign {
+  id                  String    @id
+  name                String
+  description         String?   @db.Text
+  targetSegment       String[]
+  targetCountries     String[]
+  targetCustomerTypes String[]
+  totalBudget         BigInt?
+  spentBudget         BigInt    @default(0)
+  maxRedemptions      Int?
+  totalRedemptions    Int       @default(0)
+  startsAt            DateTime
+  endsAt              DateTime
+  status              String    @default("DRAFT")
+  createdBy           Json
+  updatedBy           Json?
+  publishedBy         Json?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  publishedAt         DateTime?
+  version             Int       @default(1)
+
+  promoCodes PromoCode[]
+}
+
+model PromoCode {
+  id                    String   @id
+  campaignId            String?
+  code                  String   @unique @db.VarChar(50)
+  discountType          String
+  discountValue         BigInt
+  currency              String   @default("EGP") @db.VarChar(3)
+  maxDiscountAmount     BigInt?
+  minOrderValue         BigInt?
+  maxUsesTotal          Int?
+  maxUsesPerCustomer    Int      @default(1)
+  currentUsageCount     Int      @default(0)
+  validFrom             DateTime
+  validUntil            DateTime
+  isActive              Boolean  @default(true)
+  applicableProductIds  String[]
+  applicableCategoryIds String[]
+  excludedProductIds    String[]
+  restrictToCustomerIds String[]
+  restrictToFirstOrder  Boolean  @default(false)
+  createdBy             Json
+  updatedBy             Json?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  version               Int      @default(1)
+
+  campaign PromotionCampaign? @relation(fields: [campaignId], references: [id])
+  usages   PromoUsage[]
+}
+
+model PromoUsage {
+  id               String   @id
+  promoCodeId      String
+  orderId          String
+  customerId       String
+  discountType     String
+  discountValue    BigInt
+  discountApplied  BigInt
+  currency         String   @db.VarChar(3)
+  orderTotalBefore BigInt
+  orderTotalAfter  BigInt
+  usedAt           DateTime @default(now())
+
+  promoCode PromoCode @relation(fields: [promoCodeId], references: [id])
+}
+
+model AdCarousel {
+  id           String   @id
+  imageUrl     String
+  displayOrder Int
+  isActive     Boolean  @default(true)
+  linkUrl      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  version      Int      @default(1)
+}
+
+model OutboxEvent {
+  id            String    @id @default(uuid())
+  aggregateType String
+  aggregateId   String
+  eventType     String
+  payload       Json
+  status        String    @default("PENDING")
+  createdAt     DateTime  @default(now())
+  processedAt   DateTime?
+}

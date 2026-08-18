@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@shared/*": ["shared/*"],
+      "@api-gateway/*": ["api-gateway/src/*"],
+      "@auth/*": ["auth-service/src/*"],
+      "@user/*": ["user-service/src/*"],
+      "@product/*": ["catalog-product-service/src/*"],
+      "@order/*": ["order-service/src/*"],
+      "@payment/*": ["payment-service/src/*"],
+      "@logistics/*": ["logistics-service/src/*"],
+      "@customer/*": ["customer-service/src/*"],
+      "@notification/*": ["notification-service/src/*"],
+      "@audit/*": ["audit-service/src/*"],
+      "@search/*": ["search-service/src/*"],
+      "@supplier/*": ["supplier-service/src/*"],
+      "@promotion/*": ["promotion-service/src/*"],
+      "@admin/*": ["admin-service/src/*"],
+      "generated/*": ["../generated/*"]
+    }
+  }
+}
+
+

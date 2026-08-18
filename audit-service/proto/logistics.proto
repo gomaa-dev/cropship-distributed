@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+package logistics;
+
+message Empty {}
+
+service LogisticsService {
+  rpc CreateDriver (CreateDriverRequest) returns (DriverResponse);
+  rpc UpdateDriverStatus (UpdateDriverStatusRequest) returns (DriverResponse);
+  rpc AssignDriver (AssignDriverRequest) returns (DeliveryResponse);
+  rpc UpdateCourierLocation (UpdateLocationRequest) returns (Empty);
+  rpc FinalizeDelivery (FinalizeDeliveryRequest) returns (DeliveryResponse);
+  rpc RecordDeliveryAttempt (RecordAttemptRequest) returns (DeliveryResponse);
+  
+  // Geocoding
+  rpc GeocodeAddress (GeocodeRequest) returns (GeocodeResponse);
+  rpc ReverseGeocode (ReverseGeocodeRequest) returns (GeocodeResponse);
+}
+
+message CreateDriverRequest {
+  string name = 1;
+  string phone = 2;
+  string email = 3;
+}
+
+message UpdateDriverStatusRequest {
+  string driver_id = 1;
+  string status = 2;
+}
+
+message AssignDriverRequest {
+  string delivery_id = 1;
+  string driver_id = 2;
+}
+
+message UpdateLocationRequest {
+  string driver_id = 1;
+  double latitude = 2;
+  double longitude = 3;
+}
+
+message FinalizeDeliveryRequest {
+  string delivery_id = 1;
+}
+
+message RecordAttemptRequest {
+  string delivery_id = 1;
+  string status = 2;
+  string failure_reason = 3;
+}
+
+message GeocodeRequest {
+  string address = 1;
+}
+
+message ReverseGeocodeRequest {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+message DriverResponse {
+  string id = 1;
+  string name = 2;
+  string phone = 3;
+  string status = 4;
+}
+
+message DeliveryResponse {
+  string id = 1;
+  string order_id = 2;
+  string driver_id = 3;
+  string status = 4;
+}
+
+message GeocodeResponse {
+  double latitude = 1;
+  double longitude = 2;
+  string formatted_address = 3;
+}
