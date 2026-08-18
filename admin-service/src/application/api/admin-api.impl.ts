@@ -6,7 +6,7 @@ import { IAdminRepository } from '../../domain/contracts/admin.repository.interf
 import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { PermissionScope } from '../../domain/enums/admin-role.enum';
 import { AdminQueryService } from '../queries/admin-query.service';
-import { AdminResponseDto } from '../../application/dtos/responses/admin.dto';
+import { AdminResponseDto } from '../../api/dtos/responses/admin.dto';
 
 @Injectable()
 export class AdminApi implements IAdminApi {

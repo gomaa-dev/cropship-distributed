@@ -1,7 +1,7 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
 import { ICustomerRepository } from '../../domain/contracts/customer.repository.interface';
 import { CustomerNotFoundException } from '../../domain/exceptions/customer.exceptions';
-import { CustomerAddress } from '../../domain/entities/customer-address.entity';
+import { CustomerAddress } from '../../domain/aggregates/customer/entities/customer-address.entity';
 import { randomUUID } from 'crypto';
 
 @Injectable()

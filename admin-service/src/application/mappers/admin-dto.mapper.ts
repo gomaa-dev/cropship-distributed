@@ -1,5 +1,5 @@
 import { Admin } from '../../domain/aggregates/admin.aggregate';
-import { AdminResponseDto } from '../../application/dtos/responses/admin.dto';
+import { AdminResponseDto } from '../../api/dtos/responses/admin.dto';
 
 export class AdminDtoMapper {
   static toResponse(admin: any): AdminResponseDto {

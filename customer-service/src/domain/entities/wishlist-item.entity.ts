@@ -2,14 +2,11 @@ import { UserId } from '@user/domain/value-objects/user-id.vo';
 import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 import { WishlistItemId } from '../value-objects/wishlist-item-id.vo';
-import { Product } from 'src/modules/product/internal/domain/aggregates/product.aggregate';
-import { ProductDTOMapper, ProductListingDTO } from 'src/modules/product/internal/application/mappers/product-dto.mapper';
 
 export interface WishlistItemProps {
   userId: UserId;
   productId: ProductId;
   addedAt: Date;
-  product?: Product;
 }
 
 export interface WishlistItemPersistenceProps {
@@ -69,17 +66,6 @@ export class WishlistItem extends BaseAggregateRoot<WishlistItemProps> {
     return this.toPersistence();
   }
 
-  public setProduct(product: Product): void {
-    this._props.product = product;
-  }
-
-  public toProductListing(): ProductListingDTO | null {
-    if (!this._props.product) {
-      return null;
-    }
-    return ProductDTOMapper.toProductListingDTO(this._props.product);
-  }
-
   get userId(): UserId {
     return this._props.userId;
   }
@@ -90,10 +76,6 @@ export class WishlistItem extends BaseAggregateRoot<WishlistItemProps> {
 
   get addedAt(): Date {
     return this._props.addedAt;
-  }
-
-  get product(): Product | undefined {
-    return this._props.product;
   }
 }
 

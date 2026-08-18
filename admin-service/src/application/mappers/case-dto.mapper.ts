@@ -1,5 +1,5 @@
 import { AdminCase } from '../../domain/aggregates/admin-case.aggregate';
-import { CaseResponseDto } from '../../application/dtos/responses/case.dto';
+import { CaseResponseDto } from '../../api/dtos/responses/case.dto';
 
 export class CaseDtoMapper {
   static toResponse(adminCase: any): CaseResponseDto {

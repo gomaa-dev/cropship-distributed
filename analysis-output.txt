@@ -1,0 +1,746 @@
+
+=== BUCKET 1: 0 MATCHES IN SAME SERVICE ===
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/admin-read.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/case-read.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/config-read.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/admin.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/case.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/department.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/config.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\admin-service.module.ts
+Missing: ./infrastructure/persistence/repositories/legal.repository
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\api\dtos\requests\admin-list.query.dto.ts
+Missing: src/shared/common/utils/pagination/dtos/pagination.dto
+  Found in other services: 
+    - shared\common\utils\pagination\dtos\pagination.dto.ts
+
+Source: admin-service\src\application\api\system-config-api.impl.ts
+Missing: ../../infra/cache/system-config-cache.service
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\application\mappers\config-response.mapper.ts
+Missing: ../../application/dtos/responses/config-entry.response.dto
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\application\queries\system-config-query.service.ts
+Missing: ../../application/dtos/requests/list-config.query.dto
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\application\queries\system-config-query.service.ts
+Missing: ../../application/dtos/responses/config-entry.response.dto
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\application\use-cases\config.use-cases.ts
+Missing: ../../domain/contracts/config.repository.interface
+  Not found ANYWHERE in repo.
+
+Source: admin-service\src\application\use-cases\legal.use-case.ts
+Missing: ../../domain/contracts/legal.repository.interface
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\mappers\activity-log-dto.mapper.ts
+Missing: ../../application/dtos/responses/activity-log.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\mappers\critical-audit-dto.mapper.ts
+Missing: ../../application/dtos/responses/critical-audit.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\mappers\security-audit-dto.mapper.ts
+Missing: ../../application/dtos/responses/security-audit.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../application/dtos/responses/critical-audit.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../application/dtos/responses/security-audit.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../application/dtos/responses/activity-log.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../application/dtos/responses/compliance-report.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../application/dtos/requests/generate-report.dto
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../domain/services/hash-chain.service
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\application\query-services\audit-query.service.ts
+Missing: ../../infra/config/tiered-storage.config
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\audit-service.module.ts
+Missing: ./infrastructure/persistence/repositories/audit-summary.repository
+  Not found ANYWHERE in repo.
+
+Source: audit-service\src\audit-service.module.ts
+Missing: ./infrastructure/persistence/repositories/audit-read.repository
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\application\contracts\product-query.service.interface.ts
+Missing: ../../application/dtos/requests/list-products.request.dto
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\application\mappers\category-dto.mapper.ts
+Missing: ../../application/dtos/responses/category.response.dto
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\application\mappers\product-dto.mapper.ts
+Missing: ../../../shared/dtos/product.dto
+  Found in other services: 
+    - shared\contracts\product\dtos\product.dto.ts
+
+Source: catalog-product-service\src\application\mappers\wishlist-dto.mapper.ts
+Missing: ../../domain/aggregates/wishlist-item.entity
+  Found in other services: 
+    - customer-service\src\domain\entities\wishlist-item.entity.ts
+
+Source: catalog-product-service\src\application\mappers\wishlist-dto.mapper.ts
+Missing: ../../../shared/dtos/wishlist-item.dto
+  Found in other services: 
+    - shared\contracts\wishlist\dtos\wishlist-item.dto.ts
+
+Source: catalog-product-service\src\application\queries\category.query-service.ts
+Missing: ../../application/dtos/responses/category.response.dto
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\application\queries\wishlist-query.service.ts
+Missing: ../../infra/mappers/wishlist-item-persistence.mapper
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\application\services\product-query.service.ts
+Missing: ../../application/dtos/requests/list-products.request.dto
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\catalog-product-service.module.ts
+Missing: ./infrastructure/persistence/repositories/category.repository
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\catalog-product-service.module.ts
+Missing: ./infrastructure/persistence/repositories/category-read.repository
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\catalog-product-service.module.ts
+Missing: ./infrastructure/persistence/strategies/category-persistence.strategy
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\catalog-product-service.module.ts
+Missing: ./infrastructure/kafka/producers/product-event.producer
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\domain\aggregates\category.aggregate.ts
+Missing: ./category.props
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\domain\contracts\category.read.repository.interface.ts
+Missing: ../../application/dtos/responses/category.response.dto
+  Not found ANYWHERE in repo.
+
+Source: catalog-product-service\src\domain\value-objects\sku.vo.ts
+Missing: ../../shared/domain/base/value-object.base
+  Not found ANYWHERE in repo.
+
+Source: customer-service\src\application\queries\wishlist-query.service.ts
+Missing: ../../infra/mappers/wishlist-item-persistence.mapper
+  Not found ANYWHERE in repo.
+
+Source: customer-service\src\domain\entities\wishlist-item.entity.ts
+Missing: ../value-objects/wishlist-item-id.vo
+  Found in other services: 
+    - catalog-product-service\src\domain\value-objects\wishlist-item-id.vo.ts
+
+Source: customer-service\src\domain\entities\wishlist-item.entity.ts
+Missing: src/modules/product/internal/domain/aggregates/product.aggregate
+  Found in other services: 
+    - catalog-product-service\src\domain\aggregates\product.aggregate.ts
+
+Source: customer-service\src\domain\entities\wishlist-item.entity.ts
+Missing: src/modules/product/internal/application/mappers/product-dto.mapper
+  Found in other services: 
+    - catalog-product-service\src\application\mappers\product-dto.mapper.ts
+
+Source: logistics-service\src\application\mappers\delivery-dto.mapper.ts
+Missing: ../../../shared/api/dtos/delivery.dto
+  Found in other services: 
+    - shared\contracts\logistics\api\dtos\delivery.dto.ts
+
+Source: logistics-service\src\application\mappers\driver-dto.mapper.ts
+Missing: ../../../shared/api/dtos/driver.dto
+  Found in other services: 
+    - shared\contracts\logistics\api\dtos\driver.dto.ts
+
+Source: logistics-service\src\application\use-cases\assign-driver.use-case.ts
+Missing: ../../domain/strategies/proximity-based.strategy
+  Not found ANYWHERE in repo.
+
+Source: logistics-service\src\application\use-cases\assign-driver.use-case.ts
+Missing: ../../infra/services/logistics-metrics.service
+  Not found ANYWHERE in repo.
+
+Source: logistics-service\src\application\use-cases\finalize-delivery.use-case.ts
+Missing: ../../infra/services/logistics-metrics.service
+  Not found ANYWHERE in repo.
+
+Source: logistics-service\src\application\use-cases\update-courier-location.use-case.ts
+Missing: ../../infra/services/geofence.service
+  Not found ANYWHERE in repo.
+
+Source: logistics-service\src\application\use-cases\update-courier-location.use-case.ts
+Missing: ../../infra/services/logistics-metrics.service
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\application\use-cases\create-notification-dispatch.use-case.ts
+Missing: ../../infra/services/notification-channel-resolution.service
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\application\use-cases\template.use-cases.ts
+Missing: ../../domain/contracts/template.repository.interface
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\application\use-cases\trigger-channel-fallback.use-case.ts
+Missing: ../../infra/services/notification-channel-resolution.service
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\infrastructure\persistence\repositories\notification-template.repository.ts
+Missing: ../services/notification-template-cache.service
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\notification-service.module.ts
+Missing: ./shared/prisma/prisma.service
+  Found in other services: 
+    - admin-service\src\shared\prisma\prisma.service.ts
+    - auth-service\src\shared\prisma\prisma.service.ts
+    - catalog-product-service\src\shared\prisma\prisma.service.ts
+    - customer-service\src\shared\prisma\prisma.service.ts
+    - logistics-service\src\shared\prisma\prisma.service.ts
+    - order-service\src\shared\prisma\prisma.service.ts
+    - payment-service\src\shared\prisma\prisma.service.ts
+    - promotion-service\src\shared\prisma\prisma.service.ts
+    - shared\modules\database\prisma.service.ts
+    - supplier-service\src\shared\prisma\prisma.service.ts
+    - user-service\src\shared\prisma\prisma.service.ts
+
+Source: notification-service\src\notification-service.module.ts
+Missing: ./infrastructure/persistence/repositories/notification-read.repository
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\notification-service.module.ts
+Missing: ./infrastructure/persistence/repositories/template-read.repository
+  Not found ANYWHERE in repo.
+
+Source: notification-service\src\notification-service.module.ts
+Missing: ./infrastructure/persistence/repositories/dispatch-read.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\api\order-api.impl.ts
+Missing: ../../application/dtos/responses/order-list.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\mappers\cart-dto.mapper.ts
+Missing: ../../../shared/api/cart-dtos
+  Found in other services: 
+    - shared\contracts\cart\api\cart-dtos.ts
+
+Source: order-service\src\application\mappers\order-dto.mapper.ts
+Missing: ../../application/dtos/responses/order-list.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\mappers\order-dto.mapper.ts
+Missing: ../../application/dtos/responses/order.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\mappers\order-dto.mapper.ts
+Missing: ../../infrastructure/mappers/order-persistence.mapper
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\cart.query-service.ts
+Missing: ../../../shared/api/cart-dtos
+  Found in other services: 
+    - shared\contracts\cart\api\cart-dtos.ts
+
+Source: order-service\src\application\queries\cart.query-service.ts
+Missing: ../../domain/contracts/cart-repository.interface
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\delivery-option.query-service.ts
+Missing: ../../application/dtos/responses/delivery-option.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\delivery-option.query-service.ts
+Missing: ../../application/dtos/requests/update-delivery-option.request.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\order.query-service.ts
+Missing: ../../application/dtos/responses/order-list.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\order.query-service.ts
+Missing: ../../application/dtos/responses/order.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\order.query-service.ts
+Missing: ../../infrastructure/persistence/order-query.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\refund-query.service.ts
+Missing: ../../application/dtos/responses/refund-history-response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\queries\refund-query.service.ts
+Missing: ../../application/dtos/responses/refund-request-admin-detail.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\add-item.usecase.ts
+Missing: ../../domain/aggregates/value-objects/quantity.vo
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\create-cart.usecase.ts
+Missing: src/modules/customer/internal/domain/exceptions/customer.exceptions
+  Found in other services: 
+    - customer-service\src\domain\exceptions\customer.exceptions.ts
+
+Source: order-service\src\application\use-cases\create-order.usecase.ts
+Missing: ../../application/dtos/responses/order.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\generate-payment-link.usecase.ts
+Missing: src/modules/payment/internal/domain/contracts/payment.repository.interface
+  Found in other services: 
+    - payment-service\src\domain\contracts\payment.repository.interface.ts
+
+Source: order-service\src\application\use-cases\order-management.use-case.ts
+Missing: ../../application/dtos/responses/order-list.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\order-management.use-case.ts
+Missing: ../../application/dtos/responses/order.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\order-management.use-case.ts
+Missing: ../../domain/exceptions/customer.exceptions
+  Found in other services: 
+    - customer-service\src\domain\exceptions\customer.exceptions.ts
+
+Source: order-service\src\application\use-cases\order-management.use-case.ts
+Missing: ../../application/dtos/requests/cancel-order.request.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\reorder-items.usecase.ts
+Missing: ../../application/dtos/responses/reorder.response.dto
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\update-item-quantity.usecase.ts
+Missing: ../../../../../modules/product/shared
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\application\use-cases\update-item-quantity.usecase.ts
+Missing: ../../domain/aggregates/value-objects/quantity.vo
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\domain\aggregates\cart.aggregate.ts
+Missing: ./value-objects/quantity.vo
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\domain\contracts\order-repository.interface.ts
+Missing: ../../infrastructure/mappers/order-persistence.mapper
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\domain\contracts\order.repository.interface.ts
+Missing: ../../infrastructure/mappers/order-persistence.mapper
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\domain\entities\cart-item.entity.ts
+Missing: ../value-objects/quantity.vo
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/repositories/order.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/repositories/cart.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/repositories/order-read.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/repositories/cart-read.repository
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/strategies/order-persistence.strategy
+  Not found ANYWHERE in repo.
+
+Source: order-service\src\order-service.module.ts
+Missing: ./infrastructure/persistence/strategies/cart-persistence.strategy
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\mappers\payment-dto.mapper.ts
+Missing: ../../application/dtos/responses/payment.response.dto
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\mappers\payment-dto.mapper.ts
+Missing: ../../application/dtos/responses/manual-payment-method-config.response.dto
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\queries\payment.query-service.ts
+Missing: ../../application/dtos/responses/payment.response.dto
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\queries\payment.query-service.ts
+Missing: ../../application/dtos/responses/manual-payment-method-config.response.dto
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\queries\payment.query-service.ts
+Missing: ../../infrastructure/persistence/payment.read-strategy
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\application\use-cases\manual\request-manual-payment.usecase.ts
+Missing: ../../domain/contracts/order.repository.interface
+  Found in other services: 
+    - order-service\src\domain\contracts\order.repository.interface.ts
+
+Source: payment-service\src\application\use-cases\manual\submit-manual-payment.usecase.ts
+Missing: ../../domain/contracts/order.repository.interface
+  Found in other services: 
+    - order-service\src\domain\contracts\order.repository.interface.ts
+
+Source: payment-service\src\application\use-cases\manual\submit-remaining-payment.usecase.ts
+Missing: ../../domain/contracts/order.repository.interface
+  Found in other services: 
+    - order-service\src\domain\contracts\order.repository.interface.ts
+
+Source: payment-service\src\payment-service.module.ts
+Missing: ./infrastructure/persistence/repositories/payment.repository
+  Not found ANYWHERE in repo.
+
+Source: payment-service\src\payment-service.module.ts
+Missing: ./infrastructure/persistence/repositories/payment-read.repository
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\mappers\campaign-dto.mapper.ts
+Missing: ../../application/dtos/responses/campaign.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\mappers\promo-code-dto.mapper.ts
+Missing: ../../application/dtos/responses/promo-code.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\mappers\promo-code-dto.mapper.ts
+Missing: ../../application/dtos/responses/validation-result.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\mappers\promo-usage-dto.mapper.ts
+Missing: ../../application/dtos/responses/promo-usage.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\queries\promotion-query.service.ts
+Missing: ../../application/dtos/responses/campaign-list.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\queries\promotion-query.service.ts
+Missing: ../../application/dtos/responses/promo-code-list.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\queries\promotion-query.service.ts
+Missing: ../../application/dtos/responses/campaign-analytics.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\queries\promotion-query.service.ts
+Missing: ../../application/dtos/responses/campaign.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\queries\promotion-query.service.ts
+Missing: ../../application/dtos/responses/promo-usage-list.dto
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\use-cases\carousel.use-cases.ts
+Missing: ../../domain/contracts/carousel.repository.interface
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\application\use-cases\validate-promo-code.usecase.ts
+Missing: ../../infra/services/promo-rate-limit.service
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\promotion-service.module.ts
+Missing: ./infrastructure/persistence/repositories/carousel.repository
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\promotion-service.module.ts
+Missing: ./infrastructure/persistence/repositories/campaign-read.repository
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\promotion-service.module.ts
+Missing: ./infrastructure/persistence/repositories/promo-code-read.repository
+  Not found ANYWHERE in repo.
+
+Source: promotion-service\src\promotion-service.module.ts
+Missing: ./infrastructure/persistence/repositories/carousel-read.repository
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\queries\search-orders.query.ts
+Missing: ../../application/dtos/search-orders.dto
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\use-cases\autocomplete.usecase.ts
+Missing: ../../application/dtos/autocomplete.dto
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\use-cases\create-stock-alert.usecase.ts
+Missing: ../../domain/exceptions/product.exceptions
+  Found in other services: 
+    - catalog-product-service\src\domain\exceptions\product.exceptions.ts
+
+Source: search-service\src\application\use-cases\create-stock-alert.usecase.ts
+Missing: ../../application/dtos/create-stock-alert.dto
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\use-cases\get-popular-searches.usecase.ts
+Missing: ../../infra/services/popular-searches-cache.service
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\use-cases\get-search-analytics.usecase.ts
+Missing: ../../application/dtos/search-analytics.dto
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\application\use-cases\search-products.usecase.ts
+Missing: ../../application/dtos/search-products.dto
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\infrastructure\persistence\repositories\search.repository.ts
+Missing: src/modules/product/internal/application/mappers/product-dto.mapper
+  Found in other services: 
+    - catalog-product-service\src\application\mappers\product-dto.mapper.ts
+
+Source: search-service\src\infrastructure\persistence\repositories\search.repository.ts
+Missing: src/modules/product/internal/infra/mappers/product-persistence.mapper
+  Found in other services: 
+    - catalog-product-service\src\infrastructure\persistence\mappers\product-persistence.mapper.ts
+
+Source: search-service\src\search-service.module.ts
+Missing: ./infrastructure/persistence/repositories/product-index.repository
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\search-service.module.ts
+Missing: ./infrastructure/persistence/repositories/popular-searches.repository
+  Not found ANYWHERE in repo.
+
+Source: search-service\src\search-service.module.ts
+Missing: ./infrastructure/persistence/repositories/search-read.repository
+  Not found ANYWHERE in repo.
+
+Source: shared\api\user\user-api.interface.ts
+Missing: ../../internal/application/commands/create-user.command
+  Found in other services: 
+    - user-service\src\application\commands\create-user.command.ts
+
+Source: shared\contracts\admin\index.ts
+Missing: ../internal/api/dtos/responses/admin.dto
+  Found in other services: 
+    - admin-service\src\api\dtos\requests\admin.dto.ts
+    - admin-service\src\api\dtos\responses\admin.dto.ts
+
+Source: shared\contracts\admin\index.ts
+Missing: ../internal/api/dtos/responses/case.dto
+  Found in other services: 
+    - admin-service\src\api\dtos\requests\case.dto.ts
+    - admin-service\src\api\dtos\responses\case.dto.ts
+
+Source: shared\contracts\admin\index.ts
+Missing: ../internal/api/dtos/requests/department.dto
+  Found in other services: 
+    - admin-service\src\api\dtos\requests\department.dto.ts
+
+Source: shared\contracts\payment\api\payment.facade.ts
+Missing: ../../internal/application/queries/payment.query-service
+  Found in other services: 
+    - payment-service\src\application\queries\payment.query-service.ts
+
+Source: shared\contracts\product\dtos\product.dto.ts
+Missing: ../../internal/domain/aggregates/value-objects/product-images.vo
+  Found in other services: 
+    - catalog-product-service\src\domain\aggregates\value-objects\product-images.vo.ts
+    - catalog-product-service\src\domain\value-objects\product-images.vo.ts
+
+
+=== BUCKET 2: MULTIPLE MATCHES IN SAME SERVICE ===
+
+Source: admin-service\src\application\api\admin-api.impl.ts
+Missing: ../../application/dtos/responses/admin.dto
+  Matches: 
+    - admin-service\src\api\dtos\requests\admin.dto.ts
+    - admin-service\src\api\dtos\responses\admin.dto.ts
+
+Source: admin-service\src\application\mappers\admin-dto.mapper.ts
+Missing: ../../application/dtos/responses/admin.dto
+  Matches: 
+    - admin-service\src\api\dtos\requests\admin.dto.ts
+    - admin-service\src\api\dtos\responses\admin.dto.ts
+
+Source: admin-service\src\application\mappers\case-dto.mapper.ts
+Missing: ../../application/dtos/responses/case.dto
+  Matches: 
+    - admin-service\src\api\dtos\requests\case.dto.ts
+    - admin-service\src\api\dtos\responses\case.dto.ts
+
+Source: admin-service\src\application\queries\admin-query.service.ts
+Missing: ../../application/dtos/responses/admin.dto
+  Matches: 
+    - admin-service\src\api\dtos\requests\admin.dto.ts
+    - admin-service\src\api\dtos\responses\admin.dto.ts
+
+Source: admin-service\src\application\queries\case-query.service.ts
+Missing: ../../application/dtos/responses/case.dto
+  Matches: 
+    - admin-service\src\api\dtos\requests\case.dto.ts
+    - admin-service\src\api\dtos\responses\case.dto.ts
+
+Source: customer-service\src\domain\aggregates\customer.aggregate.ts
+Missing: ./entities/active-subscription.entity
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\entities\active-subscription.entity.ts
+    - customer-service\src\domain\entities\active-subscription.entity.ts
+
+Source: customer-service\src\domain\aggregates\customer.aggregate.ts
+Missing: ./entities/customer-address.entity
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\entities\customer-address.entity.ts
+    - customer-service\src\domain\entities\customer-address.entity.ts
+
+Source: customer-service\src\domain\contracts\subscription-plan-repository.interface.ts
+Missing: ../../domain/models/subscription-plan/subscription-plan.aggregate
+  Matches: 
+    - customer-service\src\domain\aggregates\subscription-plan\subscription-plan.aggregate.ts
+    - customer-service\src\domain\aggregates\subscription-plan.aggregate.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\customer\active-subscription-persistence.mapper.ts
+Missing: ../../../domain/aggregates/customer/entities/active-subscription.entity
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\entities\active-subscription.entity.ts
+    - customer-service\src\domain\entities\active-subscription.entity.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\customer\customer-address-persistence.mapper.ts
+Missing: ../../../domain/aggregates/customer/entities/customer-address.entity
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\entities\customer-address.entity.ts
+    - customer-service\src\domain\entities\customer-address.entity.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\customer\customer-persistence.mapper.ts
+Missing: ../../../domain/aggregates/customer/customer.aggregate
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\customer.aggregate.ts
+    - customer-service\src\domain\aggregates\customer.aggregate.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\customer\customer-persistence.strategy.ts
+Missing: ../../../domain/aggregates/customer/customer.aggregate
+  Matches: 
+    - customer-service\src\domain\aggregates\customer\customer.aggregate.ts
+    - customer-service\src\domain\aggregates\customer.aggregate.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\subscription-plan\subscription-plan-persistence.mapper.ts
+Missing: ../../../domain/aggregates/subscription-plan/subscription-plan.aggregate
+  Matches: 
+    - customer-service\src\domain\aggregates\subscription-plan\subscription-plan.aggregate.ts
+    - customer-service\src\domain\aggregates\subscription-plan.aggregate.ts
+
+Source: customer-service\src\infrastructure\persistence\mappers\subscription-plan\subscription-plan-persistence.strategy.ts
+Missing: ../../../domain/aggregates/subscription-plan/subscription-plan.aggregate
+  Matches: 
+    - customer-service\src\domain\aggregates\subscription-plan\subscription-plan.aggregate.ts
+    - customer-service\src\domain\aggregates\subscription-plan.aggregate.ts
+
+Source: logistics-service\src\application\services\logistics-query.service.ts
+Missing: src/modules/logistics/internal/infra/mappers/driver-persistence.mapper
+  Matches: 
+    - logistics-service\src\infrastructure\persistence\driver-persistence.mapper.ts
+    - logistics-service\src\infrastructure\persistence\mappers\driver-persistence.mapper.ts
+
+Source: logistics-service\src\application\services\logistics-query.service.ts
+Missing: src/modules/logistics/internal/infra/mappers/delivery-persistence.mapper
+  Matches: 
+    - logistics-service\src\infrastructure\persistence\delivery-persistence.mapper.ts
+    - logistics-service\src\infrastructure\persistence\mappers\delivery-persistence.mapper.ts
+
+Source: logistics-service\src\infrastructure\persistence\repositories\delivery.repository.ts
+Missing: ../mappers/delivery-persistence.strategy
+  Matches: 
+    - logistics-service\src\infrastructure\persistence\delivery-persistence.strategy.ts
+    - logistics-service\src\infrastructure\persistence\strategies\delivery-persistence.strategy.ts
+
+Source: logistics-service\src\infrastructure\persistence\repositories\driver.repository.ts
+Missing: ../mappers/driver-persistence.strategy
+  Matches: 
+    - logistics-service\src\infrastructure\persistence\driver-persistence.strategy.ts
+    - logistics-service\src\infrastructure\persistence\strategies\driver-persistence.strategy.ts
+
+Source: notification-service\src\domain\entities\channel-delivery-attempt.entity.ts
+Missing: ./value-objects/dispatch-id.vo
+  Matches: 
+    - notification-service\src\domain\aggregates\value-objects\dispatch-id.vo.ts
+    - notification-service\src\domain\value-objects\dispatch-id.vo.ts
+
+Source: notification-service\src\domain\entities\notification-template-translation.entity.ts
+Missing: ./value-objects/template-id.vo
+  Matches: 
+    - notification-service\src\domain\aggregates\value-objects\template-id.vo.ts
+    - notification-service\src\domain\value-objects\template-id.vo.ts
+
+Source: payment-service\src\application\use-cases\manual\submit-manual-payment.usecase.ts
+Missing: ../../domain/aggregates/entities/payment-transaction.entity
+  Matches: 
+    - payment-service\src\domain\aggregates\entities\payment-transaction.entity.ts
+    - payment-service\src\domain\entities\payment-transaction.entity.ts
+
+Source: payment-service\src\application\use-cases\manual\submit-remaining-payment.usecase.ts
+Missing: ../../domain/aggregates/entities/payment-transaction.entity
+  Matches: 
+    - payment-service\src\domain\aggregates\entities\payment-transaction.entity.ts
+    - payment-service\src\domain\entities\payment-transaction.entity.ts
+
+Source: payment-service\src\domain\contracts\payment-gateway.interface.ts
+Missing: ../../../../../shared/domain/value-object/money.vo
+  Matches: 
+    - payment-service\src\domain\value-objects\money.vo.ts
+    - payment-service\src\shared\domain\value-objects\money.vo.ts
+
+Source: promotion-service\src\domain\models\index.ts
+Missing: ./promo-usage.entity
+  Matches: 
+    - promotion-service\src\domain\aggregates\promo-usage.entity.ts
+    - promotion-service\src\domain\entities\promo-usage.entity.ts
+

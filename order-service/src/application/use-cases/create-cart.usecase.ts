@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { CustomerNotFoundException } from 'src/modules/customer/internal/domain/exceptions/customer.exceptions';
+import { CustomerNotFoundException } from '../../domain/exceptions/customer.exceptions';
 import { ICustomerApi } from '@shared/contracts/customer/api/customer-api.interface';
 import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 

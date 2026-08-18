@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { CaseResponseDto, CaseListResponseDto } from '../../application/dtos/responses/case.dto';
+import { CaseResponseDto, CaseListResponseDto } from '../../api/dtos/responses/case.dto';
 import { CaseStatus, CaseType } from '@shared/domain/enums';
 import { ICaseReadRepository } from '../../domain/contracts/case-read-repository.interface';
 

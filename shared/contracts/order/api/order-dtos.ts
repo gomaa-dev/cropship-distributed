@@ -1,6 +1,16 @@
-export type PaymentMethod = 'CREDIT_CARD' | 'CASH_ON_DELIVERY' | 'WALLET' | 'BANK_TRANSFER';
+export type PaymentMethod = 'CREDIT_CARD' | 'CASH_ON_DELIVERY' | 'WALLET' | 'BANK_TRANSFER' | 'SPLIT_PAYMENT';
 export interface OrderListResponseDto { items: any[]; total: number; page: number; limit: number; }
 
+export interface OrderSnapshotDto {
+  id: string;
+  orderNumber: string;
+  customerId: string;
+  status: string;
+  paymentMethod: string;
+  finalAmount: number;
+  depositAmount: number | null;
+  paymentDeadline: Date | null;
+}
 
 export interface ConfirmOrderRequestDto {
   readonly orderId: string;

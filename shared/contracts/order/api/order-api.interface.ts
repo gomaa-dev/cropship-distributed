@@ -1,4 +1,4 @@
-import { PaymentMethod, ConfirmOrderRequestDto, CancelOrderRequestDto, ApproveRefundRequestDto, RejectRefundRequestDto, RetryRefundRequestDto, ShipOrderRequestDto, ProcessOrderRequestDto, DeliverOrderRequestDto, OrderListResponseDto } from './order-dtos';
+import { PaymentMethod, ConfirmOrderRequestDto, CancelOrderRequestDto, ApproveRefundRequestRequestDto, RejectRefundRequestRequestDto, RetryRefundRequestDto, ShipOrderRequestDto, ProcessOrderRequestDto, DeliverOrderRequestDto, OrderListResponseDto, OrderSnapshotDto } from './order-dtos';
 
 
 
@@ -11,6 +11,7 @@ import { PaymentMethod, ConfirmOrderRequestDto, CancelOrderRequestDto, ApproveRe
 
 
 export abstract class IOrderApi {
+  abstract getOrderById(orderId: string): Promise<OrderSnapshotDto | null>;
   abstract confirmOrder(command: ConfirmOrderRequestDto): Promise<void>;
   abstract generatePaymentLink(orderId: string, actorId: string | null): Promise<{
     url: string;

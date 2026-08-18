@@ -1,10 +1,9 @@
-import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
+import { IOrderApi } from '@shared/contracts/order/api/order-api.interface';
 import { SubmitPaymentDto } from '@modules/payment/api/dto/manual/submit-payment.dto';
 import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 import { PaymentTransaction } from '../../domain/aggregates/entities/payment-transaction.entity';
 import { BadRequestException, ForbiddenException, Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { PaymentTransactionType, PaymentMethod } from '../../../domain/enums/prisma-enums';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { IStorageService } from '@shared/infra/storage/contracts/storage-service.interface';
 
 @Injectable()
@@ -12,7 +11,7 @@ export class SubmitManualPaymentUseCase {
   private readonly logger = new Logger(SubmitManualPaymentUseCase.name);
 
   constructor(
-    private readonly orderRepository: IOrderRepository,
+    private readonly orderApi: IOrderApi,
     private readonly paymentRepository: IPaymentRepository,
     @Inject(IStorageService)
     private readonly storageService: IStorageService,
@@ -21,9 +20,9 @@ export class SubmitManualPaymentUseCase {
   async execute(orderId: string, userId: string, dto: SubmitPaymentDto) {
     this.logger.log({ orderId, userId }, 'Submitting manual deposit payment proof');
 
-    const order = await this.orderRepository.findById(OrderId.fromString(orderId));
+    const order = await this.orderApi.getOrderById(orderId);
     if (!order) throw new NotFoundException(`Order ${orderId} not found`);
-    if (order.userId !== userId) throw new ForbiddenException('Order does not belong to user');
+    if (order.customerId !== userId) throw new ForbiddenException('Order does not belong to user');
 
     const payment = await this.paymentRepository.findByOrderId(orderId);
     if (!payment) throw new NotFoundException(`Payment record for order ${orderId} not found`);
@@ -31,10 +30,10 @@ export class SubmitManualPaymentUseCase {
     // Consolidate all screenshot keys (both single screenshotUrl and screenshotUrls array)
     const sourceKeys: string[] = [];
     if (dto.screenshotUrl) {
-      sourceKeys.push(...dto.screenshotUrl.split(',').map(s => s.trim()).filter(Boolean));
+      sourceKeys.push(...dto.screenshotUrl.split(',').map((s: string) => s.trim()).filter(Boolean));
     }
     if (dto.screenshotUrls) {
-      sourceKeys.push(...dto.screenshotUrls.map(s => s.trim()).filter(Boolean));
+      sourceKeys.push(...dto.screenshotUrls.map((s: string) => s.trim()).filter(Boolean));
     }
 
     if (sourceKeys.length === 0) {
@@ -83,7 +82,7 @@ export class SubmitManualPaymentUseCase {
     });
 
     // 3. Update payment aggregate
-    const isSplit = order.paymentMethod === PaymentMethod.SPLIT_PAYMENT;
+    const isSplit = order.paymentMethod === 'SPLIT_PAYMENT';
     payment.submitManualPayment(transaction, isSplit, userId);
 
     // 4. Save aggregate (persistence strategy handles details)

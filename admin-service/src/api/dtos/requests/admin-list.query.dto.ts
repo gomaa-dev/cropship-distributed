@@ -1,6 +1,6 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
 import { IsBoolean, IsEnum, IsIn, IsOptional, IsString } from 'class-validator';
-import { PaginationDto } from 'src/shared/common/utils/pagination/dtos/pagination.dto';
+import { PaginationDto } from '@shared/common/utils/pagination/dtos/pagination.dto';
 
 import { ToBoolean } from '@shared/common/transformers/to-boolean.transformer';
 import { ToLowerCase } from '@shared/common/transformers/to-lower.transformer';

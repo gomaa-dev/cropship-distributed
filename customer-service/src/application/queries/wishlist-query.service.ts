@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { PrismaUtil } from '@shared/common/utils/pagination/utils/prisma.util';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
-import { WishlistItemPersistenceMapper } from '../../infra/mappers/wishlist-item-persistence.mapper';
 import { WishlistDtoMapper } from '../mappers/wishlist-dto.mapper';
+import { WishlistItem } from '../../domain/entities/wishlist-item.entity';
 
 @Injectable()
 export class WishlistQueryService {
@@ -15,7 +15,6 @@ export class WishlistQueryService {
     const [items, total] = await Promise.all([
       this.prisma.wishlistItem.findMany({
         where: { userId },
-        include: { product: true },
         orderBy: { addedAt: 'desc' },
         skip,
         take,
@@ -25,8 +24,12 @@ export class WishlistQueryService {
       }),
     ]);
 
+    // TODO(BLOCKING): Functional Regression - Wishlist returns null product data!
+    // We decoupled the domain aggregate from the Product module, but we haven't wired up IProductApi yet.
+    // As a result, the frontend wishlist will show items with no name, price, or image.
+    // MUST FIX before launch: Inject IProductApi, fetch product snapshots for these items, and map them here.
     const mappedItems = items.map((item: any) =>
-      WishlistDtoMapper.toResponseDto(WishlistItemPersistenceMapper.toDomain(item)),
+      WishlistDtoMapper.toResponseDto(WishlistItem.rehydrate(item)),
     );
 
     return {

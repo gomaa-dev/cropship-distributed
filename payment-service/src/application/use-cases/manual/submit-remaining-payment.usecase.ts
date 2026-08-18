@@ -1,7 +1,6 @@
 import { Injectable, Logger, NotFoundException, ForbiddenException, Inject, BadRequestException } from '@nestjs/common';
-import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
+import { IOrderApi } from '@shared/contracts/order/api/order-api.interface';
 import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { SubmitPaymentDto } from '@modules/payment/api/dto/manual/submit-payment.dto';
 import { PaymentTransaction } from '../../domain/aggregates/entities/payment-transaction.entity';
 import { PaymentTransactionType } from '../../../domain/enums/prisma-enums';
@@ -12,7 +11,7 @@ export class SubmitRemainingPaymentUseCase {
   private readonly logger = new Logger(SubmitRemainingPaymentUseCase.name);
 
   constructor(
-    private readonly orderRepository: IOrderRepository,
+    private readonly orderApi: IOrderApi,
     private readonly paymentRepository: IPaymentRepository,
     @Inject(IStorageService)
     private readonly storageService: IStorageService,
@@ -21,9 +20,9 @@ export class SubmitRemainingPaymentUseCase {
   async execute(orderId: string, userId: string, dto: SubmitPaymentDto) {
     this.logger.log({ orderId, userId }, 'Submitting remaining payment proof');
 
-    const order = await this.orderRepository.findById(OrderId.fromString(orderId));
+    const order = await this.orderApi.getOrderById(orderId);
     if (!order) throw new NotFoundException(`Order ${orderId} not found`);
-    if (order.userId !== userId) throw new ForbiddenException('Order does not belong to user');
+    if (order.customerId !== userId) throw new ForbiddenException('Order does not belong to user');
 
     const payment = await this.paymentRepository.findByOrderId(orderId);
     if (!payment) throw new NotFoundException(`Payment record for order ${orderId} not found`);
@@ -31,10 +30,10 @@ export class SubmitRemainingPaymentUseCase {
     // Consolidate all screenshot keys (both single screenshotUrl and screenshotUrls array)
     const sourceKeys: string[] = [];
     if (dto.screenshotUrl) {
-      sourceKeys.push(...dto.screenshotUrl.split(',').map(s => s.trim()).filter(Boolean));
+      sourceKeys.push(...dto.screenshotUrl.split(',').map((s: string) => s.trim()).filter(Boolean));
     }
     if (dto.screenshotUrls) {
-      sourceKeys.push(...dto.screenshotUrls.map(s => s.trim()).filter(Boolean));
+      sourceKeys.push(...dto.screenshotUrls.map((s: string) => s.trim()).filter(Boolean));
     }
 
     if (sourceKeys.length === 0) {
