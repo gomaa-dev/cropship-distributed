@@ -9,7 +9,6 @@ import { AdminRepository } from './infrastructure/persistence/repositories/admin
 import { CaseRepository } from './infrastructure/persistence/repositories/case.repository';
 import { DepartmentRepository } from './infrastructure/persistence/repositories/department.repository';
 import { ConfigRepository } from './infrastructure/persistence/repositories/config.repository';
-import { LegalRepository } from './infrastructure/persistence/repositories/legal.repository';
 
 import { AdminQueryService } from './application/queries/admin.query.service';
 import { CaseQueryService } from './application/queries/case.query.service';
@@ -37,7 +36,6 @@ import {
     { provide: CASE_REPO_TOKEN, useClass: CaseRepository },
     { provide: DEPARTMENT_REPO_TOKEN, useClass: DepartmentRepository },
     { provide: CONFIG_REPO_TOKEN, useClass: ConfigRepository },
-    { provide: LEGAL_REPO_TOKEN, useClass: LegalRepository },
     { provide: ADMIN_READ_REPO_TOKEN, useClass: AdminReadRepository },
     { provide: CASE_READ_REPO_TOKEN, useClass: CaseReadRepository },
     { provide: CONFIG_READ_REPO_TOKEN, useClass: SystemConfigReadRepository },
