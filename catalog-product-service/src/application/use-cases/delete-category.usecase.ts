@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { BaseUseCase } from '@shared/domain/base/usecase.base';
 import { DeleteCategoryCommand } from '../commands/delete-category.command';
 import { ICategoryRepository } from '../../domain/contracts/category.repository.interface';
-import { CategoryId } from '@catalog-product/domain/value-objects/category-id.vo';
+import { CategoryId } from '@product/domain/value-objects/category-id.vo';
 import { CategoryNotFoundException } from '../../domain/exceptions/category.exceptions';
 
 @Injectable()
@@ -21,5 +21,6 @@ export class DeleteCategoryUseCase extends BaseUseCase<DeleteCategoryCommand, vo
     await this.categoryRepo.delete(category.id);
   }
 }
+
 
 

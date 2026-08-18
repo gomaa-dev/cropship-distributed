@@ -2,8 +2,8 @@
 // INVENTORY LOG ENTITY
 // ================================================================
 import { InventoryChangeReason } from '@shared/domain/enums';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
-import { CreatedByRequiredException, ZeroInventoryChangeException } from '../../exceptions/product.exceptions';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { CreatedByRequiredException, ZeroInventoryChangeException } from '../../domain/exceptions/product.exceptions';
 
 // ================================================================
 
@@ -180,3 +180,4 @@ export class InventoryLog {
     };
   }
 }
+

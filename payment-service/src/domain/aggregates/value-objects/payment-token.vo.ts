@@ -1,4 +1,4 @@
-import { InvalidPaymentTokenException } from '../../exceptions/payment.exceptions';
+import { InvalidPaymentTokenException } from '../../domain/exceptions/payment.exceptions';
 
 export class PaymentToken {
   private constructor(private readonly value: string) {
@@ -17,3 +17,4 @@ export class PaymentToken {
     return this.value === other.value;
   }
 }
+

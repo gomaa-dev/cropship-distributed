@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { IProductRepository } from '../../domain/contracts/product.repository.interface';
 import { ProductNotFoundException } from '../../domain/exceptions/product.exceptions';
 import { RemoveProductDiscountCommand } from '../commands/remove-product-discount.command';
@@ -20,5 +20,6 @@ export class RemoveProductDiscountUseCase {
     await this.productRepository.save(product);
   }
 }
+
 
 

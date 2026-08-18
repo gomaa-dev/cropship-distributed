@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import { BaseRepository } from '@shared/infra/persistence/base.repository';
 import { PrismaService } from '@shared/modules/database/prisma.service';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 
 import { IProductRepository } from '../../../domain/contracts/product-repository.interface';
 import { Product, ProductProps } from '../../../domain/aggregates/product.aggregate';
@@ -53,4 +53,5 @@ export class ProductRepository
     await super.save(product);
   }
 }
+
 

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { CartId } from '@order/domain/value-objects/cart-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
@@ -108,5 +108,6 @@ export class AddItemUseCase {
     return cart;
   }
 }
+
 
 

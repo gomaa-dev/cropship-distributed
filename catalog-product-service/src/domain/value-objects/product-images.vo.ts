@@ -26,7 +26,7 @@ export interface ProductImagesDTO {
   gallery: string[];
 }
 
-import { InvalidProductImageException } from '../../exceptions/product.exceptions';
+import { InvalidProductImageException } from '../../domain/exceptions/product.exceptions';
 
 export class ProductImages {
   private readonly images: ReadonlyArray<ImageData>;
@@ -157,3 +157,4 @@ export class ProductImages {
     return this.images.every((img, index) => img.url === other.images[index].url);
   }
 }
+

@@ -1,4 +1,4 @@
-import { InvalidQuotaLimitException } from '../../../exceptions/customer.exceptions';
+import { InvalidQuotaLimitException } from '../../../domain/exceptions/customer.exceptions';
 
 export interface QuotaConfig {
   maxOrdersPerMonth: number;
@@ -159,3 +159,4 @@ export class QuotaLimits {
       .join(', ');
   }
 }
+

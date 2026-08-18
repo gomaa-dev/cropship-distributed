@@ -1,5 +1,5 @@
 import { v4 as uuidv4, validate as validateUuid } from 'uuid';
-import { InvalidStockAlertIdException } from '../../exceptions/search.exceptions';
+import { InvalidStockAlertIdException } from '../../domain/exceptions/search.exceptions';
 
 export class StockAlertId {
   private constructor(private readonly _value: string) {}
@@ -27,3 +27,4 @@ export class StockAlertId {
     return this._value === other._value;
   }
 }
+

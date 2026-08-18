@@ -1,5 +1,5 @@
 import { UserId } from '@user/domain/value-objects/user-id.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 import { WishlistItemId } from '../value-objects/wishlist-item-id.vo';
 import { Product } from 'src/modules/product/internal/domain/aggregates/product.aggregate';
@@ -96,4 +96,5 @@ export class WishlistItem extends BaseAggregateRoot<WishlistItemProps> {
     return this._props.product;
   }
 }
+
 

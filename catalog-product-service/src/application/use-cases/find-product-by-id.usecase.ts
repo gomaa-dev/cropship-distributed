@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { IProductRepository } from '../../domain/contracts/product.repository.interface';
 import { ProductNotFoundException } from '../../domain/exceptions/product.exceptions';
 import { Product } from '../../domain/aggregates/product.aggregate';
@@ -28,5 +28,6 @@ export class FindProductByIdUseCase {
     return product;
   }
 }
+
 
 

@@ -1,4 +1,4 @@
-import { InvalidEventCodeException } from '../../exceptions/notification.exceptions';
+import { InvalidEventCodeException } from '../../domain/exceptions/notification.exceptions';
 
 export class EventCode {
   private constructor(private readonly value: string) {
@@ -24,3 +24,4 @@ export class EventCode {
     return this.value === other.value;
   }
 }
+

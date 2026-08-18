@@ -1,4 +1,4 @@
-import { CategoryId } from '@catalog-product/domain/value-objects/category-id.vo';
+import { CategoryId } from '@product/domain/value-objects/category-id.vo';
 import { Category } from '../aggregates/category.aggregate';
 
 export abstract class ICategoryRepository {
@@ -8,5 +8,6 @@ export abstract class ICategoryRepository {
   abstract save(category: Category): Promise<void>;
   abstract delete(id: CategoryId): Promise<void>;
 }
+
 
 

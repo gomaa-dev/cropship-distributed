@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
-import { CreateProductRequestDto, IProductAPI, ProductDTO } from '@modules/product/shared';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { CreateProductRequestDto, IProductAPI, ProductDTO } from '@product/shared';
 
 import { CreateProductUseCase } from '../use-cases/create-product.usecase';
 import { FindProductByIdUseCase } from '../use-cases/find-product-by-id.usecase';
@@ -32,5 +32,6 @@ export class ProductAPI implements IProductAPI {
     return ProductDTOMapper.toProductDTO(product);
   }
 }
+
 
 

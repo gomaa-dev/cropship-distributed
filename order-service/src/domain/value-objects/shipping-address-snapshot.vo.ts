@@ -1,6 +1,6 @@
 import { UserCountry } from '../enums/prisma-enums';
 
-import { InvalidAddressException } from '../../exceptions/order.exceptions';
+import { InvalidAddressException } from '../../domain/exceptions/order.exceptions';
 
 export interface ShippingAddressProps {
   street: string;
@@ -79,3 +79,4 @@ export class ShippingAddressSnapshot {
   get recipientName(): string | null | undefined { return this.props.recipientName; }
   get recipientPhone(): string | null | undefined { return this.props.recipientPhone; }
 }
+

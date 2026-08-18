@@ -30,7 +30,7 @@ import {
   PlanAlreadyInactiveException,
   PlanBenefitsEmptyException,
   PriceIncreaseExceededLimitException,
-} from '../../exceptions/customer.exceptions';
+} from '../../domain/exceptions/customer.exceptions';
 
 export interface SubscriptionPlanPersistenceProps {
   id?: number;
@@ -484,4 +484,5 @@ export class SubscriptionPlan extends BaseAggregateRoot<SubscriptionPlanProps> {
     this._props.updatedAt = new Date();
   }
 }
+
 

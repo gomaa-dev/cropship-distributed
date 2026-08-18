@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ICustomerApi, CustomerDto } from '@shared/contracts/api/customer-api.interface';
+import { ICustomerApi, CustomerDto } from '@shared/contracts/customer/api/customer-api.interface';
 import { OrderDomainException, CustomerNotFoundException, CustomerStandingException } from '../../domain/exceptions/order.exceptions';
 
 @Injectable()
@@ -28,5 +28,6 @@ export class CustomerStandingPolicy {
     return customer;
   }
 }
+
 
 

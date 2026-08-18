@@ -1,6 +1,6 @@
 import { Money } from '@shared/domain/value-object/money.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
-import { InvalidOrderItemQuantityException } from '../../exceptions/order.exceptions';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { InvalidOrderItemQuantityException } from '../../domain/exceptions/order.exceptions';
 
 export interface OrderItemProps {
   id: number;
@@ -103,4 +103,5 @@ export class OrderItem {
     };
   }
 }
+
 

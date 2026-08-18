@@ -6,7 +6,7 @@ import {
   ICustomerApi,
   AddressDto,
   CustomerDto,
-} from '@shared/contracts/api/customer-api.interface';
+} from '@shared/contracts/customer/api/customer-api.interface';
 import { TransactionContext } from '@shared/infra/persistence/transaction-context';
 
 import { CreateCustomerCommand } from '../commands/create-customer.command';
@@ -115,5 +115,6 @@ export class CustomerAPI implements ICustomerApi {
     await this.updateGatewayCustomerIdUseCase.execute(customerId, gateway, gatewayCustomerId);
   }
 }
+
 
 

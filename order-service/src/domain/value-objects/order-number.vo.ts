@@ -1,5 +1,5 @@
 import * as crypto from 'crypto';
-import { InvalidOrderNumberException } from '../../exceptions/order.exceptions';
+import { InvalidOrderNumberException } from '../../domain/exceptions/order.exceptions';
 
 export class OrderNumber {
   private constructor(private readonly value: string) {

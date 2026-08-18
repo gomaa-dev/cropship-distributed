@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { BaseUseCase } from '@shared/domain/base/usecase.base';
 import { UpdateCategoryCommand } from '../commands/update-category.command';
 import { ICategoryRepository } from '../../domain/contracts/category.repository.interface';
-import { CategoryId } from '@catalog-product/domain/value-objects/category-id.vo';
-import { Slug } from '@catalog-product/domain/value-objects/slug.vo';
+import { CategoryId } from '@product/domain/value-objects/category-id.vo';
+import { Slug } from '@product/domain/value-objects/slug.vo';
 import { 
   CategoryNotFoundException, 
   CategoryAlreadyExistsException, 
@@ -75,5 +75,6 @@ export class UpdateCategoryUseCase extends BaseUseCase<UpdateCategoryCommand, vo
     await this.categoryRepo.save(category);
   }
 }
+
 
 

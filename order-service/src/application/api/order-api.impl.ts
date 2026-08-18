@@ -25,7 +25,7 @@ import { MarkRemainingPaymentReceivedUseCase } from '../use-cases/mark-remaining
 import { MarkPaymentReceivedUseCase } from '../use-cases/mark-payment-received.usecase';
 import { RevertOrderToPaidUseCase } from '../use-cases/revert-order-to-paid.usecase';
 import { OrderListResponseDto } from '../../application/dtos/responses/order-list.response.dto';
-import { PaymentMethod } from '../../domain/enums/prisma-enums';
+import { PaymentMethod } from '@shared/contracts/order/api/order-dtos';
 
 @Injectable()
 export class OrderApi implements IOrderApi {

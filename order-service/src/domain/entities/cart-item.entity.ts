@@ -2,10 +2,10 @@
 // CART ITEM ENTITY (Local Entity)
 // ================================================================
 import { Money } from '@shared/domain/value-object/money.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { CartItemId } from '@order/domain/value-objects/cart-item-id.vo';
 
-import { InvalidQuantityException } from '../../exceptions/cart.exceptions';
+import { InvalidQuantityException } from '../../domain/exceptions/cart.exceptions';
 import { Quantity } from '../value-objects/quantity.vo';
 
 export interface CartItemPersistenceProps {
@@ -239,4 +239,5 @@ export class CartItem {
     };
   }
 }
+
 

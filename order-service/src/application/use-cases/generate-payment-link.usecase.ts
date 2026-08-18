@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { ICustomerApi } from '@shared/contracts/api/customer-api.interface';
+import { ICustomerApi } from '@shared/contracts/customer/api/customer-api.interface';
 import { IPaymentRepository } from 'src/modules/payment/internal/domain/contracts/payment.repository.interface';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 
@@ -20,6 +20,7 @@ export class GeneratePaymentLinkUseCase {
     throw new Error('Paymob-based payment link generation is disabled. Use manual payment flow.');
   }
 }
+
 
 
 

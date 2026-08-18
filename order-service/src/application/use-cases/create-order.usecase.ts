@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ICartAPI } from '@shared/contracts/api/cart-api.interface';
-import { ICustomerApi } from '@shared/contracts/api/customer-api.interface';
-import { IPaymentApi } from '@shared/contracts/api/payment-api.interface';
+import { ICartAPI } from '@shared/contracts/cart/api/cart-api.interface';
+import { ICustomerApi } from '@shared/contracts/customer/api/customer-api.interface';
+import { IPaymentApi } from '@shared/contracts/payment/api/payment-api.interface';
 import {
   ConflictResolution,
   DeliveryType,
@@ -197,6 +197,7 @@ export class CreateOrderUseCase {
     }
   }
 }
+
 
 
 

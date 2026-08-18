@@ -1,6 +1,6 @@
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
-import { CategoryId } from '@catalog-product/domain/value-objects/category-id.vo';
-import { Slug } from '@catalog-product/domain/value-objects/slug.vo';
+import { CategoryId } from '@product/domain/value-objects/category-id.vo';
+import { Slug } from '@product/domain/value-objects/slug.vo';
 
 import { CategoryProps, CreateCategoryCommand } from './category.props';
 
@@ -174,4 +174,5 @@ export class Category extends BaseAggregateRoot<CategoryProps> {
     }
   }
 }
+
 

@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common';
 import { IProductAPI } from '../../../../../modules/product/shared';
 import { CartId } from '@order/domain/value-objects/cart-id.vo';
 import { CartItemId } from '@order/domain/value-objects/cart-item-id.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
 import {
   CartItemNotFoundException,
@@ -73,5 +73,6 @@ export class UpdateItemQuantityUseCase {
     return cart;
   }
 }
+
 
 

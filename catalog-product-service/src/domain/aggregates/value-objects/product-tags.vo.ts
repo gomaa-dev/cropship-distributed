@@ -1,7 +1,7 @@
 // ================================================================
 // PRODUCT TAGS VALUE OBJECT
 // ================================================================
-import { InvalidProductTagException } from '../../exceptions/product.exceptions';
+import { InvalidProductTagException } from '../../domain/exceptions/product.exceptions';
 
 export class ProductTags {
   private readonly tags: ReadonlySet<string>;
@@ -106,3 +106,4 @@ export class ProductTags {
     return Array.from(this.tags).every((tag) => other.includes(tag));
   }
 }
+

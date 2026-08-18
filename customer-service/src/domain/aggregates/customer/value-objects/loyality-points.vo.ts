@@ -1,4 +1,4 @@
-import { InvalidLoyaltyPointsAmountException, InsufficientLoyaltyPointsException } from '../../../exceptions/customer.exceptions';
+import { InvalidLoyaltyPointsAmountException, InsufficientLoyaltyPointsException } from '../../../domain/exceptions/customer.exceptions';
 
 export class LoyaltyPoints {
   // Use the underscore prefix for the internal storage
@@ -61,3 +61,4 @@ export class LoyaltyPoints {
     return this._points === 0;
   }
 }
+

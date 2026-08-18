@@ -18,7 +18,7 @@ import { Money } from '@shared/domain/value-object/money.vo';
 import { SupplierId } from '@supplier/domain/value-objects/supplier-id.vo';
 
 import { DiscountType, InventoryChangeReason } from '@shared/domain/enums';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { ProductSpecifications, ProductSpecificationsSchema } from '@shared/domain/types/product-specifications.type';
 
 import { ImageData, ProductImages } from './value-objects/product-images.vo';
@@ -1209,4 +1209,5 @@ export class Product extends BaseAggregateRoot<ProductProps> {
     return { ...this._props };
   }
 }
+
 

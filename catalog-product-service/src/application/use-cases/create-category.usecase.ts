@@ -3,8 +3,8 @@ import { BaseUseCase } from '@shared/domain/base/usecase.base';
 import { CreateCategoryCommand } from '../commands/create-category.command';
 import { ICategoryRepository } from '../../domain/contracts/category.repository.interface';
 import { Category } from '../../domain/aggregates/category.aggregate';
-import { Slug } from '@catalog-product/domain/value-objects/slug.vo';
-import { CategoryId } from '@catalog-product/domain/value-objects/category-id.vo';
+import { Slug } from '@product/domain/value-objects/slug.vo';
+import { CategoryId } from '@product/domain/value-objects/category-id.vo';
 import { 
   CategoryAlreadyExistsException, 
   ParentCategoryNotFoundException 
@@ -56,4 +56,5 @@ export class CreateCategoryUseCase extends BaseUseCase<CreateCategoryCommand, st
     return category.id.value;
   }
 }
+
 

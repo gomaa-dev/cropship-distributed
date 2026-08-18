@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { ProductEntitySchema } from 'generated/zod';
 import { ProductSpecifications, ProductSpecificationsSchema } from '@shared/domain/types/product-specifications.type';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { SupplierId } from '@supplier/domain/value-objects/supplier-id.vo';
 
 import { DiscountType, InventoryChangeReason } from '@shared/domain/enums';
@@ -156,5 +156,6 @@ export class ProductPersistenceMapper {
     };
   }
 }
+
 
 

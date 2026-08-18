@@ -1,4 +1,4 @@
-import { InvalidCoordinatesException } from '../../../exceptions/customer.exceptions';
+import { InvalidCoordinatesException } from '../../../domain/exceptions/customer.exceptions';
 
 export class CustomerCoordinates {
   private constructor(
@@ -57,3 +57,4 @@ export class CustomerCoordinates {
     return (degrees * Math.PI) / 180;
   }
 }
+

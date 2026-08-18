@@ -1,4 +1,4 @@
-import { InvalidBenefitException } from '../../../exceptions/customer.exceptions';
+import { InvalidBenefitException } from '../../../domain/exceptions/customer.exceptions';
 
 export class PlanBenefits {
   private constructor(private readonly _benefits: string[]) {
@@ -75,3 +75,4 @@ export class PlanBenefits {
     return this._benefits.every((b) => other.includes(b));
   }
 }
+

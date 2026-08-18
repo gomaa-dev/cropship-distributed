@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ICartAPI } from '@shared/contracts/api/cart-api.interface';
+import { ICartAPI } from '@shared/contracts/cart/api/cart-api.interface';
 import { IProductAPI } from '@shared/contracts/product';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { DomainException } from '@shared/domain/base/domain-exception.base';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
@@ -138,6 +138,7 @@ export class ReorderItemsUseCase {
     return String(error);
   }
 }
+
 
 
 

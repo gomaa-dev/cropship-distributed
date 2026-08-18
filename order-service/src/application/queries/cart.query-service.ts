@@ -7,7 +7,7 @@ import {
 
 import { CartId } from '@order/domain/value-objects/cart-id.vo';
 import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { CartResponseDto } from '../../../shared/api/cart-dtos';
 import { ICartRepository } from '../../domain/contracts/cart-repository.interface';
 import { IProductAPI, ProductDTO } from '@shared/contracts/product';
@@ -53,5 +53,6 @@ export class CartQueryService {
     return carts.map((cart) => CartDtoMapper.toResponseDto(cart));
   }
 }
+
 
 

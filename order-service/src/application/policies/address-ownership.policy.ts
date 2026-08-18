@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { ICustomerApi, AddressDto } from '@shared/contracts/api/customer-api.interface';
+import { ICustomerApi, AddressDto } from '@shared/contracts/customer/api/customer-api.interface';
 import { OrderDomainException, ShippingAddressNotFoundException } from '../../domain/exceptions/order.exceptions';
 
 export class AddressOwnershipException extends OrderDomainException {
@@ -26,5 +26,6 @@ export class AddressOwnershipPolicy {
     return address;
   }
 }
+
 
 

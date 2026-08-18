@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { IWishlistItemRepository } from '../../domain/contracts/wishlist-item.repository.interface';
 import { UserId } from '@user/domain/value-objects/user-id.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { RemoveFromWishlistCommand } from '../commands/remove-from-wishlist.command';
 import { WishlistItemNotFoundException } from '../../domain/exceptions/wishlist.exceptions';
 
@@ -20,4 +20,5 @@ export class RemoveFromWishlistUseCase {
     }
   }
 }
+
 

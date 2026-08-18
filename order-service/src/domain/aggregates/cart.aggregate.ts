@@ -17,7 +17,7 @@ import { CartId } from '@order/domain/value-objects/cart-id.vo';
 import { CartItemId } from '@order/domain/value-objects/cart-item-id.vo';
 import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 
 import { CartStatus } from '../enums/cart-status.enum';
 
@@ -708,4 +708,5 @@ export class Cart extends BaseAggregateRoot<CartProps> {
     if (absPriceDiff > 100n) throw new CartInvalidStateException(`Inconsistent totalPriceCents`);
   }
 }
+
 

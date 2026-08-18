@@ -1,4 +1,4 @@
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import { Product } from '../aggregates/product.aggregate';
 
 /**
@@ -21,5 +21,6 @@ export abstract class IProductRepository {
    */
   abstract save(product: Product): Promise<void>;
 }
+
 
 

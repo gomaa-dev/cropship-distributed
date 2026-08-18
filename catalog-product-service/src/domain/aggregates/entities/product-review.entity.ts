@@ -11,10 +11,10 @@
  */
 import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 
 import { ReviewImageData } from '../value-objects/product-images.vo';
-import { InvalidRatingException, InvalidReviewCommentException } from '../../exceptions/product.exceptions';
+import { InvalidRatingException, InvalidReviewCommentException } from '../../domain/exceptions/product.exceptions';
 
 // ================================================================
 // PRODUCT REVIEW ENTITY
@@ -216,4 +216,5 @@ export class ProductReview {
     };
   }
 }
+
 

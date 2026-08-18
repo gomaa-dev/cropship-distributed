@@ -13,7 +13,7 @@ import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
 import { DriverId } from '@logistics/domain/value-objects/driver-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { OrderId } from '@order/domain/value-objects/order-id.vo';
-import { ProductId } from '@catalog-product/domain/value-objects/product-id.vo';
+import { ProductId } from '@product/domain/value-objects/product-id.vo';
 import {
     DeliveryPaymentForfeitedEvent, DepositPaidEvent,
 
@@ -823,4 +823,5 @@ export class Order extends BaseAggregateRoot<OrderProps> {
     };
   }
 }
+
 

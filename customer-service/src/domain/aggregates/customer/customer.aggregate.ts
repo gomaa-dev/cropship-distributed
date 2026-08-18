@@ -42,7 +42,7 @@ import {
   MultipleDefaultAddressesException,
   NoActiveSubscriptionException,
   PlanAlreadyActiveException,
-} from '../../exceptions/customer.exceptions';
+} from '../../domain/exceptions/customer.exceptions';
 import { QuotaConfig } from '../subscription-plan/value-objects/quota-limits.vo';
 
 /**
@@ -874,4 +874,5 @@ export class Customer extends BaseAggregateRoot<CustomerProps> {
     };
   }
 }
+
 
