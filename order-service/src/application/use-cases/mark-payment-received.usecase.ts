@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OrderId } from '@order/domain/value-objects/order-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { PaymentMethod } from '../../domain/enums/prisma-enums';
+import { PaymentMethod } from '@shared/contracts/order/api/order-dtos';
 
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 import { OrderNotFoundException } from '../../domain/exceptions/order.exceptions';
