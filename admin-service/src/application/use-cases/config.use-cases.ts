@@ -11,7 +11,7 @@ export class CreateConfigUseCase {
   ) {}
 
   async execute(dto: { key: string; country?: string; description?: string; valueType?: string; valueJson?: any }) {
-    const config = new SystemConfig({
+    const config = SystemConfig.create({
       id: uuidv4(),
       key: dto.key,
       country: dto.country || 'EG',
@@ -34,7 +34,7 @@ export class UpdateConfigUseCase {
   ) {}
 
   async execute(dto: { key: string; valueJson?: any; description?: string }) {
-    const config = await this.configRepo.findByKey(dto.key);
+    const config = await this.configRepo.findByKeyAndCountry(dto.key as any, null);
     if (!config) throw new NotFoundException('Config not found');
     if (dto.valueJson !== undefined) config.valueJson = dto.valueJson;
     if (dto.description !== undefined) (config as any).description = dto.description;
@@ -51,7 +51,7 @@ export class DeactivateConfigUseCase {
   ) {}
 
   async execute(key: string) {
-    const config = await this.configRepo.findByKey(key);
+    const config = await this.configRepo.findByKeyAndCountry(key as any, null);
     if (!config) throw new NotFoundException('Config not found');
     config.isActive = false;
     (config as any).updatedAt = new Date();
