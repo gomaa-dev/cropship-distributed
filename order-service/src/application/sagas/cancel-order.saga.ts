@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 import { ORDER_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 import { lastValueFrom } from 'rxjs';

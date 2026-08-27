@@ -1,4 +1,4 @@
-import { TemplateId } from './value-objects/template-id.vo';
+import { TemplateId } from '../aggregates/value-objects/template-id.vo';
 
 export interface NotificationTemplateTranslationProps {
   id: string;

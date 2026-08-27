@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 
 import { DiscountType } from '@shared/domain/enums';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { IPromoCodeRepository } from '../../domain/contracts/promo-code.repository.interface';
 import { IPromoUsageRepository } from '../../domain/contracts/promo-usage.repository.interface';

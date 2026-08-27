@@ -2,7 +2,7 @@ import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
 import { NotificationChannel } from '@shared/domain/enums';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { INotificationDispatchRepository } from '../../domain/contracts/notification-dispatch.repository.interface';
 import { INotificationSettingsRepository } from '../../domain/contracts/notification-settings.repository.interface';

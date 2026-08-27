@@ -2,7 +2,7 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
 import { RefundTransaction } from '../../../domain/aggregates/entities/refund-transaction.entity';
-import { PaymentId } from '@payment/domain/value-objects/payment-id.vo';
+import { PaymentId } from '@shared/domain/value-object/payment-id.vo';
 
 @Injectable()
 export class InitiateRefundUseCase {
@@ -46,5 +46,7 @@ export class InitiateRefundUseCase {
     };
   }
 }
+
+
 
 

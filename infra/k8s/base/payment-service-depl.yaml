@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-service-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-service
+  template:
+    metadata:
+      labels:
+        app: payment-service
+    spec:
+      containers:
+        - name: payment-service
+          image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/payment-service
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgrespassword@postgres-payment-srv:5432/cropship_payment_db?schema=public"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-service-srv
+spec:
+  selector:
+    app: payment-service
+  ports:
+    - name: grpc
+      protocol: TCP
+      port: 50054
+      targetPort: 50054

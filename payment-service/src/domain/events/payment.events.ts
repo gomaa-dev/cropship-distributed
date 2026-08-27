@@ -1,11 +1,10 @@
-import { DomainEvent, DomainEventOptions } from '../../shared/domain/base/domain-event.base';
-import { MoneyProps } from '../value-objects/money.vo';
+import { DomainEvent, DomainEventOptions } from '@shared/domain/base/domain-event.base';
 
 // Payloads
 export interface PaymentCreatedPayload {
   paymentId: string;
   orderId: string;
-  amount: MoneyProps;
+  amount: { amount: number; currency: string };
 }
 export interface PaymentCapturedPayload {
   paymentId: string;
@@ -18,7 +17,7 @@ export interface PaymentFailedPayload {
 export interface PaymentRefundedPayload {
   paymentId: string;
   refundId: string;
-  amount: MoneyProps;
+  amount: { amount: number; currency: string };
 }
 export interface ManualPaymentSubmittedPayload {
   paymentId: string;
@@ -115,3 +114,6 @@ export class PaymentAuditLoggedEvent extends DomainEvent<PaymentAuditLoggedPaylo
     super(aggregateId, payload, options);
   }
 }
+
+
+

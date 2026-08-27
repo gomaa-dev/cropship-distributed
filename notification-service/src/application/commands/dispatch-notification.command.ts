@@ -1,4 +1,4 @@
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 export interface DispatchNotificationCommand {
   readonly eventId: string;

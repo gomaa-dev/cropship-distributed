@@ -24,7 +24,7 @@ import { CustomerEventProducer } from './infrastructure/kafka/producers/customer
 import { CustomerRepository } from './infrastructure/persistence/repositories/customer.repository';
 import { SubscriptionPlanRepository } from './infrastructure/persistence/repositories/subscription-plan.repository';
 import { PrismaClient } from '../prisma/generated-client';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 
 @Module({
   controllers: [CustomerGrpcController, CustomerKafkaController],

@@ -11,7 +11,7 @@ async function bootstrap() {
     transport: Transport.GRPC,
     options: {
       package: 'search',
-      protoPath: join(__dirname, '../../api-gateway/proto/search.proto'),
+      protoPath: join(process.cwd(), 'shared/proto/generated/search.proto'),
       url: '0.0.0.0:50058',
     },
   });

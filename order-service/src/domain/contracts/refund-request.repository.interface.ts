@@ -1,5 +1,5 @@
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
-import { RefundRequestId } from '@order/domain/value-objects/refund-request-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
 
 import { RefundRequest } from '../aggregates/refund-request.entity';
 

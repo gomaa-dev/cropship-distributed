@@ -1,41 +1,167 @@
-// @ts-nocheck
-import { Controller } from '@nestjs/common';
+import { Controller, UnauthorizedException } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
-import { CreateSupplierUseCase, UpdateSupplierUseCase, VerifySupplierUseCase, DeleteSupplierUseCase } from '../../application/use-cases/supplier.use-cases';
-import { SupplierQueryService } from '../../application/queries/supplier-query.service';
+import { UserRole } from '@shared/domain/enums';
+import { SupplierId } from '@shared/domain/value-object/supplier-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
+import { CreateFarmerCommand } from '../../application/commands/create-farmer.command';
+import { CreateWholesalerCommand } from '../../application/commands/create-wholesaler.command';
+import { UpdateSupplierCommand } from '../../application/commands/update-supplier.command';
+import { VerifySupplierCommand } from '../../application/commands/verify-supplier.command';
+import { SupplierDtoMapper } from '../../application/mappers/supplier-dto.mapper';
+import { SupplierQueryService } from '../../application/services/supplier-query.service';
+import { CreateFarmerUseCase } from '../../application/use-cases/create-farmer.usecase';
+import { CreateWholesalerUseCase } from '../../application/use-cases/create-wholesaler.usecase';
+import { DeleteSupplierUseCase } from '../../application/use-cases/delete-supplier.usecase';
+import { UpdateSupplierUseCase } from '../../application/use-cases/update-supplier.usecase';
+import { VerifySupplierUseCase } from '../../application/use-cases/verify-supplier.usecase';
+import {
+  CreateFarmerRequestDto,
+  CreateWholesalerRequestDto,
+  SupplierListQueryDto,
+  UpdateSupplierRequestDto,
+  VerifySupplierRequestDto,
+} from '@shared/dtos/supplier';
+
+export interface SupplierIdPayload {
+  id: string;
+}
+
+export interface SupplierDeletePayload {
+  id: string;
+  userId: string;
+  userRole?: string;
+}
+
+export interface SupplierUserContextPayload {
+  userId: string;
+  userRole?: string;
+}
 
 @Controller()
 export class SupplierGrpcController {
   constructor(
-    private createSupplierUseCase: CreateSupplierUseCase,
-    private updateSupplierUseCase: UpdateSupplierUseCase,
-    private verifySupplierUseCase: VerifySupplierUseCase,
-    private deleteSupplierUseCase: DeleteSupplierUseCase,
-    private supplierQueryService: SupplierQueryService,
+    private readonly createFarmerUseCase: CreateFarmerUseCase,
+    private readonly createWholesalerUseCase: CreateWholesalerUseCase,
+    private readonly verifySupplierUseCase: VerifySupplierUseCase,
+    private readonly updateSupplierUseCase: UpdateSupplierUseCase,
+    private readonly deleteSupplierUseCase: DeleteSupplierUseCase,
+    private readonly supplierQueryService: SupplierQueryService,
   ) {}
 
-  @GrpcMethod('SupplierService', 'CreateSupplier')
-  async createSupplier(data: any) {
-    return this.createSupplierUseCase.execute(data);
+  @GrpcMethod('SupplierService', 'SupplierCreateFarmer')
+  async createFarmer(data: CreateFarmerRequestDto & SupplierUserContextPayload) {
+    if (!data.userId) throw new UnauthorizedException('User ID required');
+
+    const command: CreateFarmerCommand = {
+      userId: data.userId,
+      businessName: data.businessName,
+      location: data.location,
+      contactPhone: data.contactPhone,
+      contactEmail: data.contactEmail,
+      farmSize: data.farmSize,
+      farmType: data.farmType,
+      organicCertified: data.organicCertified,
+      certifications: data.certifications,
+      irrigationType: data.irrigationType,
+      soilType: data.soilType,
+    };
+
+    const farmer = await this.createFarmerUseCase.execute(command);
+    return SupplierDtoMapper.toResponse(farmer);
   }
 
-  @GrpcMethod('SupplierService', 'GetSupplier')
-  async getSupplier(data: any) {
-    return this.supplierQueryService.getSupplier(data.id);
+  @GrpcMethod('SupplierService', 'SupplierCreateWholesaler')
+  async createWholesaler(data: CreateWholesalerRequestDto & SupplierUserContextPayload) {
+    if (!data.userId) throw new UnauthorizedException('User ID required');
+
+    const command: CreateWholesalerCommand = {
+      userId: data.userId,
+      businessName: data.businessName,
+      location: data.location,
+      contactPhone: data.contactPhone,
+      contactEmail: data.contactEmail,
+      warehouseSize: data.warehouseSize,
+      storageCapacity: data.storageCapacity,
+      tradeLicense: data.tradeLicense,
+      taxNumber: data.taxNumber,
+      deliveryRadius: data.deliveryRadius,
+      minOrderQuantity: data.minOrderQuantity,
+      supplierCount: data.supplierCount,
+    };
+
+    const wholesaler = await this.createWholesalerUseCase.execute(command);
+    return SupplierDtoMapper.toResponse(wholesaler);
   }
 
-  @GrpcMethod('SupplierService', 'UpdateSupplier')
-  async updateSupplier(data: any) {
-    return this.updateSupplierUseCase.execute(data);
+  @GrpcMethod('SupplierService', 'SupplierVerify')
+  async verify(data: VerifySupplierRequestDto & SupplierIdPayload) {
+    const command: VerifySupplierCommand = {
+      supplierId: SupplierId.fromString(data.id),
+      verified: data.verified,
+      notes: data.notes,
+    };
+
+    await this.verifySupplierUseCase.execute(command);
+    return { message: `Supplier verification ${data.verified ? 'confirmed' : 'revoked'}` };
   }
 
-  @GrpcMethod('SupplierService', 'VerifySupplier')
-  async verifySupplier(data: any) {
-    return this.verifySupplierUseCase.execute(data);
+  @GrpcMethod('SupplierService', 'SupplierUpdate')
+  async update(data: UpdateSupplierRequestDto & SupplierIdPayload & SupplierUserContextPayload) {
+    if (!data.userId) throw new UnauthorizedException('User ID required');
+
+    const isAdmin = data.userRole === UserRole.ADMIN || data.userRole === 'ADMIN';
+
+    const command: UpdateSupplierCommand = {
+      supplierId: SupplierId.fromString(data.id),
+      currentUserId: UserId.fromString(data.userId),
+      isAdmin,
+      data: {
+        businessName: data.businessName,
+        location: data.location,
+        contactPhone: data.contactPhone,
+        contactEmail: data.contactEmail,
+        farmSize: data.farmSize,
+        farmType: data.farmType,
+        organicCertified: data.organicCertified,
+        certifications: data.certifications,
+        irrigationType: data.irrigationType,
+        soilType: data.soilType,
+        warehouseSize: data.warehouseSize,
+        storageCapacity: data.storageCapacity,
+        tradeLicense: data.tradeLicense,
+        taxNumber: data.taxNumber,
+        deliveryRadius: data.deliveryRadius,
+        minOrderQuantity: data.minOrderQuantity,
+        supplierCount: data.supplierCount,
+      },
+    };
+
+    await this.updateSupplierUseCase.execute(command);
+    return { message: 'Supplier profile updated successfully' };
   }
 
-  @GrpcMethod('SupplierService', 'DeleteSupplier')
-  async deleteSupplier(data: any) {
-    return this.deleteSupplierUseCase.execute(data);
+  @GrpcMethod('SupplierService', 'SupplierFindById')
+  async findById(data: SupplierIdPayload) {
+    return this.supplierQueryService.getById(data.id);
+  }
+
+  @GrpcMethod('SupplierService', 'SupplierList')
+  async list(data: SupplierListQueryDto) {
+    return this.supplierQueryService.search({
+      type: data.type,
+      isVerified: data.isVerified,
+      query: data.query,
+      page: data.page,
+      limit: data.limit,
+      sortBy: data.sortBy,
+      sortOrder: data.sortOrder,
+    });
+  }
+
+  @GrpcMethod('SupplierService', 'SupplierDelete')
+  async delete(data: SupplierDeletePayload) {
+    if (!data.userId) throw new UnauthorizedException('User ID required');
+    const isAdmin = data.userRole === UserRole.ADMIN || data.userRole === 'ADMIN';
+    await this.deleteSupplierUseCase.execute(data.id, data.userId, isAdmin);
   }
 }

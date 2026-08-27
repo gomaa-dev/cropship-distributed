@@ -3,7 +3,7 @@ import { PrismaService } from '@shared/modules/database/prisma.service';
 import { IInAppNotificationRepository } from '../../../domain/contracts/in-app-notification.repository.interface';
 import { InAppNotification } from '../../../domain/aggregates/in-app-notification.entity';
 import { InAppNotificationId } from '../../../domain/aggregates/value-objects/in-app-notification-id.vo';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 import { DispatchId } from '../../../domain/aggregates/value-objects/dispatch-id.vo';
 import { InAppNotificationMapper } from '../mappers/in-app-notification.mapper';
 

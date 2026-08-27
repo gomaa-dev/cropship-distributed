@@ -1,4 +1,4 @@
-import { DomainEvent } from '../../shared/domain/base/domain-event.base';
+import { DomainEvent } from '@shared/domain/base/domain-event.base';
 
 export class OrderCreatedEvent extends DomainEvent<{ customerId: string }> {
   readonly eventName = 'OrderCreatedEvent';

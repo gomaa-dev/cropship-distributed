@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ISupplierRepository } from '../../domain/contracts/supplier.repository.interface';
 import { SupplierId } from '@supplier/domain/value-objects/supplier-id.vo';
 import { SupplierDtoMapper } from '../mappers/supplier-dto.mapper';
-import { SupplierResponseDto } from '../dtos/responses/supplier.response.dto';
+import { SupplierResponseDto } from '@shared/dtos/supplier/responses/supplier.response.dto';
 import { ISupplierReadRepository, SupplierSearchCriteria } from '../queries/supplier.queries';
 import { ListResult } from '@shared/common/utils/pagination/types/pagination.types';
 import { SupplierNotFoundException } from '../../domain/exceptions/supplier.exceptions';

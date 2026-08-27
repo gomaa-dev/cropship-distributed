@@ -37,8 +37,8 @@ export abstract class IOrderApi {
   
   abstract findAll(filters: any, page?: number, limit?: number): Promise<OrderListResponseDto>;
   
-  abstract approveRefundRequest(command: ApproveRefundRequestDto): Promise<void>;
-  abstract rejectRefundRequest(command: RejectRefundRequestDto): Promise<void>;
+  abstract approveRefundRequest(command: ApproveRefundRequestRequestDto): Promise<void>;
+  abstract rejectRefundRequest(command: RejectRefundRequestRequestDto): Promise<void>;
   abstract retryRefund(command: RetryRefundRequestDto): Promise<void>;
 }
 

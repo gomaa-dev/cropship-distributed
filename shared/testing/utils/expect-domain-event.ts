@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-namespace */
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 import { DomainEvent } from '@shared/domain/base/domain-event.base';
 

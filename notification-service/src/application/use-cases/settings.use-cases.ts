@@ -1,37 +1,31 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
+
+import { UserId } from '@shared/domain/value-object/user-id.vo';
+
 import { INotificationSettingsRepository } from '../../domain/contracts/notification-settings.repository.interface';
-import { SETTINGS_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { NotificationSettings } from '../../domain/aggregates/notification-settings.aggregate';
-import { v4 as uuidv4 } from 'uuid';
+import {
+  NotificationSettings,
+  UpdateNotificationSettingsCommand,
+} from '../../domain/aggregates/notification-settings.aggregate';
 
 @Injectable()
 export class UpdateNotificationSettingsUseCase {
-  constructor(
-    @Inject(SETTINGS_REPO_TOKEN) private readonly repo: INotificationSettingsRepository,
-  ) {}
+  constructor(private readonly settingsRepo: INotificationSettingsRepository) {}
 
-  async execute(dto: { userId: string; emailEnabled?: boolean; smsEnabled?: boolean; pushEnabled?: boolean; whatsappEnabled?: boolean }) {
-    let settings = await this.repo.findByUserId(dto.userId);
+  async execute(
+    userId: string,
+    command: UpdateNotificationSettingsCommand,
+  ): Promise<NotificationSettings> {
+    const userVO = UserId.fromString(userId);
+    let settings = await this.settingsRepo.findByUserId(userVO);
+
     if (!settings) {
-      settings = new NotificationSettings({
-        id: uuidv4(),
-        userId: dto.userId,
-        emailEnabled: dto.emailEnabled ?? true,
-        smsEnabled: dto.smsEnabled ?? true,
-        pushEnabled: dto.pushEnabled ?? true,
-        whatsappEnabled: dto.whatsappEnabled ?? true,
-        quietHoursStart: null,
-        quietHoursEnd: null,
-        categoryPreferences: [],
-      });
-    } else {
-      if (dto.emailEnabled !== undefined) settings.emailEnabled = dto.emailEnabled;
-      if (dto.smsEnabled !== undefined) settings.smsEnabled = dto.smsEnabled;
-      if (dto.pushEnabled !== undefined) settings.pushEnabled = dto.pushEnabled;
-      if (dto.whatsappEnabled !== undefined) settings.whatsappEnabled = dto.whatsappEnabled;
+      settings = NotificationSettings.create({ userId: userVO });
     }
-    await this.repo.save(settings);
+
+    settings.update(command);
+    await this.settingsRepo.save(settings);
+
     return settings;
   }
 }
-

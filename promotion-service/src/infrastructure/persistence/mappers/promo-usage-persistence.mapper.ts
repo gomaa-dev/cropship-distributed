@@ -3,7 +3,7 @@ import { PromoUsageEntitySchema } from 'generated/zod';
 
 import { DiscountType } from '@shared/domain/enums';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 
 import { PromoUsage, PromoUsageProps } from '../../../domain/aggregates/promo-usage.entity';
 import { PromoUsageId } from '../../../domain/value-objects';

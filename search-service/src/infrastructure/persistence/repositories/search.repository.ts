@@ -1,6 +1,4 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ProductDTOMapper } from 'src/modules/product/internal/application/mappers/product-dto.mapper';
-import { ProductPersistenceMapper } from 'src/modules/product/internal/infra/mappers/product-persistence.mapper';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
 import {
@@ -10,7 +8,7 @@ import {
   SearchProductsPagination,
   SearchProductsResult,
   SearchProductsSort,
-} from '../../../domain/contracts/search-repository.interface';
+} from '../../../domain/contracts/search.repository.interface';
 
 interface SearchResultRow {
   id: string;
@@ -109,9 +107,26 @@ export class SearchRepository implements ISearchRepository {
 
     const total = Number(countResult[0].count);
 
-    const products = ProductPersistenceMapper.toDomainMany(results);
-    const data = results.map((r, i) => ({
-      ...ProductDTOMapper.toProductListingDTO(products[i]),
+    const data = results.map(r => ({
+      id: r.id,
+      nameEn: r.nameEn,
+      nameAr: r.nameAr,
+      price: Number(r.price) / 100, // assuming cents
+      priceUnit: 1,
+      unit: r.unit,
+      categoryId: r.categoryId,
+      quantity: { min: 1, max: 100, step: 1, default: 1 },
+      stock: { current: r.currentStock, max: r.maxStock, low_stock_threshold: r.minStock, isInStock: r.currentStock > 0 },
+      images: r.images as any,
+      isActive: r.isActive,
+      isFeatured: r.isFeatured,
+      specifications: null,
+      discountType: null,
+      discountValue: null,
+      discountStartsAt: null,
+      discountEndsAt: null,
+      discountedPrice: null,
+      discountPercentage: null,
       relevanceScore: Number(r.relevanceScore || 0),
     }));
 
@@ -168,5 +183,7 @@ export class SearchRepository implements ISearchRepository {
     };
   }
 }
+
+
 
 

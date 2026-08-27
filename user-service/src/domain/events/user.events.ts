@@ -1,4 +1,4 @@
-import { DomainEvent } from '../../shared/domain/base/domain-event.base';
+import { DomainEvent } from '@shared/domain/base/domain-event.base';
 
 export class UserCreatedEvent extends DomainEvent<{
   userId: string;

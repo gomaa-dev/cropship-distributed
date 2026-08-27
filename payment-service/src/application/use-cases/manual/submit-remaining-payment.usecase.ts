@@ -1,8 +1,8 @@
 import { Injectable, Logger, NotFoundException, ForbiddenException, Inject, BadRequestException } from '@nestjs/common';
 import { IOrderApi } from '@shared/contracts/order/api/order-api.interface';
 import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
-import { SubmitPaymentDto } from '@modules/payment/api/dto/manual/submit-payment.dto';
-import { PaymentTransaction } from '../../domain/aggregates/entities/payment-transaction.entity';
+import { SubmitPaymentDto } from '../../../application/dtos/manual/submit-payment.dto';
+import { PaymentTransaction } from '../../../domain/aggregates/entities/payment-transaction.entity';
 import { PaymentTransactionType } from '../../../domain/enums/prisma-enums';
 import { IStorageService } from '@shared/infra/storage/contracts/storage-service.interface';
 
@@ -104,6 +104,8 @@ export class SubmitRemainingPaymentUseCase {
     return payment.toPersistence();
   }
 }
+
+
 
 
 

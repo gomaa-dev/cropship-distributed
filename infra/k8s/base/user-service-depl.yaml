@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-service
+  template:
+    metadata:
+      labels:
+        app: user-service
+    spec:
+      containers:
+        - name: user-service
+          image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/user-service
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgrespassword@postgres-user-srv:5432/cropship_user_db?schema=public"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: user-service-srv
+spec:
+  selector:
+    app: user-service
+  ports:
+    - name: grpc
+      protocol: TCP
+      port: 50051
+      targetPort: 50051

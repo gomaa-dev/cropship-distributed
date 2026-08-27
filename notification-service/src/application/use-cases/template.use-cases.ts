@@ -1,6 +1,6 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
-import { ITemplateRepository } from '../../domain/contracts/template.repository.interface';
-import { ITemplateReadRepository } from '../../domain/contracts/template-read.repository.interface';
+import { ITemplateRepository } from '../../domain/contracts/notification-template.repository.interface';
+import { INotificationTemplateReadRepository } from '../../domain/contracts/template-read.repository.interface';
 import { TEMPLATE_REPO_TOKEN, TEMPLATE_READ_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 import { NotificationTemplate } from '../../domain/aggregates/notification-template.aggregate';
 import { v4 as uuidv4 } from 'uuid';
@@ -12,7 +12,7 @@ export class CreateNotifTemplateUseCase {
   ) {}
 
   async execute(dto: { name: string; eventCode: string; priority: string; channels: string[]; category: string }) {
-    const template = new NotificationTemplate({
+    const template = NotificationTemplate.create({
       id: uuidv4(),
       name: dto.name,
       eventCode: dto.eventCode,
@@ -47,7 +47,7 @@ export class UpdateNotificationTemplateUseCase {
 @Injectable()
 export class GetNotifTemplateByEventUseCase {
   constructor(
-    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: ITemplateReadRepository,
+    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: INotificationTemplateReadRepository,
   ) {}
 
   async execute(eventType: string) {
@@ -58,7 +58,7 @@ export class GetNotifTemplateByEventUseCase {
 @Injectable()
 export class ListNotifTemplateUseCase {
   constructor(
-    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: ITemplateReadRepository,
+    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: INotificationTemplateReadRepository,
   ) {}
 
   async execute() {
@@ -69,7 +69,7 @@ export class ListNotifTemplateUseCase {
 @Injectable()
 export class HydrateTemplateUseCase {
   constructor(
-    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: ITemplateReadRepository,
+    @Inject(TEMPLATE_READ_REPO_TOKEN) private readonly readRepo: INotificationTemplateReadRepository,
   ) {}
 
   async execute(dto: { templateId: string; variables: Record<string, string> }) {

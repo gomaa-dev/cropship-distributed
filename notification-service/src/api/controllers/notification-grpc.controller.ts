@@ -1,30 +1,99 @@
-// @ts-nocheck
-import { Controller } from '@nestjs/common';
+import { Controller, ForbiddenException, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import * as crypto from 'crypto';
+import { HandleWhatsAppWebhookUseCase } from '../../application/use-cases/handle-whatsapp-webhook.use-case';
 import { GrpcMethod } from '@nestjs/microservices';
-import { CreateNotificationDispatchUseCase, GetDispatchUseCase } from '../../application/use-cases/dispatch.use-cases';
-import { CreateNotifTemplateUseCase } from '../../application/use-cases/template.use-cases';
-import { UpdateNotificationSettingsUseCase } from '../../application/use-cases/settings.use-cases';
-import { GetInboxUseCase } from '../../application/use-cases/inbox.use-cases';
+import { WhatsAppVerifyPayload, WhatsAppWebhookPayload } from './whatsapp-webhook-grpc.controller';
 
 @Controller()
 export class NotificationGrpcController {
+  private readonly logger = new Logger(NotificationGrpcController.name);
+  private readonly verifyToken: string;
+  private readonly appSecret: string;
+
   constructor(
-    private dispatch: CreateNotificationDispatchUseCase,
-    private getDispatch: GetDispatchUseCase,
-    private createTemplate: CreateNotifTemplateUseCase,
-    private updateSettings: UpdateNotificationSettingsUseCase,
-    private getInbox: GetInboxUseCase
-  ) {}
+    private readonly configService: ConfigService,
+    private readonly handleWebhookUseCase: HandleWhatsAppWebhookUseCase,
+  ) {
+    this.verifyToken = this.configService.get<string>('WHATSAPP_WEBHOOK_VERIFY_TOKEN') || '';
+    this.appSecret = this.configService.get<string>('WHATSAPP_APP_SECRET') || '';
+    if (!this.verifyToken || !this.appSecret) {
+      this.logger.warn('WhatsApp webhook endpoint is not fully configured (missing WHATSAPP_WEBHOOK_VERIFY_TOKEN or WHATSAPP_APP_SECRET). Webhook events will fail verification.');
+    }
+  }
 
-  @GrpcMethod('NotificationService', 'DispatchNotification')
-  async handleDispatchNotification(data: any) { return this.dispatch.execute(data); }
+  @GrpcMethod('NotificationService', 'NotificationVerify')
+  verify(data: WhatsAppVerifyPayload) {
+    const { mode, token, challenge } = data || {};
 
-  @GrpcMethod('NotificationService', 'GetDispatch')
-  async handleGetDispatch(data: any) { return this.getDispatch.execute(data); }
+    this.logger.log({ mode, token }, `Received WhatsApp verification request: mode=${mode}, token=${token}`);
 
-  @GrpcMethod('NotificationService', 'UpdateSettings')
-  async handleUpdateSettings(data: any) { return this.updateSettings.execute(data); }
+    if (!this.verifyToken) {
+      throw new ForbiddenException('WhatsApp webhook verification is not configured');
+    }
 
-  @GrpcMethod('NotificationService', 'GetInbox')
-  async handleGetInbox(data: any) { return this.getInbox.execute(data); }
+    if (mode === 'subscribe' && token === this.verifyToken) {
+      this.logger.log('WhatsApp webhook verified successfully');
+      return challenge;
+    }
+
+    this.logger.warn('WhatsApp webhook verification failed: Token mismatch');
+    throw new ForbiddenException('Verification token mismatch');
+  }
+
+  @GrpcMethod('NotificationService', 'NotificationHandleWebhook')
+  async handleWebhook(data: WhatsAppWebhookPayload) {
+    const body = data?.body || data;
+    const signature = data?.signature;
+    const rawBody = data?.rawBody || (typeof body === 'string' ? body : JSON.stringify(body));
+
+    if (!this.appSecret) {
+      throw new ForbiddenException('WhatsApp webhook signature verification is not configured');
+    }
+
+    if (!signature) {
+      this.logger.warn('WhatsApp webhook received without signature');
+      throw new ForbiddenException('Missing signature');
+    }
+
+    if (!this.verifySignature(signature, rawBody)) {
+      this.logger.error('CRITICAL: Invalid WhatsApp webhook signature detected');
+      throw new ForbiddenException('Invalid signature');
+    }
+
+    try {
+      await this.handleWebhookUseCase.execute(body);
+    } catch (error: any) {
+      this.logger.error(
+        {
+          err: error instanceof Error ? error : new Error(String(error)),
+        },
+        'Error processing WhatsApp webhook',
+      );
+    }
+
+    return { success: true };
+  }
+
+  private verifySignature(signature: string, rawBody: Buffer | string): boolean {
+    try {
+      if (!rawBody) return false;
+
+      const hmac = crypto.createHmac('sha256', this.appSecret);
+      const digest = 'sha256=' + hmac.update(rawBody).digest('hex');
+      
+      return crypto.timingSafeEqual(
+        Buffer.from(signature),
+        Buffer.from(digest)
+      );
+    } catch (error: any) {
+      this.logger.error(
+        {
+          err: error instanceof Error ? error : new Error(String(error)),
+        },
+        'Signature verification failed',
+      );
+      return false;
+    }
+  }
 }

@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { BasePersistenceStrategy } from '@shared/infra/persistence/base-persistence.strategy';
-import { RefundRequest, RefundRequestProps } from '../../../domain/aggregates/refund-request.entity';
-import { RefundRequestPersistenceMapper, RefundRequestPersistenceProps } from '../mappers/refund-request-persistence.mapper';
+import { RefundRequest, RefundRequestProps } from '../../domain/aggregates/refund-request.entity';
+import { RefundRequestPersistenceMapper, RefundRequestPersistenceProps } from '../../mappers/refund-request-persistence.mapper';
 
 @Injectable()
 export class RefundRequestPersistenceStrategy extends BasePersistenceStrategy<

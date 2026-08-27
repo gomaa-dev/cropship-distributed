@@ -1,4 +1,4 @@
-import { ValueObject } from '../../shared/domain/base/value-object.base';
+import { ValueObject } from '@shared/domain/base/value-object.base';
 import { ProductException } from '../exceptions/product.exceptions';
 
 export interface SkuProps {

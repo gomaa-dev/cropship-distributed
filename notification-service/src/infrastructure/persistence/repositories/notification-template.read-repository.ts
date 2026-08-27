@@ -7,13 +7,13 @@ import { PrismaService } from '@shared/modules/database/prisma.service';
 import {
   FindAllTemplatesOptions,
   FindAllTemplatesResult,
-  INotificationTemplateReadRepository,
+  ITemplateReadRepository,
 } from '../../../domain/contracts/notification-template.read-repository.interface';
 import { NotificationTemplateProps } from '../../../domain/aggregates/notification-template.aggregate';
 import { TemplateId } from '../../../domain/aggregates/value-objects/template-id.vo';
 
 @Injectable()
-export class NotificationTemplateReadRepository implements INotificationTemplateReadRepository {
+export class NotificationNotificationTemplateReadRepository implements ITemplateReadRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findById(id: string): Promise<NotificationTemplateProps | null> {

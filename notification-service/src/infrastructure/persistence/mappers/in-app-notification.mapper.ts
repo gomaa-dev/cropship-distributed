@@ -1,4 +1,4 @@
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { InAppNotification } from '../../../domain/aggregates/in-app-notification.entity';
 import { DispatchId } from '../../../domain/aggregates/value-objects/dispatch-id.vo';

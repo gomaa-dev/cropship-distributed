@@ -1,5 +1,8 @@
-import { UserId } from '@shared/domain/value-object/user-id.vo';
-import { AccountLockoutState, UserSecurity } from '../aggregates/entities/user-security.entity';
+import { UserId } from "@shared/domain/value-object/user-id.vo";
+import {
+  AccountLockoutState,
+  UserSecurity,
+} from "../aggregates/user-security.entity";
 
 /**
  * Auth Repository Abstract Class
@@ -10,6 +13,3 @@ export abstract class IAuthRepository {
   abstract recordFailedLogin(userId: UserId): Promise<AccountLockoutState>;
   abstract findSecurityByUserId(userId: UserId): Promise<UserSecurity | null>;
 }
-
-
-

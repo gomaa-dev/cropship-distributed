@@ -1,0 +1,2552 @@
+[
+  {
+    "file": "admin-service/src/api/controllers/action-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "ActionManagementGetActions",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetMe",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementUpdateMe",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetAdmins",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementCreateAdmin",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetAdminById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementUpdateProfile",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementUpdateOrganization",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementChangeRole",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementUpdatePermissions",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementActivateAdmin",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementDeactivateAdmin",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementForceLogout",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementResetPassword",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetSubordinates",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetCases",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-admin-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminAdminManagementGetAdminActions",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerAwardLoyaltyPoints",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerDeductLoyaltyPoints",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerGetLoyaltyHistory",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerChangeSubscription",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerCancelSubscription",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerChangeCustomerType",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerGetAnalytics",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerGetOrders",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerGetSpendingPattern",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-customer-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCustomerGetAddresses",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-delivery-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDeliveryAssignDriver",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-delivery-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDeliveryUpdateDriverStatus",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-delivery-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDeliveryGetAllDrivers",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-dlq-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDlqGetOutboxDlq",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-dlq-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDlqGetAuditDlq",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-dlq-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminDlqGetNotificationDlq",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderFindAll",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderGetPendingOrders",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderGetOrderDetails",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderConfirmOrder",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderGeneratePaymentLink",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderProcessOrder",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderCancelOrder",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderCancelOrderWithRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderRecordPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderRevertToPaid",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderMarkPaid",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderForfeitDeposit",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderShipOrder",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderDeliverOrder",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-order-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminOrderAddNote",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoGetCampaigns",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoCreateCampaign",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoPublishCampaign",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoPauseCampaign",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoGetPromoCodes",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoCreatePromoCode",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-promo-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminPromoDeactivatePromoCode",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundGetPayments",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundGetFinancialStats",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundGetPendingRefunds",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundGetRefundDetails",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundApproveRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-refund-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminRefundRejectRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-supplier-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminSupplierVerifySupplier",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/admin-supplier-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AdminSupplierSuspendSupplier",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/audit-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AuditManagementGetLogs",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/audit-management-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "AuditManagementGetLogDetails",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseGetById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseAssign",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseTransitionStatus",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseAddComment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseResolve",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/case-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "CaseEscalate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/department-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "DepartmentCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/department-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "DepartmentList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "admin-service/src/api/controllers/department-grpc.controller.ts",
+    "service": "AdminService",
+    "method": "DepartmentUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "AuthPhoneRegisterRequest",
+    "paramType": "PhoneRegisterRequestDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "AuthPhoneRegisterVerify",
+    "paramType": "PhoneRegisterVerifyDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "AuthLogin",
+    "paramType": "LoginDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "AuthAdminLogin",
+    "paramType": "AdminLoginDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "AuthSocialLogin",
+    "paramType": "SocialAuthRequestDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "LinkSocial",
+    "paramType": "SocialAuthRequestDto & UserContextPayload",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "UnlinkSocial",
+    "paramType": "UnlinkSocialPayload",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "RefreshToken",
+    "paramType": "RefreshTokenDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "Logout",
+    "paramType": "LogoutDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "LogoutAll",
+    "paramType": "UserContextPayload",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "ForgotPassword",
+    "paramType": "ForgotPasswordDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "ResetPassword",
+    "paramType": "ResetPasswordDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "ResetPasswordWithToken",
+    "paramType": "ResetPasswordBodyDto & { token?: string }",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "SendPhoneVerification",
+    "paramType": "SendPhoneVerificationDto & UserContextPayload",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "VerifyPhone",
+    "paramType": "VerifyPhoneDto & UserContextPayload",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "GetChallenge",
+    "paramType": "None",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "SendOtp",
+    "paramType": "SendOtpDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/auth-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "VerifyOtp",
+    "paramType": "VerifyOtpDto",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/deep-linking-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "DeepLinkingGetAndroidAssetLinks",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "auth-service/src/api/controllers/deep-linking-grpc.controller.ts",
+    "service": "AuthService",
+    "method": "DeepLinkingGetAppleAppSiteAssociation",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/admin-product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "AdminProductList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/admin-product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "AdminProductFindById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/admin-product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "AdminProductSetDiscount",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/admin-product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "AdminProductRemoveDiscount",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryListRoot",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryListWithProductCount",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryFindBySlug",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryFindChildren",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryFindById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/category-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "CategoryDelete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductGetMostSelling",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductFindById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "catalog-product-service/src/api/controllers/product-grpc.controller.ts",
+    "service": "CatalogService",
+    "method": "ProductDelete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressAddAddress",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressGetAddresses",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressGetAddress",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressUpdateAddress",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressRemoveAddress",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-address-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerAddressSetDefaultAddress",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "customer-service/src/api/controllers/customer-grpc.controller.ts",
+    "service": "CustomerService",
+    "method": "CustomerFindById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/delivery-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DeliveryGetById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/delivery-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DeliveryGetByOrderId",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/delivery-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DeliveryAssignDriver",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/delivery-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "CompleteDelivery",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/delivery-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DeliveryRecordAttempt",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/driver-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DriverListAvailable",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/driver-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DriverGetById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/driver-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "DriverUpdateStatus",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/location-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "UpdateLocation",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "logistics-service/src/api/controllers/logistics-grpc.controller.ts",
+    "service": "LogisticsService",
+    "method": "LogisticsUpdateLocation",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-dispatch-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationDispatchGetByCorrelation",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-dispatch-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationDispatchGetById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationVerify",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationHandleWebhook",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-settings-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationSettingsGetSettings",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-settings-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationSettingsUpdateSettings",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-template-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationTemplateCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-template-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationTemplateUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-template-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationTemplateList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-template-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationTemplateGetByEvent",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/notification-template-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "NotificationTemplateDelete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/whatsapp-webhook-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "WhatsappWebhookVerify",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "notification-service/src/api/controllers/whatsapp-webhook-grpc.controller.ts",
+    "service": "NotificationService",
+    "method": "WhatsappWebhookHandleWebhook",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CreateCart",
+    "paramType": "CreateCartRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "GetActiveCart",
+    "paramType": "GetActiveCartRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "FindCartById",
+    "paramType": "FindCartByIdRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartAddItem",
+    "paramType": "AddItemRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartUpdateItemQuantity",
+    "paramType": "UpdateItemQuantityRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartRemoveItem",
+    "paramType": "RemoveItemRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "ClearCart",
+    "paramType": "CartIdRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartReactivate",
+    "paramType": "ReactivateRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartSoftDelete",
+    "paramType": "SoftDeleteRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/cart-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "CartRestore",
+    "paramType": "RestoreRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/delivery-option-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "DeliveryOptionGetActiveOptions",
+    "paramType": "Record<string, never>",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/delivery-option-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "DeliveryOptionGetAllOptions",
+    "paramType": "Record<string, never>",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/delivery-option-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "DeliveryOptionUpdateOption",
+    "paramType": "UpdateOptionRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/order-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "ListOrders",
+    "paramType": "ListOrdersRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/order-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "OrderFindById",
+    "paramType": "FindByIdRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/order-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "OrderCreate",
+    "paramType": "CreateRequest",
+    "isInlineType": false,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/order-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "OrderCancel",
+    "paramType": "CancelRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/order-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "Reorder",
+    "paramType": "ReorderRequest",
+    "isInlineType": false,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "SubmitRefundRequest",
+    "paramType": "SubmitRefundRequest",
+    "isInlineType": false,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestListRefundsForOrder",
+    "paramType": "ListRefundsForOrderRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestGetRefundForOrder",
+    "paramType": "GetRefundForOrderRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestListAllRefunds",
+    "paramType": "ListAllRefundsRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestGetRefundById",
+    "paramType": "GetRefundByIdRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestApproveRefund",
+    "paramType": "ApproveRefundRequest",
+    "isInlineType": false,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestRejectRefund",
+    "paramType": "RejectRefundRequest",
+    "isInlineType": false,
+    "usesToCommand": true,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "order-service/src/api/controllers/refund-request-grpc.controller.ts",
+    "service": "OrderService",
+    "method": "RefundRequestRetryRefund",
+    "paramType": "RetryRefundRequest",
+    "isInlineType": false,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "GetPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "RequestManualPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "SubmitManualPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "ConfirmManualPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "RejectManualPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "SubmitRemainingPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "ConfirmRemainingPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "RejectRemainingPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "UploadPaymentScreenshot",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "PaymentInitiateRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "PaymentCompleteRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/api/controllers/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "PaymentRejectRefund",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "ProcessPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "ProcessBankTransfer",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "payment-service/src/payment-grpc.controller.ts",
+    "service": "PaymentService",
+    "method": "RefundPayment",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/ad-carousel-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "AdCarouselGetCarousel",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignGetById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignGetAnalytics",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignPublish",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignPause",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignResume",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/campaign-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CampaignCancel",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/checkout-promo-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "CheckoutPromoValidate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promo-code-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromoCodeList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promo-code-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromoCodeGetHistory",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promo-code-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromoCodeCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promo-code-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromoCodeUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promo-code-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromoCodeDeactivate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promotion-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromotionList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promotion-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromotionGetHistory",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promotion-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromotionCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promotion-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromotionUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "promotion-service/src/api/controllers/promotion-grpc.controller.ts",
+    "service": "PromotionService",
+    "method": "PromotionDeactivate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/admin-search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "AdminSearchSearchOrders",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/admin-search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "AdminSearchSearchCustomers",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/admin-search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "AdminSearchSearchSuppliers",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/admin-search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "AdminSearchGetAnalytics",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "SearchProducts",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "SearchAutocomplete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/search-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "GetPopularSearches",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/search-history-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "SearchHistoryGetHistory",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/search-history-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "SearchHistoryClearHistory",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/stock-alert-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "StockAlertCreate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/stock-alert-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "StockAlertList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "search-service/src/api/controllers/stock-alert-grpc.controller.ts",
+    "service": "SearchService",
+    "method": "StockAlertDelete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": false,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierCreateFarmer",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierCreateWholesaler",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierVerify",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierUpdate",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierFindById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierList",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "supplier-service/src/api/controllers/supplier-grpc.controller.ts",
+    "service": "SupplierService",
+    "method": "SupplierDelete",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementCreateUser",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementListUsers",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementGetUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementGetAuditLog",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementGetSessions",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementGetActivity",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementAdminUpdateUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementAdminDeleteUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementDeactivateUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementRestoreDeletedUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementActivateUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementUnlockUserById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementVerifyEmailById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementVerifyPhoneById",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementForceLogout",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/admin-user-management-grpc.controller.ts",
+    "service": "UserService",
+    "method": "AdminUserManagementResetUserPassword",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/me-grpc.controller.ts",
+    "service": "UserService",
+    "method": "GetMe",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/me-grpc.controller.ts",
+    "service": "UserService",
+    "method": "MeGetReferralLink",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/me-grpc.controller.ts",
+    "service": "UserService",
+    "method": "UpdateMe",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/me-grpc.controller.ts",
+    "service": "UserService",
+    "method": "DeleteMe",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/me-grpc.controller.ts",
+    "service": "UserService",
+    "method": "MeChangePassword",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": false
+  },
+  {
+    "file": "user-service/src/api/controllers/user-device-grpc.controller.ts",
+    "service": "UserService",
+    "method": "UserDeviceRegister",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "user-service/src/api/controllers/user-device-grpc.controller.ts",
+    "service": "UserService",
+    "method": "UserDeviceUnregister",
+    "paramType": "any",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "user-service/src/api/controllers/user-grpc.controller.ts",
+    "service": "UserService",
+    "method": "UserRegister",
+    "paramType": "RegisterDeviceRequestDto & { userId: string }",
+    "isInlineType": true,
+    "usesToCommand": true,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  },
+  {
+    "file": "user-service/src/api/controllers/user-grpc.controller.ts",
+    "service": "UserService",
+    "method": "UserUnregister",
+    "paramType": "{ userId: string; deviceId: string }",
+    "isInlineType": true,
+    "usesToCommand": false,
+    "hasPlainToInstance": true,
+    "hasAuthGuard": true
+  }
+]

@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common';
 import { NotificationSettingsEntitySchema } from 'generated/zod';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { NotificationChannel } from '../../../domain/enums/notification-channel.enum';
 import {

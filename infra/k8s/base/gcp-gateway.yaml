@@ -1,0 +1,238 @@
+# 1. Physical External Load Balancer Provisioner with HTTPS
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gcp-gateway
+spec:
+  gatewayClassName: gke-l7-global-external-managed
+  addresses:
+    - type: NamedAddress
+      value: cropship-ip
+
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        options:
+          networking.gke.io/pre-shared-certs: cropship-cert
+      allowedRoutes:
+        namespaces:
+          from: All
+---
+# 2. HTTP Route rules for CropShip Microservices Architecture
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: cropship-route
+spec:
+  parentRefs:
+    - name: gcp-gateway
+  hostnames:
+    - crop-ship.com
+  rules:
+    # 1. Auth Service Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/auth
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 2. User & Account Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/users
+        - path:
+            type: PathPrefix
+            value: /api/v1/me
+        - path:
+            type: PathPrefix
+            value: /api/v1/user-device
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 3. Product Catalog Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/products
+        - path:
+            type: PathPrefix
+            value: /api/v1/category
+        - path:
+            type: PathPrefix
+            value: /api/v1/department
+        - path:
+            type: PathPrefix
+            value: /api/v1/stock-alert
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 4. Order & Cart Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/orders
+        - path:
+            type: PathPrefix
+            value: /api/v1/cart
+        - path:
+            type: PathPrefix
+            value: /api/v1/checkout-promo
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 5. Payment & Refund Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/payments
+        - path:
+            type: PathPrefix
+            value: /api/v1/refund
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 6. Customer Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/customers
+        - path:
+            type: PathPrefix
+            value: /api/v1/customer-address
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 7. Logistics & Delivery Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/logistics
+        - path:
+            type: PathPrefix
+            value: /api/v1/delivery
+        - path:
+            type: PathPrefix
+            value: /api/v1/delivery-option
+        - path:
+            type: PathPrefix
+            value: /api/v1/driver
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 8. Notification Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/notifications
+        - path:
+            type: PathPrefix
+            value: /api/v1/notification-dispatch
+        - path:
+            type: PathPrefix
+            value: /api/v1/notification-settings
+        - path:
+            type: PathPrefix
+            value: /api/v1/notification-template
+        - path:
+            type: PathPrefix
+            value: /api/v1/whatsapp-webhook
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 9. Audit & Action Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/audit
+        - path:
+            type: PathPrefix
+            value: /api/v1/action-management
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 10. Search Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/search
+        - path:
+            type: PathPrefix
+            value: /api/v1/search-history
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 11. Supplier Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/suppliers
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 12. Promotion & Campaign Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/promotions
+        - path:
+            type: PathPrefix
+            value: /api/v1/promo-code
+        - path:
+            type: PathPrefix
+            value: /api/v1/campaign
+        - path:
+            type: PathPrefix
+            value: /api/v1/ad-carousel
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 13. Admin Management Routes
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/admin
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 14. Global Catch-All API Route
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000
+
+    # 15. Root Fallback Route
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: api-gateway-srv
+          port: 3000

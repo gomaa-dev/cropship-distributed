@@ -3,9 +3,9 @@ import {
   CartResponseDto,
   CartSummaryDto,
   CheckoutSummaryDto,
-} from '../../../shared/api/cart-dtos';
+} from '@shared/contracts/cart/api/cart-dtos';
 import { Cart } from '../../domain/aggregates/cart.aggregate';
-import { CartItem } from '../../domain/entities/cart-item.entity';
+import { CartItem } from '../../domain/aggregates/entities/cart-item.entity';
 
 export class CartDtoMapper {
   static toResponseDto(cart: Cart): CartResponseDto {

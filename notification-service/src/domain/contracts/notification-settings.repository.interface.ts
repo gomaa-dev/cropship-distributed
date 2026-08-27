@@ -1,6 +1,6 @@
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
-import { NotificationSettings } from '../aggregates/notification-settings.aggregate';
+import { NotificationSettings } from '../models/notification-settings.aggregate';
 
 /**
  * INotificationSettingsRepository (Write Repository)
@@ -17,5 +17,3 @@ export abstract class INotificationSettingsRepository {
    */
   abstract save(settings: NotificationSettings): Promise<void>;
 }
-
-

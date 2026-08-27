@@ -1,6 +1,6 @@
 import { DeliveryAttemptStatus, NotificationChannel } from '@shared/domain/enums';
 import { NotificationInvalidStateException } from '../exceptions/notification.exceptions';
-import { DispatchId } from './value-objects/dispatch-id.vo';
+import { DispatchId } from '../aggregates/value-objects/dispatch-id.vo';
 
 export interface ChannelDeliveryAttemptProps {
   id: string;

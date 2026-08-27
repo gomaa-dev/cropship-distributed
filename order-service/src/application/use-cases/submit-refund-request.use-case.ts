@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
 
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 import { IRefundRequestRepository } from '../../domain/contracts/refund-request.repository.interface';

@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - api-gateway-depl.yaml
+  - auth-service-depl.yaml
+  - user-service-depl.yaml
+  - catalog-product-service-depl.yaml
+  - order-service-depl.yaml
+  - payment-service-depl.yaml
+  - customer-service-depl.yaml
+  - kafka-depl.yaml
+  - redis-depl.yaml
+  - postgres-auth-depl.yaml
+  - postgres-user-depl.yaml
+  - postgres-product-depl.yaml
+  - postgres-order-depl.yaml
+  - postgres-payment-depl.yaml
+  - gcp-certificate.yaml
+  - gcp-gateway.yaml

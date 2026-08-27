@@ -11,7 +11,7 @@ export class AuthRepository implements IAuthRepository {
 
   async recordFailedLogin(userId: UserId): Promise<AccountLockoutState> {
     // To be implemented using Prisma
-    return { locked: false } as unknown as AccountLockoutState;
+    return { wasLocked: false, lockedUntil: null };
   }
 
   async findSecurityByUserId(userId: UserId): Promise<UserSecurity | null> {

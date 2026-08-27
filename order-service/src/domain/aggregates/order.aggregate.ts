@@ -8,12 +8,12 @@ import {
     PaymentStatus,
     RefundReasonCategory
 } from '../enums/prisma-enums';
-import { AddressId } from '@customer/domain/value-objects/address-id.vo';
-import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
-import { DriverId } from '@logistics/domain/value-objects/driver-id.vo';
+import { AddressId } from '@shared/domain/value-object/address-id.vo';
+import { CustomerId } from '@shared/domain/value-object/customer-id.vo';
+import { DriverId } from '@shared/domain/value-object/driver-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
-import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
+import { ProductId } from '@shared/domain/value-object/product-id.vo';
 import {
     DeliveryPaymentForfeitedEvent, DepositPaidEvent,
 
@@ -53,8 +53,8 @@ import {
     OrderStatusHistory,
     OrderStatusHistoryPersistenceProps
 } from './entities/order-status-history.entity';
-import { OrderNumber } from './value-objects/order-number.vo';
-import { ShippingAddressSnapshot } from './value-objects/shipping-address-snapshot.vo';
+import { OrderNumber } from '../value-objects/order-number.vo';
+import { ShippingAddressSnapshot } from '../value-objects/shipping-address-snapshot.vo';
 
 
 

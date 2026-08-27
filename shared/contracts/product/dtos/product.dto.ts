@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { DiscountType } from '@shared/domain/enums';
 import { ProductSpecifications } from '@shared/domain/types/product-specifications.type';
-import { ProductImagesDTO } from '../../internal/domain/aggregates/value-objects/product-images.vo';
+export class ProductImagesDTO { main: string; gallery: string[]; }
 
 /**
  * Product Quantity Configuration DTO

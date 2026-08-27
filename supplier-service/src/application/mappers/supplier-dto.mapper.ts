@@ -1,7 +1,7 @@
 import { Supplier } from '../../domain/aggregates/supplier.aggregate';
 import { Farmer } from '../../domain/aggregates/farmer.entity';
 import { Wholesaler } from '../../domain/aggregates/wholesaler.entity';
-import { SupplierResponseDto } from '../dtos/responses/supplier.response.dto';
+import { SupplierResponseDto } from '@shared/dtos/supplier/responses/supplier.response.dto';
 
 export class SupplierDtoMapper {
   static toResponse(supplier: Supplier): SupplierResponseDto {

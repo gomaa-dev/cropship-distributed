@@ -1,48 +1,67 @@
-// @ts-nocheck
 import { Controller } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
+import { PromoCodeDtoMapper } from '../../application/mappers/promo-code-dto.mapper';
+import { PromotionQueryService } from '../../application/queries/promotion-query.service';
+import { CreatePromoCodeUseCase } from '../../application/use-cases/create-promo-code.usecase';
+import { DeactivatePromoCodeUseCase } from '../../application/use-cases/deactivate-promo-code.usecase';
+import { UpdatePromoCodeUseCase } from '../../application/use-cases/update-promo-code.usecase';
+import { PromoCodeListQueryDto } from '@shared/dtos/promotion/requests/promo-code-list.query.dto';
+import { PromoHistoryQueryDto } from '@shared/dtos/promotion/requests/promo-history.query.dto';
+import { CreatePromoCodeDto } from '@shared/dtos/promotion/requests/create-promo-code.dto';
+import { UpdatePromoCodeDto } from '@shared/dtos/promotion/requests/update-promo-code.dto';
+
+export interface PromotionIdPayload {
+  id: string;
+  adminId?: string;
+}
 
 @Controller()
 export class PromotionGrpcController {
-  @GrpcMethod('PromotionService', 'CreateCampaign')
-  createCampaign(data: any) {}
+  constructor(
+    private readonly createUseCase: CreatePromoCodeUseCase,
+    private readonly updateUseCase: UpdatePromoCodeUseCase,
+    private readonly deactivateUseCase: DeactivatePromoCodeUseCase,
+    private readonly queryService: PromotionQueryService,
+  ) {}
 
-  @GrpcMethod('PromotionService', 'UpdateCampaign')
-  updateCampaign(data: any) {}
+  @GrpcMethod('PromotionService', 'PromotionList')
+  async list(data: PromoCodeListQueryDto) {
+    return this.queryService.listPromoCodes(data.campaignId, data.page, data.limit);
+  }
 
-  @GrpcMethod('PromotionService', 'PublishCampaign')
-  publishCampaign(data: any) {}
+  @GrpcMethod('PromotionService', 'PromotionGetHistory')
+  async getHistory(data: PromoHistoryQueryDto & { id: string }) {
+    return this.queryService.getPromoUsageHistory(data.id, data.page, data.limit);
+  }
 
-  @GrpcMethod('PromotionService', 'PauseCampaign')
-  pauseCampaign(data: any) {}
+  @GrpcMethod('PromotionService', 'PromotionCreate')
+  async create(data: CreatePromoCodeDto & { adminId?: string }) {
+    const promoCode = await this.createUseCase.execute({
+      ...data,
+      discountValue: BigInt(data.discountValue),
+      maxDiscountAmount: data.maxDiscountAmount ? BigInt(data.maxDiscountAmount) : undefined,
+      minOrderValue: data.minOrderValue ? BigInt(data.minOrderValue) : undefined,
+      validFrom: new Date(data.validFrom),
+      validUntil: new Date(data.validUntil),
+      createdBy: data.adminId || 'system',
+    } as any);
+    return PromoCodeDtoMapper.toResponse(promoCode);
+  }
 
-  @GrpcMethod('PromotionService', 'ResumeCampaign')
-  resumeCampaign(data: any) {}
+  @GrpcMethod('PromotionService', 'PromotionUpdate')
+  async update(data: UpdatePromoCodeDto & PromotionIdPayload) {
+    await this.updateUseCase.execute({
+      ...data,
+      id: data.id,
+      validUntil: data.validUntil ? new Date(data.validUntil) : undefined,
+      updatedBy: data.adminId || 'system',
+    } as any);
+    return { message: 'Promo code updated successfully' };
+  }
 
-  @GrpcMethod('PromotionService', 'CancelCampaign')
-  cancelCampaign(data: any) {}
-
-  @GrpcMethod('PromotionService', 'CreatePromoCode')
-  createPromoCode(data: any) {}
-
-  @GrpcMethod('PromotionService', 'UpdatePromoCode')
-  updatePromoCode(data: any) {}
-
-  @GrpcMethod('PromotionService', 'DeactivatePromoCode')
-  deactivatePromoCode(data: any) {}
-
-  @GrpcMethod('PromotionService', 'ValidatePromoCode')
-  validatePromoCode(data: any) {}
-
-  @GrpcMethod('PromotionService', 'RedeemPromoCode')
-  redeemPromoCode(data: any) {}
-
-  @GrpcMethod('PromotionService', 'CreateAdCarousel')
-  createAdCarousel(data: any) {}
-
-  @GrpcMethod('PromotionService', 'UpdateAdCarousel')
-  updateAdCarousel(data: any) {}
-
-  @GrpcMethod('PromotionService', 'GetActiveAdCarousels')
-  getActiveAdCarousels(data: any) {}
+  @GrpcMethod('PromotionService', 'PromotionDeactivate')
+  async deactivate(data: PromotionIdPayload) {
+    await this.deactivateUseCase.execute(data.id, data.adminId || 'system');
+    return { message: 'Promo code deactivated successfully' };
+  }
 }

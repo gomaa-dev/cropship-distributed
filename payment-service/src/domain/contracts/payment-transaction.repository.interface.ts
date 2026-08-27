@@ -1,9 +1,12 @@
-import { PaymentId } from '@payment/domain/value-objects/payment-id.vo';
-import { PaymentTransaction } from '../entities/payment-transaction.entity';
+import { PaymentId } from '@shared/domain/value-object/payment-id.vo';
+import { PaymentTransaction } from '../aggregates/entities/payment-transaction.entity';
 
 export abstract class IPaymentTransactionRepository {
   abstract save(transaction: PaymentTransaction): Promise<void>;
   abstract findByPaymentId(paymentId: PaymentId): Promise<PaymentTransaction | null>;
 }
+
+
+
 
 

@@ -1,6 +1,6 @@
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { RefundRequestId } from '@order/domain/value-objects/refund-request-id.vo';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
 
 import { RefundReasonCategory, RefundRequestStatus } from '../enums/prisma-enums';
 

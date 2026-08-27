@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 
 @Injectable()
 export class AuthLoggerService {

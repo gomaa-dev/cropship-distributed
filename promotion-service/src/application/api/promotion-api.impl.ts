@@ -9,7 +9,7 @@ import { CreateCampaignRequestDto } from '@shared/contracts/promotion/api/promot
 import { PublishCampaignCommand } from '../commands/publish-campaign.command';
 import { CreatePromoCodeRequestDto } from '@shared/contracts/promotion/api/promotion-dtos';
 import { IPromoCodeRepository } from '../../domain/contracts/promo-code.repository.interface';
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 
 @Injectable()
 export class PromotionApi implements IPromotionApi {
@@ -23,7 +23,7 @@ export class PromotionApi implements IPromotionApi {
   ) {}
 
   async createCampaign(command: CreateCampaignRequestDto): Promise<string> {
-    const campaign = await this.createCampaignUseCase.execute(command);
+    const campaign = await this.createCampaignUseCase.execute(command as any);
     return campaign.id.value;
   }
 
@@ -36,7 +36,7 @@ export class PromotionApi implements IPromotionApi {
   }
 
   async createPromoCode(command: CreatePromoCodeRequestDto): Promise<string> {
-    const promoCode = await this.createPromoCodeUseCase.execute(command);
+    const promoCode = await this.createPromoCodeUseCase.execute(command as any);
     return promoCode.id.value;
   }
 
@@ -55,6 +55,7 @@ export class PromotionApi implements IPromotionApi {
     }
   }
 }
+
 
 
 

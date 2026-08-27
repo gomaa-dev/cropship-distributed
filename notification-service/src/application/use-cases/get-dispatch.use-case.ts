@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { NotificationDispatchNotFoundException } from '../../domain/exceptions/notification.exceptions';
-import { INotificationDispatchReadRepository } from '../../domain/contracts/notification-dispatch.read.repository.interface';
+import { INotificationNotificationDispatchReadRepository } from '../../domain/contracts/notification-dispatch.read.repository.interface';
 
 @Injectable()
 export class GetDispatchUseCase {
-  constructor(private readonly dispatchReadRepo: INotificationDispatchReadRepository) {}
+  constructor(private readonly dispatchReadRepo: INotificationNotificationDispatchReadRepository) {}
 
   async execute(id: string) {
     const dispatch = await this.dispatchReadRepo.findById(id);

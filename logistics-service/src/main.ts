@@ -12,7 +12,7 @@ async function bootstrap() {
         transport: Transport.GRPC,
         options: {
             package: 'logistics',
-            protoPath: join(__dirname, '../../api-gateway/proto/logistics.proto'),
+            protoPath: join(process.cwd(), 'shared/proto/generated/logistics.proto'),
             url: 'localhost:50055'
         }
     });

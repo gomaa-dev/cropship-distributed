@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { RefundRequestId } from '@order/domain/value-objects/refund-request-id.vo';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
 
 import { RefundRequestStatus } from '@shared/domain/enums';
 

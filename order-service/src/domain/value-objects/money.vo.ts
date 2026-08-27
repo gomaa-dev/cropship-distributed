@@ -1,4 +1,4 @@
-import { OrderDomainException } from '../exceptions/order.exceptions';
+import { OrderDomainException, GeneralOrderException } from '../exceptions/order.exceptions';
 
 export class Money {
   public readonly amount: number;
@@ -16,7 +16,7 @@ export class Money {
 
   private validateInvariants(): void {
     if (this.amount < 0) {
-      throw new OrderDomainException('Money amount cannot be negative');
+      throw new GeneralOrderException({ message: 'Money amount cannot be negative' });
     }
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
 import { ICategoryRepository } from '../../domain/contracts/category.repository.interface';
 import { CATEGORY_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 import { Category } from '../../domain/aggregates/category.aggregate';
 
 @Injectable()

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { INotificationTemplateReadRepository } from '../../domain/contracts/notification-template.read.repository.interface';
+import { INotificationNotificationTemplateReadRepository } from '../../domain/contracts/notification-template.read.repository.interface';
 import { INotificationTemplateRepository } from '../../domain/contracts/notification-template.repository.interface';
 import { TemplateExistsException } from '../../domain/exceptions/notification.exceptions';
 import { NotificationTemplate } from '../../domain/aggregates/notification-template.aggregate';
@@ -10,7 +10,7 @@ import { CreateNotificationTemplateCommand } from '../commands/create-template.c
 export class CreateNotificationTemplateUseCase {
   constructor(
     private readonly templateRepo: INotificationTemplateRepository,
-    private readonly templateReadRepo: INotificationTemplateReadRepository,
+    private readonly templateReadRepo: INotificationNotificationTemplateReadRepository,
   ) {}
 
   async execute(command: CreateNotificationTemplateCommand): Promise<NotificationTemplate> {

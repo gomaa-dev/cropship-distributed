@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 
 import { IPromoCodeRepository } from '../../domain/contracts/promo-code.repository.interface';
 import { PromoCodeNotFoundException } from '../../domain/exceptions/promotion.exceptions';

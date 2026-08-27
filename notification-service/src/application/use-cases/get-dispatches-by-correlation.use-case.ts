@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { INotificationDispatchReadRepository, DispatchSummaryDto } from '../../domain/contracts/notification-dispatch.read.repository.interface';
+import { INotificationNotificationDispatchReadRepository, DispatchSummaryDto } from '../../domain/contracts/notification-dispatch.read.repository.interface';
 
 @Injectable()
 export class GetDispatchesByCorrelationUseCase {
-  constructor(private readonly dispatchReadRepo: INotificationDispatchReadRepository) {}
+  constructor(private readonly dispatchReadRepo: INotificationNotificationDispatchReadRepository) {}
 
   async execute(correlationId: string): Promise<DispatchSummaryDto[]> {
     return this.dispatchReadRepo.findByCorrelationId(correlationId);

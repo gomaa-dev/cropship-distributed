@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { INotificationSettingsRepository } from '../../domain/contracts/notification-settings.repository.interface';
 import {

@@ -1,5 +1,5 @@
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { NotificationChannel } from '../enums/notification-channel.enum';
 

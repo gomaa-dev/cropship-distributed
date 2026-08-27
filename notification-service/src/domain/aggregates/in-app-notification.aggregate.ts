@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { BaseAggregateRoot } from '../../shared/domain/base/aggregate-root.base';
+import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 
 export interface InAppNotificationProps {
   id: string;

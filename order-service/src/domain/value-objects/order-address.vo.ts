@@ -1,4 +1,4 @@
-import { OrderDomainException } from '../exceptions/order.exceptions';
+import { OrderDomainException, GeneralOrderException } from '../exceptions/order.exceptions';
 
 export class OrderAddress {
   public readonly street: string;
@@ -20,7 +20,7 @@ export class OrderAddress {
 
   private validateInvariants(): void {
     if (!this.street || !this.city || !this.zipCode || !this.country) {
-      throw new OrderDomainException('All address fields must be provided');
+      throw new GeneralOrderException({ message: 'All address fields must be provided' });
     }
   }
 }

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-order-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-order
+  template:
+    metadata:
+      labels:
+        app: postgres-order
+    spec:
+      containers:
+        - name: postgres-order
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgrespassword
+            - name: POSTGRES_DB
+              value: cropship_order_db
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-order-srv
+spec:
+  selector:
+    app: postgres-order
+  ports:
+    - name: postgres
+      port: 5432

@@ -1,10 +1,10 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ProductId } from '@product/domain/value-objects/product-id.vo';
-import { CartId } from '@order/domain/value-objects/cart-id.vo';
+import { ProductId } from '@shared/domain/value-object/product-id.vo';
+import { CartId } from '@shared/domain/value-object/cart-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
 import { AddItemCommand } from '../commands/add-item.command';
-import { Quantity } from '../../domain/aggregates/value-objects/quantity.vo';
+import { Quantity } from '../../domain/value-objects/quantity.vo';
 import { Cart } from '../../domain/aggregates/cart.aggregate';
 import { 
   CartNotFoundException, 
@@ -12,7 +12,7 @@ import {
   InactiveProductException,
   ProductNotFoundException
 } from '../../domain/exceptions/cart.exceptions';
-import { IProductAPI } from '@shared/contracts/product';
+import { IProductAPI } from 'src/modules/product/shared';
 import { ConcurrencyException } from '@shared/modules/exception/exceptions/concurrency.exception';
 
 @Injectable()
@@ -108,6 +108,3 @@ export class AddItemUseCase {
     return cart;
   }
 }
-
-
-

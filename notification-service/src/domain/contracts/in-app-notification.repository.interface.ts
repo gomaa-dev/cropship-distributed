@@ -1,4 +1,4 @@
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 import { InAppNotification } from '../aggregates/in-app-notification.entity';
 import { InAppNotificationId } from '../aggregates/value-objects/in-app-notification-id.vo';
 import { DispatchId } from '../aggregates/value-objects/dispatch-id.vo';
@@ -10,6 +10,9 @@ export abstract class IInAppNotificationRepository {
     dispatchId: DispatchId,
     userId: UserId,
   ): Promise<InAppNotification | null>;
+  abstract findUnreadByUserId(userId: string): Promise<InAppNotification[]>;
+  abstract findExpired(): Promise<InAppNotification[]>;
+  abstract delete(id: InAppNotificationId): Promise<void>;
 }
 
 

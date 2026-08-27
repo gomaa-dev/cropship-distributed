@@ -1,6 +1,6 @@
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { PaymentId } from '@payment/domain/value-objects/payment-id.vo';
+import { PaymentId } from '@shared/domain/value-object/payment-id.vo';
 import {
   PaymentStatus,
   RefundStatus,
@@ -583,3 +583,5 @@ export class Payment extends BaseAggregateRoot<PaymentProps> {
     };
   }
 }
+
+

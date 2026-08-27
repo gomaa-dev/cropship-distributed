@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 import { RefundHistoryResponseDto } from '../../application/dtos/responses/refund-history-response.dto';
 import { RefundRequestAdminDetailDto } from '../../application/dtos/responses/refund-request-admin-detail.dto';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
 import { RefundRequestStatus } from '../../domain/enums/refund-request-status.enum';
 import { RefundReasonCategory } from '../../domain/enums/refund-reason-category.enum';

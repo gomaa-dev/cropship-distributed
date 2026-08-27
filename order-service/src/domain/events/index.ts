@@ -23,7 +23,7 @@ export * from './order-payment-link-expired.event';
 export * from './order-payment-link-generated.event';
 export * from './order-processing.event';
 export * from './order-shipped.event';
-export * from './order.events';
+
 export * from './payment-window-expired.event';
 export * from './refund-initiated.event';
 export * from './refund-request.events';

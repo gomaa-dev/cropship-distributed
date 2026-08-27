@@ -1,4 +1,4 @@
-import { ProductListingDTO } from '@product/shared';
+import { ProductListingDTO } from '@shared/contracts/product/dtos/product.dto';
 
 export interface SearchProductsFilters {
   categoryId?: string;
@@ -40,5 +40,6 @@ export interface ISearchRepository {
 
   autocomplete(query: string): Promise<AutocompleteSuggestions>;
 }
+
 
 

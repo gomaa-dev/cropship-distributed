@@ -1,8 +1,9 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
 import { ORDER_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 import { OrderNotFoundException } from '../../domain/exceptions/order.exceptions';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
 
 @Injectable()
 export class CancelOrderUseCase {
@@ -12,17 +13,15 @@ export class CancelOrderUseCase {
   ) {}
 
   async execute(orderId: string, reason: string): Promise<void> {
-    const order = await this.orderRepo.findById(orderId);
-    if (!order) throw new OrderNotFoundException(orderId);
+    const order = await this.orderRepo.findById(OrderId.fromString(orderId));
+    if (!order) throw new OrderNotFoundException({ orderId });
 
     order.cancel(reason);
 
     await this.orderRepo.save(order);
 
-    for (const event of order.domainEvents) {
+    for (const event of order.pullEvents()) {
       await this.outboxService.persistEvent(event);
     }
-    order.clearEvents();
   }
 }
-

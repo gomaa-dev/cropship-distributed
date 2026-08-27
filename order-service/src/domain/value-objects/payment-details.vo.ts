@@ -1,4 +1,4 @@
-import { OrderDomainException } from '../exceptions/order.exceptions';
+import { OrderDomainException, GeneralOrderException } from '../exceptions/order.exceptions';
 
 export class PaymentDetails {
   private constructor(
@@ -15,7 +15,7 @@ export class PaymentDetails {
 
   private validateInvariants(): void {
     if (!this.method || !this.status) {
-      throw new OrderDomainException('Payment method and status are required');
+      throw new GeneralOrderException({ message: 'Payment method and status are required' });
     }
   }
 }

@@ -1,0 +1,8 @@
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: cropship-cert
+spec:
+  domains:
+    - crop-ship.com
+    - dev.crop-ship.com

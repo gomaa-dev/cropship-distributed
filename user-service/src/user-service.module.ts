@@ -1,18 +1,26 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 import { UserRepository } from './infrastructure/persistence/repositories/user.repository';
 import { UserReadRepository } from './infrastructure/persistence/repositories/user-read.repository';
 import { UserQueryService } from './application/queries/user-query.service';
 import { UserPersistenceStrategy } from './infrastructure/persistence/strategies/user-persistence.strategy';
 import { UserGrpcController } from './api/controllers/user-grpc.controller';
+import { UserDeviceGrpcController } from './api/controllers/user-device-grpc.controller';
+import { MeGrpcController } from './api/controllers/me-grpc.controller';
+import { AdminUserManagementGrpcController } from './api/controllers/admin-user-management-grpc.controller';
 import { UserKafkaController } from './api/controllers/user-kafka.controller';
 import { UserEventProducer } from './infrastructure/kafka/producers/user-event.producer';
-import { OutboxService } from './shared/outbox/outbox.service';
-import { OutboxRelayService } from './shared/outbox/outbox-relay.service';
-import { QueueIdempotencyGuard } from './shared/idempotency/idempotency.guard';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
+import { OutboxRelayService } from '@shared/infra/outbox/outbox-relay.service';
+import { QueueIdempotencyGuard } from '@shared/infra/persistence/idempotency/idempotency.guard';
 
 import { USER_READ_REPO_TOKEN, USER_REPO_TOKEN } from './domain/contracts/repository-tokens';
+
+// Services
+import { AdminUserActivityQueryService } from './application/services/admin-user-activity-query.service';
+import { AdminUserAuditQueryService } from './application/services/admin-user-audit-query.service';
+import { AdminUserSessionQueryService } from './application/services/admin-user-session-query.service';
 
 // Use Cases
 import { CreateUserUseCase } from './application/use-cases/create-user.usecase';
@@ -28,7 +36,8 @@ import { AdminUnlockUserUseCase } from './application/use-cases/admin-unlock-use
 import { AdminVerifyEmailUseCase } from './application/use-cases/admin-verify-email.usecase';
 import { AdminVerifyPhoneUseCase } from './application/use-cases/admin-verify-phone.usecase';
 import { AdminDeleteUserUseCase } from './application/use-cases/admin-delete-user.usecase';
-
+import { RegisterDeviceUseCase } from './application/use-cases/register-device.use-case';
+import { DeactivateDeviceUseCase } from './application/use-cases/deactivate-device.use-case';
 
 @Module({
   imports: [
@@ -48,7 +57,13 @@ import { AdminDeleteUserUseCase } from './application/use-cases/admin-delete-use
       },
     ]),
   ],
-  controllers: [UserGrpcController, UserKafkaController],
+  controllers: [
+    UserGrpcController,
+    UserDeviceGrpcController,
+    MeGrpcController,
+    AdminUserManagementGrpcController,
+    UserKafkaController,
+  ],
   providers: [
     PrismaService,
     OutboxService,
@@ -73,6 +88,21 @@ import { AdminDeleteUserUseCase } from './application/use-cases/admin-delete-use
       provide: 'USER_READ_REPOSITORY',
       useClass: UserReadRepository,
     },
+    {
+      provide: 'USER_QUERY_SERVICE',
+      useClass: UserQueryService,
+    },
+    {
+      provide: 'IAuthAPI',
+      useValue: {
+        changePassword: async () => {},
+        logoutAllSessions: async () => 0,
+        initiatePasswordReset: async () => {},
+      },
+    },
+    AdminUserActivityQueryService,
+    AdminUserAuditQueryService,
+    AdminUserSessionQueryService,
     CreateUserUseCase,
     UpdateUserProfileUseCase,
     ActivateUserUseCase,
@@ -86,10 +116,8 @@ import { AdminDeleteUserUseCase } from './application/use-cases/admin-delete-use
     AdminVerifyEmailUseCase,
     AdminVerifyPhoneUseCase,
     AdminDeleteUserUseCase,
-    
+    RegisterDeviceUseCase,
+    DeactivateDeviceUseCase,
   ],
 })
 export class UserServiceModule {}
-
-
-

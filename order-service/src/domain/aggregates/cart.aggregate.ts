@@ -13,17 +13,17 @@
  * ================================================================
  */
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
-import { CartId } from '@order/domain/value-objects/cart-id.vo';
-import { CartItemId } from '@order/domain/value-objects/cart-item-id.vo';
-import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
+import { CartId } from '@shared/domain/value-object/cart-id.vo';
+import { CartItemId } from '@shared/domain/value-object/cart-item-id.vo';
+import { CustomerId } from '@shared/domain/value-object/customer-id.vo';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { ProductId } from '@shared/domain/value-object/product-id.vo';
 
 import { CartStatus } from '../enums/cart-status.enum';
 
-import { CartItem } from '../entities/cart-item.entity';
+import { CartItem } from './entities/cart-item.entity';
 
-import { Quantity } from './value-objects/quantity.vo';
+import { Quantity } from '../value-objects/quantity.vo';
 
 import {
   CartAbandonedEvent,

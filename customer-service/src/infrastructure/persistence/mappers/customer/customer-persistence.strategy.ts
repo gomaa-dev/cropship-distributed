@@ -95,11 +95,11 @@ export class CustomerPersistenceStrategy extends BasePersistenceStrategy<
         }),
         ...(addressDelta.toCreate.length > 0 && {
           create:
-            addressDelta.toCreate as unknown as Prisma.CustomerAddressEntityCreateWithoutCustomerInput[],
+            addressDelta.toCreate as Prisma.CustomerAddressEntityCreateWithoutCustomerInput[],
         }),
         ...(addressDelta.toUpdate.length > 0 && {
           update: (
-            addressDelta.toUpdate as unknown as Array<{ id: string } & Record<string, unknown>>
+            addressDelta.toUpdate as Array<{ id: string } & Record<string, unknown>>
           ).map((addr) => ({
             where: { id: addr.id },
             data: {

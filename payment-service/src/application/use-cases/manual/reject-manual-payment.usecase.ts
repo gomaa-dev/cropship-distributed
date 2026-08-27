@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { IPaymentRepository } from '../../../domain/contracts/payment.repository.interface';
-import { RejectPaymentDto } from '@modules/payment/api/dto/manual/reject-payment.dto';
+import { RejectPaymentDto } from '../../../application/dtos/manual/reject-payment.dto';
 
 @Injectable()
 export class RejectManualPaymentUseCase {
@@ -25,6 +25,7 @@ export class RejectManualPaymentUseCase {
     return payment.toPersistence();
   }
 }
+
 
 
 

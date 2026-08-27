@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 import { ProductRepository } from './infrastructure/persistence/repositories/product.repository';
 import { CategoryRepository } from './infrastructure/persistence/repositories/category.repository';
 import { ProductReadRepository } from './infrastructure/persistence/repositories/product-read.repository';
@@ -12,9 +12,9 @@ import { CategoryPersistenceStrategy } from './infrastructure/persistence/strate
 import { ProductGrpcController } from './api/controllers/product-grpc.controller';
 import { ProductKafkaController } from './api/controllers/product-kafka.controller';
 import { ProductEventProducer } from './infrastructure/kafka/producers/product-event.producer';
-import { OutboxService } from './shared/outbox/outbox.service';
-import { OutboxRelayService } from './shared/outbox/outbox-relay.service';
-import { QueueIdempotencyGuard } from './shared/idempotency/idempotency.guard';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
+import { OutboxRelayService } from '@shared/infra/outbox/outbox-relay.service';
+import { QueueIdempotencyGuard } from '@shared/infra/persistence/idempotency/idempotency.guard';
 
 import {
   PRODUCT_READ_REPO_TOKEN,

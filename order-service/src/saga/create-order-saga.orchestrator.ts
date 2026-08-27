@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { KafkaEventEnvelope } from '../shared/kafka/kafka-event.envelope';
+import { KafkaEventEnvelope } from '@shared/kafka/kafka-event.envelope';
 
 export enum CheckoutSagaState {
   STARTED = 'STARTED',

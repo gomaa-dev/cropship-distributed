@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-product-service-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-product-service
+  template:
+    metadata:
+      labels:
+        app: catalog-product-service
+    spec:
+      containers:
+        - name: catalog-product-service
+          image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/catalog-product-service
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgrespassword@postgres-product-srv:5432/cropship_product_db?schema=public"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-product-service-srv
+spec:
+  selector:
+    app: catalog-product-service
+  ports:
+    - name: grpc
+      protocol: TCP
+      port: 50052
+      targetPort: 50052

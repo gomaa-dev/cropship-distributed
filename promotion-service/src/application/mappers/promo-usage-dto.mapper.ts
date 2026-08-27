@@ -1,4 +1,4 @@
-import { PromoUsageResponseDto } from '../../application/dtos/responses/promo-usage.dto';
+import { PromoUsageResponseDto } from '@shared/contracts/promotion-dtos';
 import { PromoUsage } from '../../domain/aggregates/promo-usage.entity';
 
 export class PromoUsageDtoMapper {
@@ -25,4 +25,3 @@ export class PromoUsageDtoMapper {
     return usages.map((u) => this.toResponse(u));
   }
 }
-

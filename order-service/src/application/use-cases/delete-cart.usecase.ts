@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { CartId } from '@order/domain/value-objects/cart-id.vo';
+import { CartId } from '@shared/domain/value-object/cart-id.vo';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
 import { CartNotFoundException } from '../../domain/exceptions/cart.exceptions';
 import { Cart } from '../../domain/aggregates/cart.aggregate';
@@ -25,5 +25,3 @@ export class DeleteCartUseCase {
     return cart;
   }
 }
-
-

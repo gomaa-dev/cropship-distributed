@@ -2,7 +2,6 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
-import { ProductNotFoundException } from '../../domain/exceptions/product.exceptions';
 
 import { CreateStockAlertDto } from '../../application/dtos/create-stock-alert.dto';
 import type { IStockAlertRepository } from '../../domain/contracts/stock-alert.repository.interface';
@@ -37,7 +36,7 @@ export class CreateStockAlertUseCase {
     });
 
     if (!product) {
-      throw new ProductNotFoundException(dto.productId);
+      throw new NotFoundException(`Product ${dto.productId} not found`);
     }
 
     if (product.currentStock > 0) {
@@ -73,6 +72,7 @@ export class CreateStockAlertUseCase {
     return stockAlert;
   }
 }
+
 
 
 

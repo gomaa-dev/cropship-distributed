@@ -1,7 +1,7 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
 import { IProductRepository } from '../../domain/contracts/product.repository.interface';
 import { PRODUCT_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 
 @Injectable()
 export class ReserveStockUseCase {

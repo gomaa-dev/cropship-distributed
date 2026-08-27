@@ -1,4 +1,4 @@
-import { Money } from '../value-objects/money.vo';
+import { Money } from '@shared/domain/value-object/money.vo';
 
 export interface ManualPaymentSubmissionProps {
   id: string;
@@ -44,3 +44,4 @@ export class ManualPaymentSubmission {
     this.rejectReason = props.rejectReason ?? null;
   }
 }
+

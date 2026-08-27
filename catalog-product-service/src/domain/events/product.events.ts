@@ -1,4 +1,4 @@
-import { DomainEvent } from '../../shared/domain/base/domain-event.base';
+import { DomainEvent } from '@shared/domain/base/domain-event.base';
 
 export class ProductCreatedEvent extends DomainEvent {
   constructor(public readonly aggregateId: string, public readonly sku: string) { super(aggregateId); }

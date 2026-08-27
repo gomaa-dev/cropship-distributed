@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { RefundRequestNotFoundException } from '../../domain/exceptions/order.exceptions';
-import { RefundRequestId } from '@order/domain/value-objects/refund-request-id.vo';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
 
 import { IRefundRequestRepository } from '../../domain/contracts/refund-request.repository.interface';
 import { RejectRefundRequestCommand } from '../commands/reject-refund-request.command';

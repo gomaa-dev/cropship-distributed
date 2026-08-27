@@ -1,6 +1,6 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
 import { INotificationDispatchRepository } from '../../domain/contracts/notification-dispatch.repository.interface';
-import { IDispatchReadRepository } from '../../domain/contracts/dispatch-read.repository.interface';
+import { INotificationDispatchReadRepository } from '../../domain/contracts/dispatch-read.repository.interface';
 import { DISPATCH_REPO_TOKEN, DISPATCH_READ_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 import { NotificationDispatch } from '../../domain/aggregates/notification-dispatch.aggregate';
 import { v4 as uuidv4 } from 'uuid';
@@ -63,7 +63,7 @@ export class UpdateDispatchStatusUseCase {
 @Injectable()
 export class GetDispatchUseCase {
   constructor(
-    @Inject(DISPATCH_READ_REPO_TOKEN) private readonly readRepo: IDispatchReadRepository,
+    @Inject(DISPATCH_READ_REPO_TOKEN) private readonly readRepo: INotificationDispatchReadRepository,
   ) {}
 
   async execute(id: string) {
@@ -74,7 +74,7 @@ export class GetDispatchUseCase {
 @Injectable()
 export class GetDispatchesByCorrelationUseCase {
   constructor(
-    @Inject(DISPATCH_READ_REPO_TOKEN) private readonly readRepo: IDispatchReadRepository,
+    @Inject(DISPATCH_READ_REPO_TOKEN) private readonly readRepo: INotificationDispatchReadRepository,
   ) {}
 
   async execute(correlationId: string) {

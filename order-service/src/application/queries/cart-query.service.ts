@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { ICartReadRepository } from '../../domain/contracts/cart-read.repository.interface';
+import type { ICartReadRepository } from '../../domain/contracts/cart-read.repository.interface';
 import { CART_READ_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 
 @Injectable()

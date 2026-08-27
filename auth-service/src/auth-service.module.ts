@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { join } from 'path';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 import { OTPRepository } from './infrastructure/persistence/repositories/otp.repository';
 import { TokenRepository } from './infrastructure/persistence/repositories/token.repository';
 import { SocialProviderLinkRepository } from './infrastructure/persistence/repositories/social-provider-link.repository';
 import { AuthGrpcController } from './api/controllers/auth-grpc.controller';
 import { AuthEventProducer } from './infrastructure/kafka/producers/auth-event.producer';
-import { OutboxService } from './shared/outbox/outbox.service';
-import { OutboxRelayService } from './shared/outbox/outbox-relay.service';
-import { QueueIdempotencyGuard } from './shared/idempotency/idempotency.guard';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
+import { OutboxRelayService } from '@shared/infra/outbox/outbox-relay.service';
+import { QueueIdempotencyGuard } from '@shared/infra/persistence/idempotency/idempotency.guard';
 
 // Use Cases
 import { LoginUseCase } from './application/use-cases/login.usecase';
@@ -38,7 +38,7 @@ import { InitiateSystemPasswordResetUsecase } from './application/use-cases/init
         transport: Transport.GRPC,
         options: {
           package: 'user',
-          protoPath: join(__dirname, '../proto/user.proto'),
+          protoPath: join(process.cwd(), 'shared/proto/generated/user.proto'),
           url: process.env.USER_SERVICE_URL || 'localhost:50051',
         },
       },
@@ -47,7 +47,7 @@ import { InitiateSystemPasswordResetUsecase } from './application/use-cases/init
         transport: Transport.GRPC,
         options: {
           package: 'admin',
-          protoPath: join(__dirname, '../proto/admin.proto'),
+          protoPath: join(process.cwd(), 'shared/proto/generated/admin.proto'),
           url: process.env.ADMIN_SERVICE_URL || 'localhost:50061',
         },
       },

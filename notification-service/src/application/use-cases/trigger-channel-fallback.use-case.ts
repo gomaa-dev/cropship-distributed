@@ -4,7 +4,7 @@ import { NotificationChannel } from '@shared/domain/enums';
 import { INotificationDispatchRepository } from '../../domain/contracts/notification-dispatch.repository.interface';
 import { INotificationTemplateRepository } from '../../domain/contracts/notification-template.repository.interface';
 import { IUserProfileResolver } from '../../domain/contracts/user-profile-resolver.interface';
-import { DispatchId } from '../../domain/aggregates/value-objects/dispatch-id.vo';
+import { DispatchId } from '../../domain/models/value-objects/dispatch-id.vo';
 import { NotificationChannelResolutionService } from '../../infra/services/notification-channel-resolution.service';
 import { HydrateTemplateUseCase } from './hydrate-template.use-case';
 
@@ -87,4 +87,3 @@ export class TriggerChannelFallbackUseCase {
     this.logger.log({ dispatchId }, `SMS fallback queued for dispatch ${dispatchId}`);
   }
 }
-

@@ -1,48 +1,34 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
-import { ProductIndex, ProductIndexSchema } from './infrastructure/persistence/schemas/product-index.schema';
-import { SearchHistory, SearchHistorySchema } from './infrastructure/persistence/schemas/search-history.schema';
-import { PopularSearches, PopularSearchesSchema } from './infrastructure/persistence/schemas/popular-searches.schema';
-import { StockAlert, StockAlertSchema } from './infrastructure/persistence/schemas/stock-alert.schema';
-
-import { ProductIndexRepository } from './infrastructure/persistence/repositories/product-index.repository';
+import { SearchRepository } from './infrastructure/persistence/repositories/search.repository';
 import { SearchHistoryRepository } from './infrastructure/persistence/repositories/search-history.repository';
-import { PopularSearchesRepository } from './infrastructure/persistence/repositories/popular-searches.repository';
 import { StockAlertRepository } from './infrastructure/persistence/repositories/stock-alert.repository';
-import { SearchIndexReadRepository } from './infrastructure/persistence/repositories/search-read.repository';
+import { SearchAnalyticsRepository } from './infrastructure/persistence/repositories/search-analytics.repository';
 
-import { SearchProductsUseCase, AutocompleteUseCase, GetSearchHistoryUseCase, ClearSearchHistoryUseCase, GetPopularSearchesUseCase, GetSearchAnalyticsUseCase } from './application/use-cases/search.use-cases';
-import { CreateStockAlertUseCase, DeleteStockAlertUseCase, ListStockAlertsUseCase } from './application/use-cases/stock-alert.use-cases';
-import { SearchCustomersQuery, SearchOrdersQuery, SearchSuppliersQuery } from './application/queries/cross-search.queries';
+import { SearchProductsUseCase } from './application/use-cases/search-products.usecase';
+import { AutocompleteUseCase } from './application/use-cases/autocomplete.usecase';
+import { GetSearchHistoryUseCase } from './application/use-cases/get-search-history.usecase';
+import { ClearSearchHistoryUseCase } from './application/use-cases/clear-search-history.usecase';
+import { GetPopularSearchesUseCase } from './application/use-cases/get-popular-searches.usecase';
+import { GetSearchAnalyticsUseCase } from './application/use-cases/get-search-analytics.usecase';
+import { CreateStockAlertUseCase } from './application/use-cases/create-stock-alert.usecase';
+import { DeleteStockAlertUseCase } from './application/use-cases/delete-stock-alert.usecase';
+import { ListStockAlertsUseCase } from './application/use-cases/list-stock-alerts.usecase';
+import { SearchCustomersQuery } from './application/queries/search-customers.query';
+import { SearchOrdersQuery } from './application/queries/search-orders.query';
+import { SearchSuppliersQuery } from './application/queries/search-suppliers.query';
 
 import { SearchGrpcController } from './api/controllers/search-grpc.controller';
-import { ProductIndexConsumer } from './infrastructure/kafka/consumers/product-index.consumer';
-import { StockAlertConsumer } from './infrastructure/kafka/consumers/stock-alert.consumer';
-import { SEARCH_READ_REPO_TOKEN } from './domain/contracts/repository-tokens';
 
 @Module({
-  imports: [
-    MongooseModule.forRoot(process.env.MONGODB_URI || 'mongodb://localhost:27017/search'),
-    MongooseModule.forFeature([
-      { name: ProductIndex.name, schema: ProductIndexSchema },
-      { name: SearchHistory.name, schema: SearchHistorySchema },
-      { name: PopularSearches.name, schema: PopularSearchesSchema },
-      { name: StockAlert.name, schema: StockAlertSchema },
-    ]),
-  ],
+  imports: [],
   controllers: [
     SearchGrpcController,
-    ProductIndexConsumer,
-    StockAlertConsumer,
   ],
   providers: [
-    { provide: 'IProductIndexRepository', useClass: ProductIndexRepository },
-    { provide: 'ISearchHistoryRepository', useClass: SearchHistoryRepository },
-    { provide: 'IPopularSearchesRepository', useClass: PopularSearchesRepository },
+    { provide: 'ISearchRepository', useClass: SearchRepository },
+    { provide: 'ISearchAnalyticsRepository', useClass: SearchAnalyticsRepository },
     { provide: 'IStockAlertRepository', useClass: StockAlertRepository },
-    SearchIndexReadRepository,
-    { provide: SEARCH_READ_REPO_TOKEN, useClass: SearchIndexReadRepository },
-    { provide: 'SEARCH_READ_REPOSITORY', useClass: SearchIndexReadRepository },
+    SearchHistoryRepository,
     SearchProductsUseCase,
     AutocompleteUseCase,
     GetSearchHistoryUseCase,

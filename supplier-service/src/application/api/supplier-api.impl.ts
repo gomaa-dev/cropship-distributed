@@ -6,7 +6,7 @@ import {
   CreateSupplierRequest,
   ISupplierApi,
   VerifySupplierRequest,
-} from '@shared/api/supplier-api.interface';
+} from '@shared/contracts/supplier/api/supplier-api.interface';
 import { TransactionContext } from '@shared/infra/persistence/transaction-context';
 import { CreateSupplierUseCase } from '../use-cases/create-supplier.usecase';
 import { DeleteSupplierUseCase } from '../use-cases/delete-supplier.usecase';
@@ -26,7 +26,7 @@ export class SupplierApi implements ISupplierApi {
   ): Promise<void> {
     await this.createSupplierUseCase.execute({
       userId: request.userId,
-      type: request.type,
+      type: request.type as any,
       businessName: request.businessName,
     }, context);
   }

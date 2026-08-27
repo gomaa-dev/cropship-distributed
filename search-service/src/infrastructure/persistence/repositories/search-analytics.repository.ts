@@ -5,7 +5,7 @@ import {
   TopSearch, 
   ZeroResultSearch, 
   TrendingSearch 
-} from '../../../domain/contracts/search-analytics-repository.interface';
+} from '../../../domain/contracts/search-analytics.repository.interface';
 import { SearchAnalyticsEntity } from '@prisma/client';
 
 @Injectable()
@@ -74,5 +74,6 @@ export class SearchAnalyticsRepository implements ISearchAnalyticsRepository {
     });
   }
 }
+
 
 

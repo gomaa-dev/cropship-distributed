@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customer-service-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customer-service
+  template:
+    metadata:
+      labels:
+        app: customer-service
+    spec:
+      containers:
+        - name: customer-service
+          image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/customer-service
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgrespassword@postgres-customer-srv:5432/cropship_customer_db?schema=public"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: customer-service-srv
+spec:
+  selector:
+    app: customer-service
+  ports:
+    - name: grpc
+      protocol: TCP
+      port: 50055
+      targetPort: 50055

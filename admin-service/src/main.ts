@@ -10,7 +10,7 @@ async function bootstrap() {
     options: {
       url: '0.0.0.0:50061',
       package: 'admin',
-      protoPath: join(__dirname, '../../api-gateway/proto/admin.proto'),
+      protoPath: join(process.cwd(), 'shared/proto/generated/admin.proto'),
     },
   });
   await app.listen();

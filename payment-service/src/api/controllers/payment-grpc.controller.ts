@@ -16,6 +16,23 @@ import {
   CompleteRefundUseCase,
   RejectRefundUseCase
 } from '../../application/use-cases/refund.use-cases';
+import {
+  ConfirmPaymentDto,
+  InitiateRefundDto,
+  RejectPaymentDto,
+  RequestManualPaymentDto,
+  SubmitPaymentDto,
+} from '@shared/dtos/payment';
+
+export interface PaymentIdPayload {
+  id: string;
+}
+
+export interface PaymentRefundPayload {
+  paymentId: string;
+  refundId: string;
+  reason?: string;
+}
 
 @Controller()
 export class PaymentGrpcController {
@@ -35,40 +52,62 @@ export class PaymentGrpcController {
   ) {}
 
   @GrpcMethod('PaymentService', 'GetPayment')
-  async getPayment(data: any) {
+  async getPayment(data: PaymentIdPayload) {
     return this.paymentQueryService.getPayment(data.id);
   }
   
   @GrpcMethod('PaymentService', 'RequestManualPayment')
-  async handleRequestManualPayment(data: any) { return this.requestManualPayment.execute(data); }
+  async handleRequestManualPayment(data: RequestManualPaymentDto) {
+    return this.requestManualPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'SubmitManualPayment')
-  async handleSubmitManualPayment(data: any) { return this.submitManualPayment.execute(data); }
+  async handleSubmitManualPayment(data: SubmitPaymentDto) {
+    return this.submitManualPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'ConfirmManualPayment')
-  async handleConfirmManualPayment(data: any) { return this.confirmManualPayment.execute(data); }
+  async handleConfirmManualPayment(data: ConfirmPaymentDto) {
+    return this.confirmManualPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'RejectManualPayment')
-  async handleRejectManualPayment(data: any) { return this.rejectManualPayment.execute(data); }
+  async handleRejectManualPayment(data: RejectPaymentDto) {
+    return this.rejectManualPayment.execute(data as any);
+  }
   
   @GrpcMethod('PaymentService', 'SubmitRemainingPayment')
-  async handleSubmitRemainingPayment(data: any) { return this.submitRemainingPayment.execute(data); }
+  async handleSubmitRemainingPayment(data: SubmitPaymentDto) {
+    return this.submitRemainingPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'ConfirmRemainingPayment')
-  async handleConfirmRemainingPayment(data: any) { return this.confirmRemainingPayment.execute(data); }
+  async handleConfirmRemainingPayment(data: ConfirmPaymentDto) {
+    return this.confirmRemainingPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'RejectRemainingPayment')
-  async handleRejectRemainingPayment(data: any) { return this.rejectRemainingPayment.execute(data); }
+  async handleRejectRemainingPayment(data: RejectPaymentDto) {
+    return this.rejectRemainingPayment.execute(data as any);
+  }
 
   @GrpcMethod('PaymentService', 'UploadPaymentScreenshot')
-  async handleUploadPaymentScreenshot(data: any) { return this.uploadPaymentScreenshot.execute(data); }
+  async handleUploadPaymentScreenshot(data: { paymentId: string; screenshotUrl: string }) {
+    return this.uploadPaymentScreenshot.execute(data as any);
+  }
 
-  @GrpcMethod('PaymentService', 'InitiateRefund')
-  async handleInitiateRefund(data: any) { return this.initiateRefund.execute(data); }
+  @GrpcMethod('PaymentService', 'PaymentInitiateRefund')
+  async handleInitiateRefund(data: InitiateRefundDto) {
+    return this.initiateRefund.execute(data as any);
+  }
 
-  @GrpcMethod('PaymentService', 'CompleteRefund')
-  async handleCompleteRefund(data: any) { return this.completeRefund.execute(data); }
+  @GrpcMethod('PaymentService', 'PaymentCompleteRefund')
+  async handleCompleteRefund(data: PaymentRefundPayload) {
+    return this.completeRefund.execute(data as any);
+  }
 
-  @GrpcMethod('PaymentService', 'RejectRefund')
-  async handleRejectRefund(data: any) { return this.rejectRefund.execute(data); }
+  @GrpcMethod('PaymentService', 'PaymentRejectRefund')
+  async handleRejectRefund(data: PaymentRefundPayload) {
+    return this.rejectRefund.execute(data as any);
+  }
 }

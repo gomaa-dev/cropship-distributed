@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 import { BaseRepository } from '@shared/infra/persistence/base.repository';
-import { IStockAlertRepository } from '../../../domain/contracts/stock-alert-repository.interface';
+import { IStockAlertRepository } from '../../../domain/contracts/stock-alert.repository.interface';
 import { StockAlert, StockAlertProps } from '../../../domain/aggregates/stock-alert.aggregate';
 import { StockAlertPersistenceMapper } from '../mappers/stock-alert-persistence.mapper';
 import { StockAlertPersistenceStrategy } from '../strategies/stock-alert-persistence.strategy';
@@ -60,5 +60,6 @@ export class StockAlertRepository
     this.snapshots.set(aggregate, StockAlertPersistenceMapper.toPersistence(aggregate));
   }
 }
+
 
 

@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 import { BaseRepository } from '@shared/infra/persistence/base.repository';
-import { IRefundRequestRepository } from '../../../domain/contracts/refund-request-repository.interface';
-import { RefundRequest, RefundRequestProps } from '../../../domain/aggregates/refund-request.entity';
-import { RefundRequestId } from '@order/domain/value-objects/refund-request-id.vo';
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
-import { RefundRequestPersistenceMapper, RefundRequestPersistenceProps } from '../mappers/refund-request-persistence.mapper';
-import { RefundRequestPersistenceStrategy } from '../strategies/refund-request-persistence.strategy';
-import { RefundRequestStatus, RefundReasonCategory } from '../../../domain/enums/prisma-enums';
+import { IRefundRequestRepository } from '../../../domain/contracts/refund-request.repository.interface';
+import { RefundRequest, RefundRequestProps } from '../../domain/aggregates/refund-request.entity';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
+import { RefundRequestPersistenceMapper, RefundRequestPersistenceProps } from '../../mappers/refund-request-persistence.mapper';
+import { RefundRequestPersistenceStrategy } from '../../persistence/strategies/refund-request-persistence.strategy';
+import { RefundRequestStatus, RefundReasonCategory } from '@shared/domain/enums';
 
 @Injectable()
 export class RefundRequestRepository

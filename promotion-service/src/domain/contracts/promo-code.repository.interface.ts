@@ -1,4 +1,4 @@
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 
 import { PromoCode } from '../aggregates/promo-code.aggregate';
 import { PromoCodeValue } from '../value-objects/promo-code-value.vo';

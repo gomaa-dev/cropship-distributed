@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 
 import { IProductAPI } from '../../../../../modules/product/shared';
-import { CartId } from '@order/domain/value-objects/cart-id.vo';
-import { CartItemId } from '@order/domain/value-objects/cart-item-id.vo';
-import { ProductId } from '@product/domain/value-objects/product-id.vo';
+import { CartId } from '@shared/domain/value-object/cart-id.vo';
+import { CartItemId } from '@shared/domain/value-object/cart-item-id.vo';
+import { ProductId } from '@shared/domain/value-object/product-id.vo';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
 import {
   CartItemNotFoundException,
@@ -13,7 +13,7 @@ import {
   QuantityExceededException,
 } from '../../domain/exceptions/cart.exceptions';
 import { Cart } from '../../domain/aggregates/cart.aggregate';
-import { Quantity } from '../../domain/aggregates/value-objects/quantity.vo';
+import { Quantity } from '../../domain/value-objects/quantity.vo';
 import { UpdateItemQuantityCommand } from '../commands/update-item-quantity.command';
 
 @Injectable()
@@ -73,6 +73,3 @@ export class UpdateItemQuantityUseCase {
     return cart;
   }
 }
-
-
-

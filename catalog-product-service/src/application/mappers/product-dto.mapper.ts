@@ -5,7 +5,7 @@ import {
   ProductListingDTO,
   ProductQuantityDTO,
   ProductStockDTO,
-} from '../../../shared/dtos/product.dto';
+} from '@shared/dtos/product.dto';
 
 export {
   ProductDTO,

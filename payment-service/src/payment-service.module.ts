@@ -5,9 +5,9 @@ import { PaymentQueryService } from './application/queries/payment-query.service
 import { ProcessPaymentSaga } from './application/sagas/process-payment.saga';
 import { PaymentEventProducer } from './infrastructure/kafka/producers/payment-event.producer';
 import { PaymentRepository } from './infrastructure/persistence/repositories/payment.repository';
-import { PaymentReadRepository } from './infrastructure/persistence/repositories/payment-read.repository';
+import { PaymentReadStrategy } from './infrastructure/persistence/payment.read-strategy';
 import { PrismaClient } from '../prisma/generated-client';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 import { PAYMENT_READ_REPO_TOKEN, PAYMENT_REPO_TOKEN } from './domain/contracts/repository-tokens';
 import { FraudDetectionService, CustomerSpendingPatternService } from './application/use-cases/fraud.use-cases';
 import {
@@ -44,11 +44,11 @@ import {
     },
     {
       provide: PAYMENT_READ_REPO_TOKEN,
-      useClass: PaymentReadRepository,
+      useClass: PaymentReadStrategy,
     },
     {
       provide: 'PAYMENT_READ_REPOSITORY',
-      useClass: PaymentReadRepository,
+      useClass: PaymentReadStrategy,
     },
     PaymentQueryService,
     ProcessPaymentSaga,
@@ -69,3 +69,5 @@ import {
   ],
 })
 export class PaymentServiceModule {}
+
+

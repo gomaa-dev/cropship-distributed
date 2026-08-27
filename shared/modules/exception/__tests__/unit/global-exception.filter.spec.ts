@@ -81,20 +81,20 @@ describe('GlobalExceptionFilter', () => {
       status: jest.fn().mockReturnThis(),
       header: jest.fn().mockReturnThis(),
       json: jest.fn().mockReturnThis(),
-    } as unknown as Response;
+    } as Response;
 
     const mockRequest = {
       url: '/test',
       headers: {},
       ip: '127.0.0.1',
-    } as unknown as Request;
+    } as Request;
 
     const mockArgumentsHost = {
       switchToHttp: () => ({
         getResponse: () => mockResponse,
         getRequest: () => mockRequest,
       }),
-    } as unknown as ArgumentsHost;
+    } as ArgumentsHost;
 
     // Mock I18nContext.current()
     jest.spyOn(I18nContext, 'current').mockReturnValue({

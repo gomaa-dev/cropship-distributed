@@ -1,7 +1,7 @@
 import { BaseAggregateRoot } from '@shared/domain/base/aggregate-root.base';
 
 import { Money } from '@shared/domain/value-object/money.vo';
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 
 import {
   PromoCodeCreatedEvent,

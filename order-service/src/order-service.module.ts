@@ -20,13 +20,13 @@ import { CreateOrderSaga } from './application/sagas/create-order.saga';
 import { CancelOrderSaga } from './application/sagas/cancel-order.saga';
 import { OrderRepository } from './infrastructure/persistence/repositories/order.repository';
 import { CartRepository } from './infrastructure/persistence/repositories/cart.repository';
-import { OrderReadRepository } from './infrastructure/persistence/repositories/order-read.repository';
+import { OrderQueryRepository } from './infrastructure/persistence/repositories/order-read.repository';
 import { CartReadRepository } from './infrastructure/persistence/repositories/cart-read.repository';
 import { OrderPersistenceStrategy } from './infrastructure/persistence/strategies/order-persistence.strategy';
 import { CartPersistenceStrategy } from './infrastructure/persistence/strategies/cart-persistence.strategy';
-import { PrismaService } from './shared/prisma/prisma.service';
-import { OutboxService } from './shared/outbox/outbox.service';
-import { OutboxRelayService } from './shared/outbox/outbox-relay.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
+import { OutboxRelayService } from '@shared/infra/outbox/outbox-relay.service';
 import {
   ORDER_READ_REPO_TOKEN,
   CART_READ_REPO_TOKEN,
@@ -45,7 +45,7 @@ import { OrderSagaKafkaController } from './infrastructure/kafka/consumers/order
         transport: Transport.GRPC,
         options: {
           package: 'product',
-          protoPath: join(__dirname, '../proto/product.proto'),
+          protoPath: join(process.cwd(), 'shared/proto/generated/product.proto'),
           url: process.env.CATALOG_PRODUCT_SERVICE_URL || '0.0.0.0:50052',
         },
       },
@@ -54,7 +54,7 @@ import { OrderSagaKafkaController } from './infrastructure/kafka/consumers/order
         transport: Transport.GRPC,
         options: {
           package: 'payment',
-          protoPath: join(__dirname, '../proto/payment.proto'),
+          protoPath: join(process.cwd(), 'shared/proto/generated/payment.proto'),
           url: process.env.PAYMENT_SERVICE_URL || '0.0.0.0:50053',
         },
       },
@@ -110,7 +110,7 @@ import { OrderSagaKafkaController } from './infrastructure/kafka/consumers/order
     },
     {
       provide: ORDER_READ_REPO_TOKEN,
-      useClass: OrderReadRepository,
+      useClass: OrderQueryRepository,
     },
     {
       provide: CART_READ_REPO_TOKEN,

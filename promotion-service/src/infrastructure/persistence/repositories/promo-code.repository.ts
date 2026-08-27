@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { PromoCodeId } from '@promotion/domain/value-objects/promo-code-id.vo';
+import { PromoCodeId } from '../../domain/value-objects/promo-code-id.vo';
 import { BaseRepository } from '@shared/infra/persistence/base.repository';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 

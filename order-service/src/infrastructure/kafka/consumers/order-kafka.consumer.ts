@@ -2,7 +2,7 @@ import { Controller, Logger, Inject } from '@nestjs/common';
 import { EventPattern, Payload } from '@nestjs/microservices';
 import { IOrderRepository } from '../../../domain/contracts/order.repository.interface';
 import { ORDER_REPO_TOKEN } from '../../../domain/contracts/repository-tokens';
-import { OutboxService } from '../../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 
 @Controller()
 export class OrderKafkaConsumer {
@@ -22,12 +22,12 @@ export class OrderKafkaConsumer {
 
     const order = await this.orderRepo.findById(orderId);
     if (order) {
-      order.markAsPaid();
+      order.recordPaymentSuccess();
       await this.orderRepo.save(order);
-      for (const ev of order.domainEvents) {
+      for (const ev of order.pullEvents()) {
         await this.outboxService.persistEvent(ev);
       }
-      order.clearEvents();
+      
     }
   }
 
@@ -42,10 +42,10 @@ export class OrderKafkaConsumer {
     if (order) {
       order.cancel('Payment failed');
       await this.orderRepo.save(order);
-      for (const ev of order.domainEvents) {
+      for (const ev of order.pullEvents()) {
         await this.outboxService.persistEvent(ev);
       }
-      order.clearEvents();
+      
     }
   }
 
@@ -58,12 +58,12 @@ export class OrderKafkaConsumer {
 
     const order = await this.orderRepo.findById(orderId);
     if (order) {
-      order.markAsShipped(payload.trackingNumber || payload.deliveryId || 'TRACK-1');
+      order.ship(payload.trackingNumber || payload.deliveryId || 'TRACK-1');
       await this.orderRepo.save(order);
-      for (const ev of order.domainEvents) {
+      for (const ev of order.pullEvents()) {
         await this.outboxService.persistEvent(ev);
       }
-      order.clearEvents();
+      
     }
   }
 
@@ -76,12 +76,12 @@ export class OrderKafkaConsumer {
 
     const order = await this.orderRepo.findById(orderId);
     if (order) {
-      order.markAsDelivered();
+      order.deliver();
       await this.orderRepo.save(order);
-      for (const ev of order.domainEvents) {
+      for (const ev of order.pullEvents()) {
         await this.outboxService.persistEvent(ev);
       }
-      order.clearEvents();
+      
     }
   }
 }

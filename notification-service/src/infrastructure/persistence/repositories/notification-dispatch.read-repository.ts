@@ -2,12 +2,12 @@ import { Injectable } from '@nestjs/common';
 import { ChannelDeliveryAttemptEntity, NotificationDispatchEntity } from '@prisma/client';
 
 import { DeliveryAttemptStatus, DispatchStatus, NotificationChannel, NotificationPriority } from '@shared/domain/enums';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 
 import {
   DispatchSummaryDto,
-  INotificationDispatchReadRepository,
+  INotificationNotificationDispatchReadRepository,
 } from '../../../domain/contracts/notification-dispatch.read-repository.interface';
 import { ChannelDeliveryAttemptProps } from '../../../domain/aggregates/channel-delivery-attempt.entity';
 import { NotificationDispatchProps } from '../../../domain/aggregates/notification-dispatch.aggregate';
@@ -15,7 +15,7 @@ import { DispatchId } from '../../../domain/aggregates/value-objects/dispatch-id
 import { TemplateId } from '../../../domain/aggregates/value-objects/template-id.vo';
 
 @Injectable()
-export class NotificationDispatchReadRepository implements INotificationDispatchReadRepository {
+export class NotificationNotificationDispatchReadRepository implements INotificationNotificationDispatchReadRepository {
   constructor(private readonly prisma: PrismaService) {}
 
   async findById(id: string): Promise<NotificationDispatchProps | null> {
@@ -79,7 +79,7 @@ export class NotificationDispatchReadRepository implements INotificationDispatch
     return {
       id: raw.id,
       dispatchId: DispatchId.fromString(raw.dispatchId),
-      channel: raw.channel as unknown as NotificationChannel,
+      channel: raw.channel as NotificationChannel,
       status: raw.status as DeliveryAttemptStatus,
       attemptCount: raw.attemptCount,
       providerMessageId: raw.providerMessageId,

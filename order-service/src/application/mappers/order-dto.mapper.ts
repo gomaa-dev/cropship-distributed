@@ -24,7 +24,7 @@ export interface DeliveryAddressSnapshotData {
 
 export class OrderDtoMapper {
   static toResponseDto(raw: OrderWithRelations): OrderResponseDto {
-    const address = raw.deliveryAddressSnapshot as unknown as DeliveryAddressSnapshotData;
+    const address = (raw.deliveryAddressSnapshot as DeliveryAddressSnapshotData) || {};
 
     return {
       orderId: raw.id,

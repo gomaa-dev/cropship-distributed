@@ -33,8 +33,8 @@ export class ChannelDeliveryAttemptPersistenceMapper {
   ): Prisma.ChannelDeliveryAttemptEntityCreateWithoutDispatchInput {
     return {
       id: domain.id,
-      channel: domain.channel as unknown as $Enums.NotificationChannel,
-      status: domain.status as unknown as $Enums.DeliveryAttemptStatus,
+      channel: domain.channel as $Enums.NotificationChannel,
+      status: domain.status as $Enums.DeliveryAttemptStatus,
       attemptCount: domain.attemptCount,
       providerMessageId: domain.providerMessageId,
       errorCode: domain.errorCode,
@@ -50,8 +50,8 @@ export class ChannelDeliveryAttemptPersistenceMapper {
     return {
       id: domain.id,
       dispatchId: domain.dispatchId.toString(),
-      channel: domain.channel as unknown as $Enums.NotificationChannel,
-      status: domain.status as unknown as $Enums.DeliveryAttemptStatus,
+      channel: domain.channel as $Enums.NotificationChannel,
+      status: domain.status as $Enums.DeliveryAttemptStatus,
       attemptCount: domain.attemptCount,
       providerMessageId: domain.providerMessageId,
       errorCode: domain.errorCode,

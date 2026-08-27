@@ -1,10 +1,12 @@
 import { Injectable, Inject } from '@nestjs/common';
 import { ICartRepository } from '../../domain/contracts/cart.repository.interface';
 import { CART_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { OutboxService } from '../../shared/outbox/outbox.service';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 import { Cart } from '../../domain/aggregates/cart.aggregate';
-import { CartItem } from '../../domain/entities/cart-item.entity';
-import { randomUUID } from 'crypto';
+import { CustomerId } from '@shared/domain/value-object/customer-id.vo';
+import { ProductId } from '@shared/domain/value-object/product-id.vo';
+import { Money } from '@shared/domain/value-object/money.vo';
+import { Quantity } from '../../domain/value-objects/quantity.vo';
 
 @Injectable()
 export class CartUseCases {
@@ -14,53 +16,50 @@ export class CartUseCases {
   ) {}
 
   async addItem(userId: string, itemDto: any): Promise<void> {
-    let cart = await this.cartRepo.findByUserId(userId);
+    const customerId = CustomerId.fromString(userId);
+    let cart = await this.cartRepo.findActiveByCustomerId(customerId);
     if (!cart) {
-      cart = new Cart({ id: randomUUID(), customerId: userId, items: [], status: 'ACTIVE' });
+      cart = Cart.create(customerId);
     }
 
-    const item = new CartItem({
-      id: randomUUID(),
-      productId: itemDto.productId,
-      productName: itemDto.productName,
-      sku: itemDto.sku,
-      quantity: itemDto.quantity,
-      unitPrice: itemDto.unitPrice
+    cart.addItem({
+      productId: ProductId.fromString(itemDto.productId),
+      productNameEn: itemDto.productName || 'Unknown',
+      productNameAr: itemDto.productName || 'Unknown',
+      unit: itemDto.unit || 'pcs',
+      priceUnit: 1,
+      quantity: Quantity.create(itemDto.quantity || 1),
+      unitPrice: Money.fromCents(itemDto.unitPrice || 0, 'EGP'),
     });
-
-    cart.addItem(item);
+    
     await this.cartRepo.save(cart);
 
-    for (const event of cart.domainEvents) {
+    for (const event of cart.pullEvents()) {
       await this.outboxService.persistEvent(event);
     }
-    cart.clearEvents();
   }
 
   async removeItem(userId: string, productId: string): Promise<void> {
-    const cart = await this.cartRepo.findByUserId(userId);
+    const cart = await this.cartRepo.findActiveByCustomerId(CustomerId.fromString(userId));
     if (cart) {
-      cart.removeItem(productId);
+      const item = cart.items.find(i => i.getProductId().value === productId); if(item) cart.removeItem(item.getId());
       await this.cartRepo.save(cart);
 
-      for (const event of cart.domainEvents) {
+      for (const event of cart.pullEvents()) {
         await this.outboxService.persistEvent(event);
       }
-      cart.clearEvents();
     }
   }
 
   async clearCart(userId: string): Promise<void> {
-    const cart = await this.cartRepo.findByUserId(userId);
+    const cart = await this.cartRepo.findActiveByCustomerId(CustomerId.fromString(userId));
     if (cart) {
-      cart.clear();
+      cart.clearItems();
       await this.cartRepo.save(cart);
 
-      for (const event of cart.domainEvents) {
+      for (const event of cart.pullEvents()) {
         await this.outboxService.persistEvent(event);
       }
-      cart.clearEvents();
     }
   }
 }
-

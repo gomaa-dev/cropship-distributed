@@ -1,5 +1,5 @@
 import { InAppNotification } from '../../domain/aggregates/in-app-notification.entity';
-import { InAppNotificationDto } from '../dtos/in-app-notification.dto';
+import { InAppNotificationDto } from '@shared/dtos/notification/in-app-notification.dto';
 
 export class InAppNotificationDtoMapper {
   static toDto(domain: InAppNotification): InAppNotificationDto {

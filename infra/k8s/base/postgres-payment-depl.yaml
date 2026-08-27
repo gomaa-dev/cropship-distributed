@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-payment-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-payment
+  template:
+    metadata:
+      labels:
+        app: postgres-payment
+    spec:
+      containers:
+        - name: postgres-payment
+          image: postgres:16-alpine
+          env:
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgrespassword
+            - name: POSTGRES_DB
+              value: cropship_payment_db
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-payment-srv
+spec:
+  selector:
+    app: postgres-payment
+  ports:
+    - name: postgres
+      port: 5432

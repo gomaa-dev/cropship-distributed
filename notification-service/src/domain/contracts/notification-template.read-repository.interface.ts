@@ -25,7 +25,7 @@ export interface FindAllTemplatesResult {
   total: number;
 }
 
-export abstract class INotificationTemplateReadRepository {
+export abstract class INotificationNotificationTemplateReadRepository {
   abstract findById(id: string): Promise<NotificationTemplateProps | null>;
   abstract findByEventCode(eventCode: string): Promise<NotificationTemplateProps | null>;
   abstract findAll(options?: FindAllTemplatesOptions): Promise<FindAllTemplatesResult>;

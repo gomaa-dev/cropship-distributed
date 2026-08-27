@@ -1,5 +1,5 @@
 import { Delivery } from '../../domain/aggregates/delivery.entity';
-import { DeliveryDto } from '../../../shared/api/dtos/delivery.dto';
+import { DeliveryDto } from '@shared/api/dtos/delivery.dto';
 
 export class DeliveryDtoMapper {
   static toDto(delivery: Delivery): DeliveryDto {

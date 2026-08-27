@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
-import { PrismaService } from './shared/prisma/prisma.service';
+
 import { NotificationGrpcController } from './api/controllers/notification-grpc.controller';
 import { NotificationEventConsumer } from './infrastructure/kafka/consumers/notification-event.consumer';
 import { NotificationDispatchSchema } from './infrastructure/persistence/schemas/notification-dispatch.schema';
@@ -12,9 +12,9 @@ import { NotificationDispatchRepository } from './infrastructure/persistence/rep
 import { NotificationTemplateRepository } from './infrastructure/persistence/repositories/notification-template.repository';
 import { NotificationSettingsRepository } from './infrastructure/persistence/repositories/notification-settings.repository';
 import { InAppNotificationRepository } from './infrastructure/persistence/repositories/in-app-notification.repository';
-import { NotificationReadRepository } from './infrastructure/persistence/repositories/notification-read.repository';
-import { TemplateReadRepository } from './infrastructure/persistence/repositories/template-read.repository';
-import { DispatchReadRepository } from './infrastructure/persistence/repositories/dispatch-read.repository';
+import { NotificationReadRepository } from './infrastructure/persistence/repositories/notification.read-repository';
+import { TemplateReadRepository } from './infrastructure/persistence/repositories/notification-template.read-repository';
+import { DispatchReadRepository } from './infrastructure/persistence/repositories/notification-dispatch.read-repository';
 
 import {
   NOTIFICATION_READ_REPO_TOKEN,
@@ -31,7 +31,7 @@ import { CreateNotificationDispatchUseCase, GetDispatchUseCase, UpdateDispatchSt
 import { CreateNotifTemplateUseCase, UpdateNotificationTemplateUseCase, GetNotifTemplateByEventUseCase, ListNotifTemplateUseCase, HydrateTemplateUseCase } from './application/use-cases/template.use-cases';
 import { UpdateNotificationSettingsUseCase } from './application/use-cases/settings.use-cases';
 import { GetInboxUseCase, MarkNotificationReadUseCase, MarkAllReadUseCase, DismissNotificationUseCase, GetUnreadCountUseCase, CleanupExpiredUseCase } from './application/use-cases/inbox.use-cases';
-import { TriggerChannelFallbackUseCase, HandleWhatsappWebhookUseCase } from './application/use-cases/channels.use-cases';
+
 
 @Module({
   imports: [
@@ -46,7 +46,7 @@ import { TriggerChannelFallbackUseCase, HandleWhatsappWebhookUseCase } from './a
   ],
   controllers: [NotificationGrpcController, NotificationEventConsumer],
   providers: [
-    PrismaService,
+    
     NotificationEventConsumer,
     { provide: DISPATCH_REPO_TOKEN, useClass: NotificationDispatchRepository },
     { provide: 'INotificationDispatchRepository', useClass: NotificationDispatchRepository },
@@ -57,13 +57,13 @@ import { TriggerChannelFallbackUseCase, HandleWhatsappWebhookUseCase } from './a
     { provide: NOTIFICATION_REPO_TOKEN, useClass: InAppNotificationRepository },
     { provide: 'IInAppNotificationRepository', useClass: InAppNotificationRepository },
     { provide: NOTIFICATION_READ_REPO_TOKEN, useClass: NotificationReadRepository },
-    { provide: TEMPLATE_READ_REPO_TOKEN, useClass: TemplateReadRepository },
-    { provide: DISPATCH_READ_REPO_TOKEN, useClass: DispatchReadRepository },
+    { provide: TEMPLATE_READ_REPO_TOKEN, useClass: NotificationTemplateReadRepository },
+    { provide: DISPATCH_READ_REPO_TOKEN, useClass: NotificationDispatchReadRepository },
     CreateNotificationDispatchUseCase, UpdateDispatchStatusUseCase, GetDispatchUseCase, GetDispatchesByCorrelationUseCase,
     CreateNotifTemplateUseCase, UpdateNotificationTemplateUseCase, GetNotifTemplateByEventUseCase, ListNotifTemplateUseCase, HydrateTemplateUseCase,
     UpdateNotificationSettingsUseCase,
     GetInboxUseCase, MarkNotificationReadUseCase, MarkAllReadUseCase, DismissNotificationUseCase, GetUnreadCountUseCase, CleanupExpiredUseCase,
-    TriggerChannelFallbackUseCase, HandleWhatsappWebhookUseCase
+    
   ],
 })
 export class NotificationServiceModule {}

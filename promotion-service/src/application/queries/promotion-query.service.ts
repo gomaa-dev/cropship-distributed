@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '@shared/modules/database/prisma.service';
-import { CampaignListResponseDto } from '../../application/dtos/responses/campaign-list.dto';
-import { PromoCodeListResponseDto } from '../../application/dtos/responses/promo-code-list.dto';
-import { CampaignAnalyticsDto } from '../../application/dtos/responses/campaign-analytics.dto';
-import { CampaignResponseDto } from '../../application/dtos/responses/campaign.dto';
-import { PromoUsageListResponseDto } from '../../application/dtos/responses/promo-usage-list.dto';
+
+
+
+
+import { CampaignListResponseDto, PromoCodeListResponseDto, CampaignAnalyticsDto, CampaignResponseDto, PromoUsageListResponseDto } from '@shared/contracts/promotion/api/promotion-dtos';
 import { CampaignDtoMapper } from '../mappers/campaign-dto.mapper';
 import { PromoCodeDtoMapper } from '../mappers/promo-code-dto.mapper';
 import { PromoUsageDtoMapper } from '../mappers/promo-usage-dto.mapper';
@@ -122,4 +122,5 @@ export class PromotionQueryService {
     };
   }
 }
+
 

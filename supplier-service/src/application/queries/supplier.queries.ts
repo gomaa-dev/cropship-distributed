@@ -1,6 +1,6 @@
 import { SupplierType } from '@shared/domain/enums';
 import { ListResult } from '@shared/common/utils/pagination/types/pagination.types';
-import { SupplierResponseDto } from '../dtos/responses/supplier.response.dto';
+import { SupplierResponseDto } from '@shared/dtos/supplier/responses/supplier.response.dto';
 
 export interface SupplierSearchCriteria {
   type?: SupplierType;

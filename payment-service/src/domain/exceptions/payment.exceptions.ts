@@ -1,6 +1,6 @@
 import { DomainException } from '@shared/domain/base/domain-exception.base';
 import { Money } from '@shared/domain/value-object/money.vo';
-import { PaymentId } from '@payment/domain/value-objects/payment-id.vo';
+import { PaymentId } from '@shared/domain/value-object/payment-id.vo';
 
 export abstract class PaymentDomainException extends DomainException {
   constructor(i18nKey: string, metadata: Record<string, any> = {}) {
@@ -142,4 +142,6 @@ export class RefundExceedsBalanceException extends PaymentDomainException {
     super('errors.payment.refund_exceeds_balance', metadata);
   }
 }
+
+
 

@@ -1,6 +1,6 @@
 import { CustomerType, UserCountry } from '@shared/domain/enums';
 
-import { CampaignResponseDto } from '../../application/dtos/responses/campaign.dto';
+import { CampaignResponseDto } from '@shared/contracts/promotion/api/promotion-dtos';
 import { PromotionCampaign } from '../../domain/aggregates/promotion-campaign.aggregate';
 
 export class CampaignDtoMapper {
@@ -30,4 +30,5 @@ export class CampaignDtoMapper {
     return campaigns.map((c) => this.toResponse(c));
   }
 }
+
 

@@ -1,8 +1,11 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
 import { IOrderRepository } from '../../domain/contracts/order.repository.interface';
-import { ORDER_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
-import { Money } from '../../domain/value-objects/money.vo';
-import { PaymentDetails } from '../../domain/value-objects/payment-details.vo';
+import { ORDER_REPO_TOKEN, REFUND_REQUEST_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
+import { IRefundRequestRepository } from '../../domain/contracts/refund-request.repository.interface';
+import { Money } from '@shared/domain/value-object/money.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
+import { RefundRequestId } from '@shared/domain/value-object/refund-request-id.vo';
+import { OutboxService } from '@shared/infra/outbox/outbox.service';
 
 @Injectable()
 export class AddOrderNoteUseCase {
@@ -11,7 +14,7 @@ export class AddOrderNoteUseCase {
   ) {}
 
   async execute(orderId: string, text: string): Promise<void> {
-    const order = await this.orderRepo.findById(orderId);
+    const order = await this.orderRepo.findById(OrderId.fromString(orderId));
     if (!order) throw new NotFoundException('Order not found');
     order.addNote(text);
     await this.orderRepo.save(order);
@@ -22,15 +25,20 @@ export class AddOrderNoteUseCase {
 export class MarkPaymentReceivedUseCase {
   constructor(
     @Inject(ORDER_REPO_TOKEN) private readonly orderRepo: IOrderRepository,
+    private readonly outboxService: OutboxService,
   ) {}
 
   async execute(orderId: string, paymentId: string, method: string): Promise<void> {
-    const order = await this.orderRepo.findById(orderId);
+    const order = await this.orderRepo.findById(OrderId.fromString(orderId));
     if (!order) throw new NotFoundException('Order not found');
-    const paymentDetails = PaymentDetails.create(method, paymentId, 'CONFIRMED');
-    order.pay(paymentDetails);
-    order.status = 'PAID';
+    
+    const amount = Money.fromCents(order.finalAmount.cents, 'EGP');
+    order.recordPaymentSuccess(amount, 'system');
     await this.orderRepo.save(order);
+
+    for (const event of order.pullEvents()) {
+      await this.outboxService.persistEvent(event);
+    }
   }
 }
 
@@ -38,31 +46,38 @@ export class MarkPaymentReceivedUseCase {
 export class SubmitRefundRequestUseCase {
   constructor(
     @Inject(ORDER_REPO_TOKEN) private readonly orderRepo: IOrderRepository,
+    private readonly outboxService: OutboxService,
   ) {}
 
   async execute(orderId: string, amountCents: number, reason: string): Promise<void> {
-    const order = await this.orderRepo.findById(orderId);
+    const order = await this.orderRepo.findById(OrderId.fromString(orderId));
     if (!order) throw new NotFoundException('Order not found');
-    order.requestRefund(Money.create(amountCents, 'EGP'), reason);
+    
+    order.requestRefund(Money.fromCents(amountCents, 'EGP'), reason);
     await this.orderRepo.save(order);
+
+    for (const event of order.pullEvents()) {
+      await this.outboxService.persistEvent(event);
+    }
   }
 }
 
 @Injectable()
 export class ApproveRefundRequestUseCase {
   constructor(
-    @Inject(ORDER_REPO_TOKEN) private readonly orderRepo: IOrderRepository,
+    @Inject(REFUND_REQUEST_REPO_TOKEN) private readonly refundRepo: IRefundRequestRepository,
+    private readonly outboxService: OutboxService,
   ) {}
 
   async execute(refundId: string): Promise<void> {
-    const order = await this.orderRepo.findByRefundId(refundId);
-    if (!order) throw new NotFoundException('Refund request or order not found');
+    const req = await this.refundRepo.findById(RefundRequestId.fromString(refundId));
+    if (!req) throw new NotFoundException('Refund request not found');
 
-    const req = order.refundRequests.find(r => r.id === refundId);
-    if (req) {
-      req.status = 'APPROVED';
-      order.status = 'REFUNDED';
-      await this.orderRepo.save(order);
+    req.approve({ adminId: 'system' });
+    await this.refundRepo.save(req);
+
+    for (const event of req.pullEvents()) {
+      await this.outboxService.persistEvent(event);
     }
   }
 }
@@ -70,18 +85,19 @@ export class ApproveRefundRequestUseCase {
 @Injectable()
 export class RejectRefundRequestUseCase {
   constructor(
-    @Inject(ORDER_REPO_TOKEN) private readonly orderRepo: IOrderRepository,
+    @Inject(REFUND_REQUEST_REPO_TOKEN) private readonly refundRepo: IRefundRequestRepository,
+    private readonly outboxService: OutboxService,
   ) {}
 
   async execute(refundId: string, reason: string): Promise<void> {
-    const order = await this.orderRepo.findByRefundId(refundId);
-    if (!order) throw new NotFoundException('Refund request or order not found');
+    const req = await this.refundRepo.findById(RefundRequestId.fromString(refundId));
+    if (!req) throw new NotFoundException('Refund request not found');
 
-    const req = order.refundRequests.find(r => r.id === refundId);
-    if (req) {
-      req.status = 'REJECTED';
-      await this.orderRepo.save(order);
+    req.reject({ adminId: 'system', reason });
+    await this.refundRepo.save(req);
+
+    for (const event of req.pullEvents()) {
+      await this.outboxService.persistEvent(event);
     }
   }
 }
-

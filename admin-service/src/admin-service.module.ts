@@ -2,7 +2,7 @@ import { LegalService } from './application/use-cases/legal.service';
 import { LegalController } from './api/controllers/legal.controller';
 import { Module } from '@nestjs/common';
 import { AdminGrpcController } from './api/controllers/admin-grpc.controller';
-import { PrismaService } from './shared/prisma/prisma.service';
+import { PrismaService } from '@shared/modules/database/prisma.service';
 
 import { AdminReadRepository } from './infrastructure/persistence/repositories/admin-read.repository';
 import { CaseReadRepository } from './infrastructure/persistence/repositories/case-read.repository';

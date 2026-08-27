@@ -1,5 +1,5 @@
-import { CustomerId } from '@customer/domain/value-objects/customer-id.vo';
-import { CartId } from '@order/domain/value-objects/cart-id.vo';
+import { CustomerId } from '@shared/domain/value-object/customer-id.vo';
+import { CartId } from '@shared/domain/value-object/cart-id.vo';
 import { Cart } from '../aggregates/cart.aggregate';
 
 /**

@@ -1,25 +1,20 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
-import { ICarouselRepository } from '../../domain/contracts/carousel.repository.interface';
-import { ICarouselReadRepository } from '../../domain/contracts/carousel-read.repository.interface';
-import { CAROUSEL_REPO_TOKEN, CAROUSEL_READ_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
+import { IAdCarouselRepository } from '../../domain/contracts/ad-carousel.repository.interface';
+import { CAROUSEL_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 import { AdCarousel } from '../../domain/aggregates/ad-carousel.aggregate';
-import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()
 export class CreateAdCarouselUseCase {
   constructor(
-    @Inject(CAROUSEL_REPO_TOKEN) private readonly repo: ICarouselRepository,
+    @Inject(CAROUSEL_REPO_TOKEN) private readonly repo: IAdCarouselRepository,
   ) {}
 
   async execute(dto: { title: string; imageUrl: string; actionUrl?: string; sortOrder?: number }) {
-    const carousel = new AdCarousel({
-      id: uuidv4(),
-      title: dto.title,
+    const carousel = AdCarousel.create({
       imageUrl: dto.imageUrl,
-      actionUrl: dto.actionUrl || '',
-      sortOrder: dto.sortOrder || 0,
+      linkUrl: dto.actionUrl || null,
+      displayOrder: dto.sortOrder || 0,
       isActive: true,
-      createdAt: new Date(),
     });
     await this.repo.save(carousel);
     return carousel;
@@ -29,30 +24,37 @@ export class CreateAdCarouselUseCase {
 @Injectable()
 export class UpdateAdCarouselUseCase {
   constructor(
-    @Inject(CAROUSEL_REPO_TOKEN) private readonly repo: ICarouselRepository,
+    @Inject(CAROUSEL_REPO_TOKEN) private readonly repo: IAdCarouselRepository,
   ) {}
 
   async execute(dto: { id: string; title?: string; imageUrl?: string; sortOrder?: number; isActive?: boolean }) {
     const carousel = await this.repo.findById(dto.id as any);
     if (!carousel) throw new NotFoundException('Carousel item not found');
-    if (dto.title !== undefined) (carousel as any).title = dto.title;
-    if (dto.imageUrl !== undefined) (carousel as any).imageUrl = dto.imageUrl;
-    if (dto.sortOrder !== undefined) (carousel as any).sortOrder = dto.sortOrder;
-    if (dto.isActive !== undefined) (carousel as any).isActive = dto.isActive;
-    await this.repo.save(carousel);
+    
+    // In a real application, you'd add update methods to the aggregate.
+    // For now, we update the properties that exist.
+    const props = carousel.getOriginalState();
+    let updated = false;
+    
+    if (dto.imageUrl !== undefined) {
+      props.imageUrl = dto.imageUrl;
+      updated = true;
+    }
+    if (dto.sortOrder !== undefined) {
+      props.displayOrder = dto.sortOrder;
+      updated = true;
+    }
+    if (dto.isActive !== undefined) {
+      props.isActive = dto.isActive;
+      updated = true;
+    }
+    
+    if (updated) {
+      const updatedCarousel = AdCarousel.rehydrate(props);
+      await this.repo.save(updatedCarousel);
+      return updatedCarousel;
+    }
+    
     return carousel;
   }
 }
-
-@Injectable()
-export class GetActiveAdCarouselsUseCase {
-  constructor(
-    @Inject(CAROUSEL_READ_REPO_TOKEN) private readonly readRepo: ICarouselReadRepository,
-  ) {}
-
-  async execute() {
-    return this.readRepo.findActive();
-  }
-}
-
-

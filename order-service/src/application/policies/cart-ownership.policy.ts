@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ICartAPI } from '@shared/contracts/cart/api/cart-api.interface';
-import { CartResponseDto } from '@shared/contracts/api/cart-dtos';
+import { CartResponseDto } from '@shared/contracts/cart/api/cart-dtos';
 import { OrderDomainException } from '../../domain/exceptions/order.exceptions';
 import { CartNotFoundException } from '../../domain/exceptions/cart.exceptions';
 

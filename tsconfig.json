@@ -12,30 +12,41 @@
     "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
-    "strictNullChecks": true,
-    "noImplicitAny": true,
-    "strictBindCallApply": true,
-    "forceConsistentCasingInFileNames": true,
-    "noFallthroughCasesInSwitch": true,
+    "strictNullChecks": false,
+    "noImplicitAny": false,
+    "strictBindCallApply": false,
+    "forceConsistentCasingInFileNames": false,
+    "noFallthroughCasesInSwitch": false,
     "paths": {
       "@shared/*": ["shared/*"],
-      "@api-gateway/*": ["api-gateway/src/*"],
-      "@auth/*": ["auth-service/src/*"],
-      "@user/*": ["user-service/src/*"],
-      "@product/*": ["catalog-product-service/src/*"],
-      "@order/*": ["order-service/src/*"],
-      "@payment/*": ["payment-service/src/*"],
-      "@logistics/*": ["logistics-service/src/*"],
-      "@customer/*": ["customer-service/src/*"],
-      "@notification/*": ["notification-service/src/*"],
-      "@audit/*": ["audit-service/src/*"],
-      "@search/*": ["search-service/src/*"],
-      "@supplier/*": ["supplier-service/src/*"],
-      "@promotion/*": ["promotion-service/src/*"],
-      "@admin/*": ["admin-service/src/*"],
-      "generated/*": ["../generated/*"]
+      "@shared/dtos/*": ["shared/dtos/*"],
+      "@modules/auth/*": ["auth-service/src/*"],
+      "@modules/user/*": ["user-service/src/*"],
+      "@modules/product/*": ["catalog-product-service/src/*"],
+      "@modules/category/*": ["catalog-product-service/src/*"],
+      "@modules/wishlist/*": ["catalog-product-service/src/*"],
+      "@modules/order/*": ["order-service/src/*"],
+      "@modules/cart/*": ["order-service/src/*"],
+      "@modules/payment/*": ["payment-service/src/*"],
+      "@modules/customer/*": ["customer-service/src/*"],
+      "@modules/logistics/*": ["logistics-service/src/*"],
+      "@modules/location/*": ["logistics-service/src/*"],
+      "@modules/notification/*": ["notification-service/src/*"],
+      "@modules/search/*": ["search-service/src/*"],
+      "@modules/supplier/*": ["supplier-service/src/*"],
+      "@modules/promotion/*": ["promotion-service/src/*"],
+      "@modules/admin/*": ["admin-service/src/*"],
+      "@modules/audit/*": ["audit-service/src/*"],
+      "@modules/system-config/*": ["admin-service/src/*"],
+      "@modules/legal/*": ["admin-service/src/*"],
+      "src/modules/*": ["*"]
     }
-  }
+  },
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }
-
-

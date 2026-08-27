@@ -1,5 +1,5 @@
-import { PromoCodeResponseDto } from '../../application/dtos/responses/promo-code.dto';
-import { ValidationResultDto } from '../../application/dtos/responses/validation-result.dto';
+import { PromoCodeResponseDto } from '@shared/contracts/promotion-dtos';
+import { ValidationResultDto } from '@shared/contracts/promotion-dtos';
 import { PromoCode } from '../../domain/aggregates/promo-code.aggregate';
 import { PromoValidationResult } from '../use-cases/validate-promo-code.usecase';
 
@@ -46,4 +46,3 @@ export class PromoCodeDtoMapper {
     };
   }
 }
-

@@ -1,4 +1,4 @@
-import { DriverDto } from '../../../shared/api/dtos/driver.dto';
+import { DriverDto } from '@shared/api/dtos/driver.dto';
 import { Driver } from '../../domain/aggregates/driver.aggregate';
 
 export class DriverDtoMapper {

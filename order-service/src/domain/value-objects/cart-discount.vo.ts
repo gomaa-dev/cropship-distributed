@@ -1,4 +1,4 @@
-import { OrderDomainException } from '../exceptions/order.exceptions';
+import { OrderDomainException, GeneralOrderException } from '../exceptions/order.exceptions';
 
 export class CartDiscount {
   private constructor(
@@ -14,7 +14,7 @@ export class CartDiscount {
 
   private validateInvariants(): void {
     if (this.amount <= 0) {
-      throw new OrderDomainException('Discount amount must be greater than zero');
+      throw new GeneralOrderException({ message: 'Discount amount must be greater than zero' });
     }
   }
 }

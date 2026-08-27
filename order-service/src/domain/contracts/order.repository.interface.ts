@@ -1,4 +1,4 @@
-import { OrderId } from '@order/domain/value-objects/order-id.vo';
+import { OrderId } from '@shared/domain/value-object/order-id.vo';
 
 import { OrderWithRelations } from '../../infrastructure/mappers/order-persistence.mapper';
 import { Order } from '../aggregates/order.aggregate';

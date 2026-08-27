@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { ICacheService } from '@shared/modules/cache/interfaces/cache.service.interface';
-import { ResolvedConfigValueDto } from '../../../shared/api/system-config-api.interface';
+import { ResolvedConfigValueDto } from '@shared/api/system-config-api.interface';
 import { UserCountry } from '@shared/domain/enums';
 
 @Injectable()

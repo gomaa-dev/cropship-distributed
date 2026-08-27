@@ -52,7 +52,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
         // First try to get from extended client, fall back to base client
         return Reflect.get(target._extendedClient, prop) ?? Reflect.get(target, prop);
       },
-    }) as unknown as PrismaService;
+    }) as PrismaService;
   }
 
   async onModuleInit() {

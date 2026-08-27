@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { IOrderReadRepository } from '../../domain/contracts/order-read.repository.interface';
+import type { IOrderReadRepository } from '../../domain/contracts/order-read.repository.interface';
 import { ORDER_READ_REPO_TOKEN } from '../../domain/contracts/repository-tokens';
 
 @Injectable()

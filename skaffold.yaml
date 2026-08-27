@@ -1,0 +1,122 @@
+apiVersion: skaffold/v4beta3
+kind: Config
+manifests:
+  kustomize:
+    paths:
+      - ./infra/k8s/overlays/dev
+build:
+  googleCloudBuild:
+    projectId: k8s-lab-505903
+  artifacts:
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/admin-service
+      context: .
+      docker:
+        dockerfile: admin-service/Dockerfile
+      sync:
+        manual:
+          - src: "admin-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/api-gateway
+      context: .
+      docker:
+        dockerfile: api-gateway/Dockerfile
+      sync:
+        manual:
+          - src: "api-gateway/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/audit-service
+      context: .
+      docker:
+        dockerfile: audit-service/Dockerfile
+      sync:
+        manual:
+          - src: "audit-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/auth-service
+      context: .
+      docker:
+        dockerfile: auth-service/Dockerfile
+      sync:
+        manual:
+          - src: "auth-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/catalog-product-service
+      context: .
+      docker:
+        dockerfile: catalog-product-service/Dockerfile
+      sync:
+        manual:
+          - src: "catalog-product-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/customer-service
+      context: .
+      docker:
+        dockerfile: customer-service/Dockerfile
+      sync:
+        manual:
+          - src: "customer-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/logistics-service
+      context: .
+      docker:
+        dockerfile: logistics-service/Dockerfile
+      sync:
+        manual:
+          - src: "logistics-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/notification-service
+      context: .
+      docker:
+        dockerfile: notification-service/Dockerfile
+      sync:
+        manual:
+          - src: "notification-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/order-service
+      context: .
+      docker:
+        dockerfile: order-service/Dockerfile
+      sync:
+        manual:
+          - src: "order-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/payment-service
+      context: .
+      docker:
+        dockerfile: payment-service/Dockerfile
+      sync:
+        manual:
+          - src: "payment-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/promotion-service
+      context: .
+      docker:
+        dockerfile: promotion-service/Dockerfile
+      sync:
+        manual:
+          - src: "promotion-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/search-service
+      context: .
+      docker:
+        dockerfile: search-service/Dockerfile
+      sync:
+        manual:
+          - src: "search-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/supplier-service
+      context: .
+      docker:
+        dockerfile: supplier-service/Dockerfile
+      sync:
+        manual:
+          - src: "supplier-service/src/**/*.ts"
+            dest: .
+    - image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/user-service
+      context: .
+      docker:
+        dockerfile: user-service/Dockerfile
+      sync:
+        manual:
+          - src: "user-service/src/**/*.ts"
+            dest: .

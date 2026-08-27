@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: us-central1-docker.pkg.dev/k8s-lab-505903/cropship/order-service
+          resources:
+            requests:
+              cpu: "25m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "256Mi"
+          env:
+            - name: DATABASE_URL
+              value: "postgresql://postgres:postgrespassword@postgres-order-srv:5432/cropship_order_db?schema=public"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service-srv
+spec:
+  selector:
+    app: order-service
+  ports:
+    - name: grpc
+      protocol: TCP
+      port: 50053
+      targetPort: 50053

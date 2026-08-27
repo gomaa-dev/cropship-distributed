@@ -1,5 +1,5 @@
-import { Money } from '../../../../../shared/domain/value-object/money.vo';
-import { TransactionId } from '@payment/domain/value-objects/transaction-id.vo';
+import { Money } from '@shared/../../../shared/domain/value-object/money.vo';
+import { TransactionId } from '@shared/domain/value-object/transaction-id.vo';
 import { PaymentToken } from '../aggregates/value-objects/payment-token.vo';
 import { 
   GatewayAuthorizationResult, 
@@ -39,4 +39,7 @@ export abstract class IPaymentGateway {
   
   abstract validateWebhookSignature(payload: string, signature: string): boolean;
 }
+
+
+
 

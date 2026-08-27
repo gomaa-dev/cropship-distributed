@@ -1,6 +1,6 @@
 import { Prisma } from '@prisma/client';
 import { NotificationDispatchEntitySchema } from 'generated/zod';
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 
 import { PrismaUtil } from '@shared/common/utils/pagination/utils/prisma.util';
 import { DispatchStatus, NotificationPriority } from '@shared/domain/enums';

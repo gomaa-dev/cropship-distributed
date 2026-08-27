@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
-import { UserId } from '@user/domain/value-objects/user-id.vo';
+import { UserId } from '@shared/domain/value-object/user-id.vo';
 import { BaseRepository } from '@shared/infra/persistence/base.repository';
 import { PrismaService } from '@shared/modules/database/prisma.service';
 

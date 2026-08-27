@@ -15,6 +15,7 @@ import { RecordActivityLogUseCase } from './application/use-cases/record-activit
 import { ProcessGdprErasureUseCase } from './application/use-cases/process-gdpr-erasure.use-case';
 import { AuditQueryService } from './application/queries/audit-query.service';
 import { AuditEventConsumer } from './infrastructure/kafka/consumers/audit-event.consumer';
+import { AuditGrpcController } from './api/controllers/audit-grpc.controller';
 import { AUDIT_READ_REPO_TOKEN } from './domain/contracts/repository-tokens';
 
 @Module({
@@ -27,7 +28,7 @@ import { AUDIT_READ_REPO_TOKEN } from './domain/contracts/repository-tokens';
       { name: 'AuditSummary', schema: AuditSummarySchema },
     ]),
   ],
-  controllers: [AuditEventConsumer],
+  controllers: [AuditGrpcController, AuditEventConsumer],
   providers: [
     CriticalAuditRepository,
     { provide: 'ICriticalAuditRepository', useClass: CriticalAuditRepository },

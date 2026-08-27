@@ -9,7 +9,7 @@ export interface DispatchSummaryDto {
   createdAt: Date;
 }
 
-export abstract class INotificationDispatchReadRepository {
+export abstract class INotificationNotificationDispatchReadRepository {
   abstract findById(id: string): Promise<NotificationDispatchProps | null>;
   abstract findByEventId(eventId: string): Promise<NotificationDispatchProps | null>;
   abstract findByCorrelationId(correlationId: string): Promise<DispatchSummaryDto[]>;
